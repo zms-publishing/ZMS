@@ -1,14 +1,17 @@
 # encoding: utf-8
 
 from OFS.Folder import Folder
+from unittest.mock import Mock, patch
 import sys
 import time
 import unittest
+import zExceptions
 
 # Product imports.
 from tests.zms_test_util import *
 from Products.zms import mock_http
 from Products.zms import zms
+from Products.zms.zmsobject import ZMSObject
 
 # /Products/zms> python -m unittest discover -s unit_tests
 # /Products/zms> python -m unittest test_zmscontainerobject.ZMSContainerObjectTest
@@ -54,3 +57,53 @@ class ZMSContainerObjectTest(ZMSTestCase):
     zmscontext = self.context
     print('[tearDown] remove %s'%self.temp_title)
     zmscontext.manage_delObjects([self.folder.id])
+
+
+class ExecuteMetaCommandSecurityTest(unittest.TestCase):
+
+  def _execute(self, allowed, command):
+    owner = Mock()
+    owner.getMetaobjAttr.return_value = None
+    owner.getMetaCmds.return_value = [command] if allowed else []
+    owner.getMetaCmd.return_value = command if allowed else None
+    context = Mock()
+    context.getMetaobjAttr.return_value = None
+    context.meta_id = 'ZMSDocument'
+    request = Mock()
+    request.get.return_value = 'eng'
+
+    with patch('Products.zms.zmsobject.zopeutil.getObject') as get_object, \
+         patch('Products.zms.zmsobject.zopeutil.callObject') as call_object:
+      value = ZMSObject.manage_executeMetacmd(
+        owner, 'manage_restricted', request, context=context)
+
+    return owner, context, get_object, call_object, value
+
+  def test_meta_command_rejected_before_resolution_when_not_authorized(self):
+    command = {'id': 'manage_restricted', 'execution': 1}
+    owner = Mock()
+    owner.getMetaCmds.return_value = []
+    context = Mock()
+    context.getMetaobjAttr.return_value = None
+    context.meta_id = 'ZMSDocument'
+    request = Mock()
+    request.get.return_value = 'eng'
+
+    with patch('Products.zms.zmsobject.zopeutil.getObject') as get_object, \
+         patch('Products.zms.zmsobject.zopeutil.callObject') as call_object, \
+         self.assertRaises(zExceptions.Unauthorized):
+      ZMSObject.manage_executeMetacmd(
+        owner, command['id'], request, context=context)
+
+    owner.getMetaCmd.assert_not_called()
+    get_object.assert_not_called()
+    call_object.assert_not_called()
+
+  def test_meta_command_resolved_and_executed_when_authorized(self):
+    command = {'id': 'manage_restricted', 'execution': 1}
+    owner, context, get_object, call_object, value = self._execute(True, command)
+
+    owner.getMetaCmds.assert_called_once_with(context=context, sort=False)
+    owner.getMetaCmd.assert_called_once_with('manage_restricted')
+    call_object.assert_called_once_with(
+      get_object.return_value, zmscontext=context)

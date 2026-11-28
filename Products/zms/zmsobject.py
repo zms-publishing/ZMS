@@ -83,6 +83,7 @@ import ZPublisher.HTTPRequest
 import collections
 import re
 import time
+import zExceptions
 # Product Imports.
 from Products.zms import _accessmanager
 from Products.zms import _blobfields
@@ -1488,6 +1489,9 @@ class ZMSObject(ZMSItem.ZMSItem,
         return zmscontext.attr(id)
 
       # METACMD
+      authorizedMetaCmds = self.getMetaCmds(context=zmscontext, sort=False)
+      if not any(metaCmd.get('id') == id for metaCmd in authorizedMetaCmds):
+        raise zExceptions.Unauthorized
       metaCmd = self.getMetaCmd(id)
       if metaCmd is not None:
         # Execute metacmd.

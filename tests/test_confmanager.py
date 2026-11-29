@@ -1,8 +1,10 @@
 # encoding: utf-8
 
 import unittest
+from unittest.mock import Mock, patch
 
 import zExceptions
+from OFS import misc_
 
 from Products.zms import mock_http
 from Products.zms._confmanager import (
@@ -83,3 +85,41 @@ class ConfigCSRFTest(unittest.TestCase):
             HTTP_REFERER='https://zms.example/content/manage_customize?lang=eng')
 
         self.manager._validateCustomizeRequest(request)
+
+
+class DeploymentConfigTest(unittest.TestCase):
+
+    def setUp(self):
+        self.manager = object.__new__(ConfManager)
+        self.manager.getConfProperties = Mock(
+            return_value={'_ZMS.localfs_read': '/zodb/path'})
+
+    def test_deployment_property_ignores_zodb_value(self):
+        with patch.object(
+                misc_.misc_, 'zms',
+                {'confdict': {'_ZMS.localfs_read': '/instance/path'}},
+                create=True):
+            value = self.manager.getConfProperty('_ZMS.localfs_read', '')
+
+        self.assertEqual('/instance/path', value)
+
+    def test_missing_deployment_property_does_not_fall_back_to_zodb(self):
+        with patch.object(misc_.misc_, 'zms', {'confdict': {}}, create=True):
+            value = self.manager.getConfProperty('_ZMS.localfs_read', '')
+
+        self.assertEqual('', value)
+
+    def test_deployment_property_cannot_be_persisted_or_deleted(self):
+        with self.assertRaises(zExceptions.Forbidden):
+            self.manager.setConfProperty('_ZMS.localfs_read', '/new/path')
+        with self.assertRaises(zExceptions.Forbidden):
+            self.manager.delConfProperty('_ZMS.localfs_read')
+
+        self.assertNotIn('__attr_conf_dict__', self.manager.__dict__)
+
+    def test_regular_property_remains_mutable(self):
+        self.manager.setConfProperty('ZMS.localfs_read', '/legacy/path')
+
+        self.assertEqual(
+            '/legacy/path',
+            self.manager.__attr_conf_dict__['ZMS.localfs_read'])

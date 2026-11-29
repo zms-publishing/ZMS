@@ -8,8 +8,16 @@ to read, store, and expose configuration in a ZMS site.  It covers three main
 areas:
 
   1. Global system configuration:
-    C{ConfDict} loads and caches values from C{etc/zms.conf} so process-wide
-    settings are available as a flat dictionary.
+    C{ConfDict} loads and caches values from the product's
+    C{Products/zms/etc/zms.conf}, followed by the optional instance's
+    C{$INSTANCE_HOME/etc/zms.conf}. The instance file may be a partial
+    configuration: its values override matching product values while all
+    unspecified product values remain available. Section and option names are
+    flattened to C{section.option}.
+    Keys whose flattened name starts with C{_} are deployment-owned. They are
+    read exclusively from these files and cannot be created, changed, deleted,
+    inherited from another portal, or exposed as ZODB configuration values
+    through the ZMS UI.
   2. Site configuration import and persistence:
     module-level helper C{initConf} and methods on C{ConfManager} import zipped
     packages, repository-backed configuration trees, and single XML files.
@@ -96,14 +104,26 @@ class ConfDict(object):
     @classmethod
     def get(cls):
         """
-        Return the global ZMS system configuration dictionary by reading 
-        system-configuration from $ZMS_HOME/etc/zms.conf.
+        Return the merged, process-wide ZMS system configuration.
 
-        On first call the dictionary is built by reading C{etc/zms.conf} from
-        both the ZMS product home and the current INSTANCE_HOME.  All
-        C{section.option} pairs found in the INI-formatted file are merged into
-        a flat C{dict}.  Subsequent calls return the already-built dict from the
-        class variable C{__confdict__} without re-reading the files.
+        Two INI files are considered, in this order:
+
+          1. The ZMS product file at C{Products/zms/etc/zms.conf}.
+          2. The instance file at C{$INSTANCE_HOME/etc/zms.conf}, if present.
+
+        The instance file acts as an overlay and need not be a complete copy of
+        the product file. It may contain only additional settings or replacements
+        for specific values. Each C{[section]} option is flattened to a
+        C{section.option} dictionary key. Later values replace earlier values
+        with the same key.
+
+        Names beginning with C{_} reserve the flattened key for deployment
+        configuration. For example, C{[_ZMS] localfs_read=...} becomes
+        C{_ZMS.localfs_read}. Such deployment-owned values cannot be persisted
+        or changed through the ZMS configuration UI; remove or alter them in the
+        instance C{zms.conf} and restart the Zope process.
+
+        The resulting dictionary is cached after the first read.
 
         @return: Merged configuration dictionary from all C{zms.conf} files.
         @rtype: C{dict}
@@ -633,7 +653,10 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         @return: A dictionary of configuration properties, optionally filtered by a prefix and including inherited properties from the portal master if specified.
         @rtype: C{dict}
         """
-        d = self.get_conf_properties()
+        d = {
+            key: value for key, value in self.get_conf_properties().items()
+            if not self.is_deployment_conf_property(key)
+        }
         if REQUEST is not None:
             prefix = str(base64.b64decode(prefix),'utf-8')
             r = {x:d[x] for x in d if x.startswith(prefix+'.')}
@@ -692,9 +715,13 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
             if 'getConfProperty' in str(self.REQUEST.get('ACTUAL_URL', '')) and \
                 any([key.lower().startswith(p.lower()) for p in PRIVATE_PROPERTIES]):
                 return '*****'
+        system_confdict = {}
         if hasattr(OFS.misc_.misc_,'zms'):
-            if key in OFS.misc_.misc_.zms['confdict']:
-                default = OFS.misc_.misc_.zms['confdict'].get(key)
+            system_confdict = OFS.misc_.misc_.zms['confdict']
+        if self.is_deployment_conf_property(key):
+            return system_confdict.get(key, default)
+        if key in system_confdict:
+            default = system_confdict.get(key)
         value = default
         confdict = self.getConfProperties()
         if key in confdict:
@@ -739,6 +766,9 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         @type value: C{any}
         @return None
         """
+        if self.is_deployment_conf_property(key):
+            raise zExceptions.Forbidden(
+                'Configuration properties starting with "_" are deployment-owned.')
         if key.startswith("Portal"):
             self.clearReqBuff()
         d = self.getConfProperties()
@@ -749,6 +779,17 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
             d[key] = value
         self.__attr_conf_dict__ = d
         self.__attr_conf_dict__ = self.__attr_conf_dict__.copy()
+
+    @staticmethod
+    def is_deployment_conf_property(key):
+        """
+        Return whether a property can only be supplied by instance config.
+
+        Deployment-owned keys use a section name beginning with an underscore,
+        for example C{[_ZMS] localfs_read=...}, which flattens to
+        C{_ZMS.localfs_read}.
+        """
+        return isinstance(key, str) and key.startswith('_')
 
     security.declareProtected('ZMS Administrator', 'getConfigCSRFToken')
     def getConfigCSRFToken(self, REQUEST=None):

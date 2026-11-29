@@ -158,3 +158,18 @@ class StandardTest(unittest.TestCase):
             standard._localfs_permitted(context, '/denied/file.txt', 'read')
         self.assertEqual(exc.exception.status, 403)
 
+    @patch('Products.zms.standard.getTempFolder', return_value='/tmp/zms-temp')
+    @patch('Products.zms.standard.package_home', return_value='/tmp/zms-package')
+    def test_localfs_prefers_deployment_configuration(self, _, __):
+        context = Mock()
+        context.getConfProperty.side_effect = lambda key, default=None: {
+            '_ZMS.localfs_read': '/deployment',
+            'ZMS.localfs_read': '/zodb',
+        }.get(key, default)
+        context.getMediaDb.return_value = None
+
+        self.assertTrue(
+            standard._localfs_permitted(context, '/deployment/file.txt', 'read'))
+        with self.assertRaises(zExceptions.Forbidden):
+            standard._localfs_permitted(context, '/zodb/file.txt', 'read')
+

@@ -1725,7 +1725,11 @@ def _localfs_permitted(context, ospath, permission='read'):
   if context is None:
     raise ValueError('Missing context parameter in localfs function.')
   permitted = False
-  perms = re.findall(r'[^,;\s]+', context.getConfProperty('ZMS.localfs_%s'%permission,''))
+  config_key = 'ZMS.localfs_%s'%permission
+  config_value = context.getConfProperty('_'+config_key, None)
+  if config_value is None:
+    config_value = context.getConfProperty(config_key, '')
+  perms = re.findall(r'[^,;\s]+', config_value)
   perms.append(getTempFolder(context))
   if  permission=='read':
       perms.append(package_home(globals()))
@@ -2676,7 +2680,9 @@ def getTempFolder(context):
   @param context: the context
   @type context: C{ZMSObject}
   """
-  tempdir = context.getConfProperty('ZMS.localfs_write.tempfolder', '')
+  tempdir = context.getConfProperty('_ZMS.localfs_write.tempfolder', None)
+  if tempdir is None:
+    tempdir = context.getConfProperty('ZMS.localfs_write.tempfolder', '')
   if not tempdir:
     return tempfile.mkdtemp() # use default OS tempfs folder
   else:

@@ -46,19 +46,17 @@ from Products.PageTemplates.PageTemplateFile import PageTemplateFile
 import OFS.misc_
 import base64
 import configparser
-import hmac
 import importlib
 import io
 import json
 import operator
 import os
-import secrets
-from urllib.parse import urlsplit
 import zExceptions
 from zope.interface import implementer, providedBy
 from ZPublisher import zpublish
 # Product imports.
 from .IZMSConfigurationProvider import IZMSConfigurationProvider
+from Products.zms import csrfutil
 from Products.zms import standard
 from Products.zms import ZMSFilterManager, IZMSMetamodelProvider, IZMSFormatProvider, IZMSRepositoryManager
 from Products.zms import _conf
@@ -92,9 +90,6 @@ PRIVATE_PROPERTIES = [
     'zopeutil.',
     'ExtensionPoint.'
     ]
-
-CONFIG_CSRF_SESSION_KEY = 'ZMS.config.csrf_token'
-CONFIG_CSRF_TOKEN_NAME = '_zms_csrf_token'
 
 class ConfDict(object):
 
@@ -791,29 +786,6 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         """
         return isinstance(key, str) and key.startswith('_')
 
-    security.declareProtected('ZMS Administrator', 'getConfigCSRFToken')
-    def getConfigCSRFToken(self, REQUEST=None):
-        """
-        Return the session-bound token protecting configuration mutations.
-
-        @param REQUEST: Current request.
-        @type REQUEST: C{ZPublisher.HTTPRequest}
-        @return: Random token retained in the administrator's session.
-        @rtype: C{str}
-        """
-        request = REQUEST or self.REQUEST
-        session = request.get('SESSION')
-        if session is None:
-            raise zExceptions.Forbidden('A session is required for ZMS configuration.')
-        token = session.get(CONFIG_CSRF_SESSION_KEY)
-        if not isinstance(token, str) or not token:
-            token = secrets.token_urlsafe(32)
-            if hasattr(session, 'set'):
-                session.set(CONFIG_CSRF_SESSION_KEY, token)
-            else:
-                session[CONFIG_CSRF_SESSION_KEY] = token
-        return token
-
     def _validateCustomizeRequest(self, REQUEST):
         """
         Reject non-POST, cross-origin, or missing-token configuration requests.
@@ -821,40 +793,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         @param REQUEST: Current request.
         @type REQUEST: C{ZPublisher.HTTPRequest}
         """
-        method = REQUEST.get('REQUEST_METHOD', getattr(REQUEST, 'method', ''))
-        if not isinstance(method, str) or method.upper() != 'POST':
-            raise zExceptions.MethodNotAllowed('Configuration changes require POST.')
-
-        source = REQUEST.get('HTTP_ORIGIN') or REQUEST.get('HTTP_REFERER')
-        if source:
-            target = REQUEST.get('BASE0') or REQUEST.get('URL0') or REQUEST.get('URL')
-            source_origin = self._requestOrigin(source)
-            target_origin = self._requestOrigin(target)
-            if source_origin is None or target_origin is None or source_origin != target_origin:
-                raise zExceptions.Forbidden('Cross-origin configuration request.')
-
-        session = REQUEST.get('SESSION')
-        expected = session.get(CONFIG_CSRF_SESSION_KEY) if session is not None else None
-        submitted = REQUEST.get(CONFIG_CSRF_TOKEN_NAME)
-        if not isinstance(expected, str) or not isinstance(submitted, str) or \
-            not hmac.compare_digest(expected, submitted):
-            raise zExceptions.Forbidden('Invalid configuration CSRF token.')
-
-    @staticmethod
-    def _requestOrigin(url):
-        """Return a normalized origin tuple for a request URL."""
-        if not isinstance(url, str) or not url:
-            return None
-        try:
-            parsed = urlsplit(url)
-            if parsed.scheme.lower() not in ('http', 'https') or parsed.hostname is None:
-                return None
-            port = parsed.port
-            if port is None:
-                port = 443 if parsed.scheme.lower() == 'https' else 80
-            return parsed.scheme.lower(), parsed.hostname.lower(), port
-        except ValueError:
-            return None
+        csrfutil.validate_request(REQUEST, operation='configuration request')
 
 
     security.declareProtected('ZMS Administrator', 'manage_customizeSystem')

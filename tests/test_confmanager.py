@@ -73,6 +73,27 @@ class ConfigCSRFTest(unittest.TestCase):
         with self.assertRaises(zExceptions.Forbidden):
             self.manager._validateCustomizeRequest(request)
 
+    def test_validation_can_be_disabled_by_deployment_config(self):
+        request = self.make_request(HTTP_ORIGIN='https://attacker.example')
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        for value in (False, 'False', '0', 'off'):
+            with self.subTest(value=value), patch.object(
+                    misc_.misc_, 'zms',
+                    {'confdict': {'_ZMS.csrf_validation_enabled': value}},
+                    create=True):
+                self.manager._validateCustomizeRequest(request)
+
+    def test_disabled_validation_still_requires_post(self):
+        request = self.make_request(REQUEST_METHOD='GET')
+
+        with patch.object(
+                misc_.misc_, 'zms',
+                {'confdict': {'_ZMS.csrf_validation_enabled': 'False'}},
+                create=True):
+            with self.assertRaises(zExceptions.MethodNotAllowed):
+                self.manager._validateCustomizeRequest(request)
+
     def test_malformed_origin_post_is_rejected(self):
         request = self.make_request(HTTP_ORIGIN='null', BASE0='')
 

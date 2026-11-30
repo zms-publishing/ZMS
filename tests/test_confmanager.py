@@ -9,6 +9,8 @@ from OFS import misc_
 from Products.zms import csrfutil, mock_http
 from Products.zms._confmanager import ConfManager
 from Products.zms.ZMSMetacmdProvider import ZMSMetacmdProvider
+from Products.zms.ZMSMetadictManager import ZMSMetadictManager
+from Products.zms.ZMSMetaobjManager import ZMSMetaobjManager
 
 
 class ConfigCSRFTest(unittest.TestCase):
@@ -156,6 +158,50 @@ class MetacmdCSRFTest(unittest.TestCase):
         self.assertEqual(
             'attachment;filename="export.metacmd.xml"',
             request.RESPONSE.headers['Content-Disposition'])
+
+
+class MetamodelCSRFTest(unittest.TestCase):
+
+    def make_request(self, **values):
+        data = {
+            'REQUEST_METHOD': 'POST',
+            'BASE0': 'https://zms.example',
+            'HTTP_ORIGIN': 'https://zms.example',
+        }
+        data.update(values)
+        request = mock_http.MockHTTPRequest(data)
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token)
+        return request
+
+    def test_meta_model_requests_require_post(self):
+        manager = ZMSMetaobjManager()
+        request = self.make_request(REQUEST_METHOD='GET')
+
+        with self.assertRaises(zExceptions.MethodNotAllowed):
+            manager.manage_changeProperties(
+                'eng', REQUEST=request, RESPONSE=request.RESPONSE)
+        with self.assertRaises(zExceptions.MethodNotAllowed):
+            manager.manage_ajaxChangeProperties(
+                'ZMS', request, request.RESPONSE)
+
+    def test_meta_model_request_requires_valid_token(self):
+        manager = ZMSMetaobjManager()
+        request = self.make_request()
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeProperties(
+                'eng', REQUEST=request, RESPONSE=request.RESPONSE)
+
+    def test_metadata_request_requires_valid_token(self):
+        manager = ZMSMetadictManager()
+        request = self.make_request()
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeMetaProperties(
+                'BTN_EXPORT', 'eng', request, request.RESPONSE)
 
 
 class DeploymentConfigTest(unittest.TestCase):

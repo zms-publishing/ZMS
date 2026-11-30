@@ -2,8 +2,9 @@
 <html lang="en" tal:define="
 	standard modules/Products.zms/standard;
 	pilutil modules/Products.zms/pilutil;
+	csrfutil modules/Products.zms/csrfutil;
 	filter_manager python:here.getFilterManager();
-	csrf_token python:here.getConfigCSRFToken(request);">
+	csrf_token python:csrfutil.get_token(request);">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="
 	data-path python:here.getRootElement().getRefObjPath(here);

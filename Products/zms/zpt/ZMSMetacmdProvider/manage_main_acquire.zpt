@@ -4,10 +4,10 @@
 <body tal:attributes="class python:here.zmi_body_class(id='metas_acquire')">
 
 <tal:block tal:define="
-		master python:here.getPortalMaster();
-		masterMetaCmdIds python:master.getMetaCmdIds();
-		acquireObjs python:[(None,x,master.getMetaCmd(x)['name']) for x in masterMetaCmdIds];
-		">
+	master python:here.getPortalMaster();
+	masterMetaCmdIds python:master.getMetaCmdIds();
+	acquireObjs python:[(None,x,master.getMetaCmd(x)['name']) for x in masterMetaCmdIds];
+	">
 
 <tal:block tal:define="dummy0 python:acquireObjs.sort()"></tal:block>
 	<tal:block tal:content="structure python:here.zmi_manage_tabs_message(here,request)">zmi_manage_tabs_message</tal:block>

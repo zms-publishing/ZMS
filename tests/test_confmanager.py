@@ -6,12 +6,8 @@ from unittest.mock import Mock, patch
 import zExceptions
 from OFS import misc_
 
-from Products.zms import mock_http
-from Products.zms._confmanager import (
-    CONFIG_CSRF_SESSION_KEY,
-    CONFIG_CSRF_TOKEN_NAME,
-    ConfManager,
-)
+from Products.zms import csrfutil, mock_http
+from Products.zms._confmanager import ConfManager
 
 
 class ConfigCSRFTest(unittest.TestCase):
@@ -29,18 +25,18 @@ class ConfigCSRFTest(unittest.TestCase):
         data.update(values)
         request = mock_http.MockHTTPRequest(data)
         request.form = data.copy()
-        token = ConfManager.getConfigCSRFToken(self.manager, request)
-        request.set(CONFIG_CSRF_TOKEN_NAME, token)
-        request.form[CONFIG_CSRF_TOKEN_NAME] = token
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token)
+        request.form[csrfutil.CSRF_TOKEN_NAME] = token
         return request
 
     def test_token_is_stable_within_session(self):
         request = self.make_request()
 
-        token = ConfManager.getConfigCSRFToken(self.manager, request)
+        token = csrfutil.get_token(request)
 
-        self.assertEqual(token, request.SESSION.get(CONFIG_CSRF_SESSION_KEY))
-        self.assertEqual(token, ConfManager.getConfigCSRFToken(self.manager, request))
+        self.assertEqual(token, request.SESSION.get(csrfutil.CSRF_SESSION_KEY))
+        self.assertEqual(token, csrfutil.get_token(request))
 
     def test_valid_post_is_accepted(self):
         request = self.make_request()
@@ -55,14 +51,14 @@ class ConfigCSRFTest(unittest.TestCase):
 
     def test_missing_token_is_rejected(self):
         request = self.make_request()
-        request.set(CONFIG_CSRF_TOKEN_NAME, '')
+        request.set(csrfutil.CSRF_TOKEN_NAME, '')
 
         with self.assertRaises(zExceptions.Forbidden):
             self.manager._validateCustomizeRequest(request)
 
     def test_wrong_token_is_rejected(self):
         request = self.make_request()
-        request.set(CONFIG_CSRF_TOKEN_NAME, 'wrong-token')
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
 
         with self.assertRaises(zExceptions.Forbidden):
             self.manager._validateCustomizeRequest(request)
@@ -85,6 +81,31 @@ class ConfigCSRFTest(unittest.TestCase):
             HTTP_REFERER='https://zms.example/content/manage_customize?lang=eng')
 
         self.manager._validateCustomizeRequest(request)
+
+    def test_reusable_helper_accepts_custom_operation(self):
+        request = mock_http.MockHTTPRequest({
+            'REQUEST_METHOD': 'POST',
+            'BASE0': 'https://zms.example',
+            'HTTP_ORIGIN': 'https://zms.example',
+        })
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token)
+
+        csrfutil.validate_request(request, operation='meta-command update')
+
+    def test_token_only_validation_supports_legacy_get_mutation(self):
+        request = mock_http.MockHTTPRequest({
+            'REQUEST_METHOD': 'GET',
+            'BASE0': 'https://zms.example',
+            'HTTP_REFERER': 'https://zms.example/content/manage_main',
+        })
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token)
+
+        csrfutil.validate_token(request, operation='legacy update')
+
+        with self.assertRaises(zExceptions.MethodNotAllowed):
+            csrfutil.validate_request(request, operation='legacy update')
 
 
 class DeploymentConfigTest(unittest.TestCase):

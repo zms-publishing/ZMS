@@ -178,6 +178,18 @@
 							</tr>
 						</tbody>	
 				</table>
+				<div class="alert alert-info mx-0 my-4">
+					<i class="far fa-question-circle mr-1"></i> 
+					For <i>deployment-specific</i> system properties, please create a 
+					configuration file <code>$INSTANCE_HOME/etc/zms.conf</code> in the filesystem 
+					and add the necessary system properties there according to the format shown in 
+					<a href="https://github.com/zms-publishing/ZMS/blob/main/Products/zms/etc/zms.conf" 
+					target="_blank">Products/zms/etc/zms.conf</a>. 
+					Use the leading underscore for the first key-segment, e.g. <code>[_ZMS]</code> 
+					to make properties immutable for ZMS. Specific, security sensitive properties 
+					e.g. <code>_ZMS.localfs_*</code> or <code>_opensearch.*</code> will override 
+					ZMS-client's configuration when provided by the configuration file.
+				</div>
 			</div><!-- #System-Properties -->
 
 			<div class="tab-pane fade card" id="Clients" role="tabpanel">

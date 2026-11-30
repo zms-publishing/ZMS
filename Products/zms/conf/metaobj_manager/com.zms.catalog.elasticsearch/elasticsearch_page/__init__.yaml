@@ -4,7 +4,7 @@ elasticsearch_page:
   enabled: 1
   name: elasticsearch-Page
   package: com.zms.catalog.elasticsearch
-  revision: 1.10.3
+  revision: 1.11.0
   type: ZMSDocument
   Attrs:
     - id: icon_clazz

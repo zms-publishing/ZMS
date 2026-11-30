@@ -1,6 +1,13 @@
 from urllib.parse import urlparse
 from opensearchpy import OpenSearch, RequestsHttpConnection
 
+# Helper function preferring zms.conf over ZMI-configured ZMS configuration property
+def _get_system_property(zmscontext, key, default=None):
+	config_value = zmscontext.getConfProperty('_'+key, None)
+	if config_value is None:
+		config_value = zmscontext.getConfProperty(key, default)
+	return config_value
+
 
 def opensearch_get_client(self, REQUEST=None):
 	# ${opensearch.url:https://localhost:9200, https://localhost:9201}
@@ -12,11 +19,11 @@ def opensearch_get_client(self, REQUEST=None):
 	zmscontext = self
 	# Check if the method is called from a ZMS context
 	try:
-		url_string = zmscontext.getConfProperty('opensearch.url')
+		url_string = _get_system_property(zmscontext, 'opensearch.url')
 	except:
 		# Fallback if the method is not called from ZMS context
 		zmscontext = self.content
-		url_string = zmscontext.getConfProperty('opensearch.url', 'https://localhost:9200')
+		url_string = _get_system_property(zmscontext, 'opensearch.url', 'https://localhost:9200')
 
 
 	urls = [url.strip().rstrip('/') for url in url_string.split(',')]
@@ -37,10 +44,10 @@ def opensearch_get_client(self, REQUEST=None):
 				urls.remove(url)
 			if urlparse(url).scheme=='https':
 				use_ssl = True
-	timeout = float(zmscontext.getConfProperty('opensearch.url.timeout', 3))
-	verify = bool(zmscontext.getConfProperty('opensearch.ssl.verify', False))
-	username = zmscontext.getConfProperty('opensearch.username', 'admin')
-	password = zmscontext.getConfProperty('opensearch.password', 'admin')
+	timeout = float(_get_system_property(zmscontext, 'opensearch.url.timeout', 3))
+	verify = bool(_get_system_property(zmscontext, 'opensearch.ssl.verify', False))
+	username = _get_system_property(zmscontext, 'opensearch.username', 'admin')
+	password = _get_system_property(zmscontext, 'opensearch.password', 'admin')
 	auth = (username,password)
 	
 	# CAVE: connection_class RequestsHttpConnection

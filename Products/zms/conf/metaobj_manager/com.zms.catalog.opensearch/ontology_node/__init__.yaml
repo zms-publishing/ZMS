@@ -4,7 +4,7 @@ ontology_node:
   enabled: 0
   name: Ontology-Node
   package: com.zms.catalog.opensearch
-  revision: 1.12.1
+  revision: 1.13.0
   type: ZMSDocument
   Attrs:
     - id: titlealt

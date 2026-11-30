@@ -120,15 +120,21 @@
 					<div class="input-group-append">
 						<a class="btn btn-secondary"
 							hx-post="manage_changeMetaProperties"
-							hx-include="closest form"
+							hx-params="btn,target,lang,id,_zms_csrf_token"
 							hx-target="#zmi_manage_tabs_message"
 							hx-indicator="body"
 							hx-confirm="Do you really want to delete this object?"
 							hx-on:htmx:after-request="remove_row(this)"
 							tal:attributes="
-								hx-post python:'manage_changeMetaProperties?btn=BTN_DELETE&target=zmi_manage_tabs_message&lang=%s&id=%s'%(request.get('lang',here.getPrimaryLanguage()),metadictAttr['id']);
 								hx-confirm python:here.getZMILangStr('MSG_CONFIRM_DELOBJ');
-								title python:here.getZMILangStr('BTN_DELETE')">
+								title python:here.getZMILangStr('BTN_DELETE');
+								hx-vals python:standard.str_json({
+									'btn':'BTN_DELETE',
+									'target':'zmi_manage_tabs_message',
+									'lang':request.get('lang',here.getPrimaryLanguage()),
+									'id':metadictAttr['id'],
+									'_zms_csrf_token':csrf_token
+									}).replace('\042','&quot;');">
 							<i class="fas fa-times"></i>
 						</a>
 					</div>
@@ -254,7 +260,7 @@
 		$fm.attr('target', '_blank');
 		$('input[name="btn"]',$fm).remove();
 		$fm.append('<input type="hidden" name="btn" value="BTN_EXPORT"/>');
-		$fm.submit();
+		HTMLFormElement.prototype.submit.call($fm[0]);
 		return false;
 	}
 

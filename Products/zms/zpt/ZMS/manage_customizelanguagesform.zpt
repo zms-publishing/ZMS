@@ -2,7 +2,9 @@
 <html lang="en" tal:define="
 	dummy0 python:here.zmi_page_request(here,request);
 	zmscontext python:here.getSelf();
-	standard modules/Products.zms/standard">
+	standard modules/Products.zms/standard;
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request)">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="class python:here.zmi_body_class(id='languages config')" hx-boost="true" xmlns:hx-on="https://htmx.org/">
 <header tal:replace="structure python:here.zmi_body_header(here,request,options=here.customize_manage_options())">zmi_body_header</header>
@@ -14,6 +16,7 @@
 <form class="form-horizontal card" id="changeLanguagesForm" action="manage_changeLanguages" method="post" enctype="multipart/form-data">
 	<input type="hidden" name="target" value="languages" />
 	<input type="hidden" name="lang" tal:attributes="value request/lang">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token">
 	<legend class="has_tooltip" 
 		tal:attributes="title python:here.getZMILangStr('TIP_MULTILANG')" 
 		tal:content="python:here.getZMILangStr('TAB_LANGUAGES')">
@@ -47,17 +50,24 @@
 							<span class="btn btn-secondary btn-sm">
 								<input type="checkbox" name="ids:list" tal:attributes="value python:langId" />
 							</span>
-							<button class="btn btn-secondary btn-sm"
+							<div class="btn btn-secondary btn-sm"
 								hx-confirm="Do you really want to delete this object?"
-								hx-get="manage_changeLanguages" 
+								hx-post="manage_changeLanguages"
+								hx-params="btn,target,lang,ids:list,_zms_csrf_token"
 								hx-target="#zmi_manage_tabs_message"
 								hx-on:htmx:after-request="remove_row($(this))"
 								tal:attributes="
 									hx-confirm python:here.getZMILangStr('MSG_CONFIRM_DELOBJ');
-									hx-get python:'manage_changeLanguages?btn=BTN_DELETE&target=zmi_manage_tabs_message&lang=%s&ids:list=%s'%(request.get('lang',here.getPrimaryLanguage()),langId); 
+									hx-vals python:standard.str_json({
+										'btn':'BTN_DELETE',
+										'target':'zmi_manage_tabs_message',
+										'lang':request.get('lang',here.getPrimaryLanguage()),
+										'ids:list':langId,
+										'_zms_csrf_token':csrf_token
+									}).replace('\042','&quot;');
 									title python:here.getZMILangStr('BTN_DELETE')">
 								<i class="fas fa-times"></i>
-							</button>
+							</div>
 
 						</div>
 					</td>
@@ -110,6 +120,7 @@
 <form class="form-horizontal card" id="changeLangDictForm" action="manage_changeLangDictProperties" method="post" enctype="multipart/form-data">
 	<input type="hidden" name="target" value="languages" />
 	<input type="hidden" name="lang" tal:attributes="value request/lang" />
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 	<legend class="has_tooltip"
 		tal:attributes="title python:here.getZMILangStr('TIP_MULTILANGDICT')"
 		tal:content="python:here.getZMILangStr('ATTR_DICTIONARY')">
@@ -151,12 +162,19 @@
 				</span>
 				<button class="btn btn-secondary btn-sm"
 					hx-confirm="Do you really want to delete this object?"
-					hx-get="manage_changeLangDictProperties" 
+					hx-post="manage_changeLangDictProperties"
+					hx-params="btn,target,lang,ids:list,_zms_csrf_token"
 					hx-target="#zmi_manage_tabs_message"
 					hx-on:htmx:after-request="$(this).closest('tr').hide('slow',function(){$(this).closest('tr').remove()})"
 					tal:attributes="
 						hx-confirm python:here.getZMILangStr('MSG_CONFIRM_DELOBJ');
-						hx-get python:'manage_changeLangDictProperties?btn=BTN_DELETE&target=zmi_manage_tabs_message&lang=%s&ids:list=%s'%(request.get('lang',here.getPrimaryLanguage()),langDict['key']); 
+						hx-vals python:str('''{
+							'btn':'BTN_DELETE',
+							'target':'zmi_manage_tabs_message',
+							'lang':'%s',
+							'ids:list':'%s',
+							'_zms_csrf_token':'%s'
+							}'''%(request.get('lang',here.getPrimaryLanguage()),langDict['key'],csrf_token)).replace('\n','').replace('\t','').replace('\'','\042');
 						title python:here.getZMILangStr('BTN_DELETE')">
 					<i class="fas fa-times"></i>
 				</button>
@@ -194,6 +212,7 @@
 <div id="importLangDict" class="d-none">
 <form class="form-horizontal" action="manage_changeLangDictProperties" method="post" enctype="multipart/form-data">
 	<input type="hidden" name="lang" tal:attributes="value request/lang">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token">
 	<div class="form-group col-12">
 		<div class="custom-file">
 			<input type="file" name="file" id="file" class="custom-file-input" value="" 

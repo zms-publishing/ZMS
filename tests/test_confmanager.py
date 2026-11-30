@@ -11,6 +11,7 @@ from Products.zms._confmanager import ConfManager
 from Products.zms.ZMSMetacmdProvider import ZMSMetacmdProvider
 from Products.zms.ZMSMetadictManager import ZMSMetadictManager
 from Products.zms.ZMSMetaobjManager import ZMSMetaobjManager
+from Products.zms._multilangmanager import MultiLanguageManager
 
 
 class ConfigCSRFTest(unittest.TestCase):
@@ -202,6 +203,30 @@ class MetamodelCSRFTest(unittest.TestCase):
         with self.assertRaises(zExceptions.Forbidden):
             manager.manage_changeMetaProperties(
                 'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+
+class MultilangCSRFTest(unittest.TestCase):
+
+    def make_request(self):
+        request = mock_http.MockHTTPRequest({
+            'REQUEST_METHOD': 'POST',
+            'BASE0': 'https://zms.example',
+            'HTTP_ORIGIN': 'https://zms.example',
+        })
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token + '-invalid')
+        return request
+
+    def test_language_requests_require_valid_token(self):
+        manager = MultiLanguageManager()
+        request = self.make_request()
+
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeLanguages(
+                'eng', 'BTN_DELETE', request, request.RESPONSE)
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeLangDictProperties(
+                'eng', 'BTN_DELETE', request, request.RESPONSE)
 
 
 class DeploymentConfigTest(unittest.TestCase):

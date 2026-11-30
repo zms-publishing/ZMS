@@ -5,14 +5,14 @@
 <header tal:replace="structure python:here.zmi_body_header(here,request,options=here.customize_manage_options())">zmi_body_header</header>
 <div id="zmi-tab">
 <tal:block tal:define="
-		execution_options python:[
-			(0,'Normal: Execute server-side, then redirect back to the UI'),
-			(1,'Omit UI: Execute without rendering any management UI (headless)'),
-			(2,'Script: Client-side JavaScript execution')];
-		action python:'manage_changeMetacmds';
-		metaCmdIds python:standard.sort_list(here.getMetaCmdIds());
-		metaCmds python:[here.getMetaCmd(x) for x in metaCmdIds];
-		packages python:standard.sort_list(standard.distinct_list([x.get('package','') for x in metaCmds]));">
+	execution_options python:[
+		(0,'Normal: Execute server-side, then redirect back to the UI'),
+		(1,'Omit UI: Execute without rendering any management UI (headless)'),
+		(2,'Script: Client-side JavaScript execution')];
+	action python:'manage_changeMetacmds';
+	metaCmdIds python:standard.sort_list(here.getMetaCmdIds());
+	metaCmds python:[here.getMetaCmd(x) for x in metaCmdIds];
+	packages python:standard.sort_list(standard.distinct_list([x.get('package','') for x in metaCmds]));">
 
 <tal:block tal:content="structure python:here.zmi_breadcrumbs(here,request,extra=[here.manage_sub_options()[0]]+[{'action':'?id=%s'%x['id'],'label':x['name']} for x in metaCmds if x['id']==request.get('id')])">zmi_breadcrumbs</tal:block>
 
@@ -181,7 +181,7 @@
 				</div>
 			</div><!-- .form-group -->
 			<div class="form-group row">
-				<div class="controls save"">
+				<div class="controls save">
 					<button name="btn" type="submit" class="btn btn-primary" value="BTN_INSERT" tal:content="python:here.getZMILangStr('BTN_INSERT')">Insert</button>
 				</div>
 			</div><!-- .form-group -->

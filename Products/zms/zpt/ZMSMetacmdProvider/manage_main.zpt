@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" tal:define="zmscontext python:here.getSelf(); standard modules/Products.zms/standard">
+<html lang="en" tal:define="
+	zmscontext python:here.getSelf();
+	standard modules/Products.zms/standard;
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request);">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="class python:here.zmi_body_class(id='metas config')">
 <header tal:replace="structure python:here.zmi_body_header(here,request,options=here.customize_manage_options())">zmi_body_header</header>
@@ -21,6 +25,7 @@
 		<form class="form-horizontal" name="editForm" tal:attributes="action action" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="id" tal:attributes="value request/id" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 
 			<div class="form-group row">
 				<label for="el_id" class="col-sm-3 control-label mandatory"><span tal:content="python:here.getZMILangStr('ATTR_ID')">Id</span></label>
@@ -140,6 +145,7 @@
 	<div id="insertObj" class="inner">
 		<form class="form-horizontal" tal:attributes="action action" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="lang" tal:attributes="value request/lang">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token">
 			<div class="form-group row">
 				<label class="col-sm-3 control-label mandatory" for="_id"><span tal:content="python:here.getZMILangStr('ATTR_ID')">Id</span></label>
 				<div class="col-sm-9"><input class="form-control" type="text" name="_id"></div>
@@ -193,6 +199,7 @@
 	<div id="importConf" class="inner">
 		<form class="form-horizontal" tal:attributes="action action" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="lang" tal:attributes="value request/lang">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token">
 			<div class="form-group col-12">
 				<div class="custom-file">
 					<input type="file" name="file" id="file" class="custom-file-input" value=""
@@ -240,6 +247,7 @@
 
 <form class="form-horizontal card" tal:attributes="action action" method="post" enctype="multipart/form-data">
 	<input type="hidden" name="lang" tal:attributes="value request/lang">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token">
 	<legend class="has_tooltip"
 		tal:attributes="title python:here.getZMILangStr('TIP_METACMD')">
 		<span tal:content="python:here.getZMILangStr('TAB_METACMD')">Metacmd</span>
@@ -392,18 +400,10 @@ function zmiExportBtnClick(sender,btn,target) {
 		target="_blank";
 	}
 	var $fm = $(sender).closest("form");
-	if (target=="_blank") {
-		var href = $fm.attr('action')+'?lang='+getZMILang()+'&btn='+btn;
-		$('input[name="id"]:text,input[name="ids:list"]:checked',$fm).each(function(){
-			href += '&ids:list='+$(this).val();
-		});
-		window.open(href);
-	}
-	else {
-		$fm.attr("target",target);
-		$fm.append('<input type="hidden" name="btn" value="'+btn+'"/>');
-		$fm.submit();
-	}
+	$fm.attr("target",target);
+	$('input[name="btn"]',$fm).remove();
+	$fm.append('<input type="hidden" name="btn" value="'+btn+'"/>');
+	$fm.submit();
 	return false;
 }
 

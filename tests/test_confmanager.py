@@ -8,6 +8,7 @@ from OFS import misc_
 
 from Products.zms import csrfutil, mock_http
 from Products.zms._confmanager import ConfManager
+from Products.zms.ZMSMetacmdProvider import ZMSMetacmdProvider
 
 
 class ConfigCSRFTest(unittest.TestCase):
@@ -106,6 +107,55 @@ class ConfigCSRFTest(unittest.TestCase):
 
         with self.assertRaises(zExceptions.MethodNotAllowed):
             csrfutil.validate_request(request, operation='legacy update')
+
+
+class MetacmdCSRFTest(unittest.TestCase):
+
+    def setUp(self):
+        self.provider = ZMSMetacmdProvider()
+
+    def make_request(self, **values):
+        data = {
+            'REQUEST_METHOD': 'POST',
+            'BASE0': 'https://zms.example',
+            'HTTP_ORIGIN': 'https://zms.example',
+        }
+        data.update(values)
+        request = mock_http.MockHTTPRequest(data)
+        request.form = data.copy()
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token)
+        request.form[csrfutil.CSRF_TOKEN_NAME] = token
+        return request
+
+    def test_export_requires_post(self):
+        request = self.make_request(REQUEST_METHOD='GET')
+
+        with self.assertRaises(zExceptions.MethodNotAllowed):
+            self.provider.manage_changeMetacmds(
+                'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+    def test_export_requires_valid_token(self):
+        request = self.make_request()
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        with self.assertRaises(zExceptions.Forbidden):
+            self.provider.manage_changeMetacmds(
+                'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+    def test_valid_export_post_is_accepted(self):
+        request = self.make_request(ids=[])
+        self.provider.getMetaCmdIds = Mock(return_value=[])
+        self.provider.getXmlHeader = Mock(return_value='<xml />')
+        self.provider.toXmlString = Mock(return_value='')
+
+        result = self.provider.manage_changeMetacmds(
+            'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+        self.assertEqual('<xml />', result)
+        self.assertEqual(
+            'attachment;filename="export.metacmd.xml"',
+            request.RESPONSE.headers['Content-Disposition'])
 
 
 class DeploymentConfigTest(unittest.TestCase):

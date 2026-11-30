@@ -18,6 +18,7 @@ import os
 from zope.interface import implementer
 # Product Imports.
 from Products.zms import standard
+from Products.zms import csrfutil
 from Products.zms import zopeutil
 from Products.zms import IZMSMetacmdProvider, IZMSConfigurationProvider, IZMSRepositoryProvider
 from Products.zms import ZMSItem
@@ -508,6 +509,7 @@ class ZMSMetacmdProvider(
     @zpublish
     def manage_changeMetacmds(self, btn, lang, REQUEST, RESPONSE):
         """Handle ZMI actions for meta-commands (acquire/save/copy/delete/export/import/insert)."""
+        csrfutil.validate_request(REQUEST, operation='meta-command request')
         message = ''
         id = REQUEST.get('id', '')
         

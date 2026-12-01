@@ -21,6 +21,7 @@ from ZPublisher import zpublish
 # Product Imports.
 from Products.zms import _fileutil
 from Products.zms import _xmllib
+from Products.zms import csrfutil
 from Products.zms import standard
 from Products.zms import yamlutil
 
@@ -432,6 +433,7 @@ class MultiLanguageManager(object):
     @zpublish
     def manage_changeLanguages(self, lang, btn, REQUEST, RESPONSE):
       """Handle ZMI language management actions (save/delete) and redirect with message."""
+      csrfutil.validate_request(REQUEST, operation='language request')
 
       target = REQUEST.get('target', None)
 
@@ -546,6 +548,7 @@ class MultiLanguageManager(object):
     @zpublish
     def manage_changeLangDictProperties(self, lang, btn, REQUEST, RESPONSE=None):
         """Handle ZMI language-dictionary actions (save/delete/import/export)."""
+        csrfutil.validate_request(REQUEST, operation='language dictionary request')
         
         target = REQUEST.get('target', None)
 

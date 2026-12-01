@@ -23,11 +23,14 @@ def manage_repository_gitstatus( self ):
 		# --- Display form.
 		# -------------------------
 		base_path = self.get_conf_basepath(id='')
-		base_status = ''
+		has_valid_roles = len([x for x in request['AUTHENTICATED_USER'].getRolesInContext(self) if x in ['Manager','ZMSAdminstrator']]) > 0
+		base_path_exists = os.path.isdir(base_path)
 		try:
-			standard.localfs_readPath(base_path)
+			base_path_permitted = standard.localfs_readPath(base_path, context=self)
 		except:
-			base_status = standard.writeError(self,'can\'t read base_path')
+			base_path_permitted = False
+		message = ''
+		git_commands = []
 
 		html.append('<!DOCTYPE html>')
 		html.append('<html lang="en">')
@@ -42,11 +45,8 @@ def manage_repository_gitstatus( self ):
 		html.append('<input type="hidden" name="came_from" value="%s"/>'%came_from)
 		html.append('<legend>GIT-Status, Current Branch = %s</legend>'%(git_branch))
 
-		message = ''
-		git_commands = []
-		if len([x for x in request['AUTHENTICATED_USER'].getRolesInContext(self) if x in ['Manager','ZMSAdminstrator']]) > 0:
+		if has_valid_roles and base_path_exists:
 			os.chdir(base_path)
-
 			# GIT checkout branch
 			if self.getConfProperty('ZMSRepository.git.server.branch.checkout', 0) == 1:
 				git_commands.append( 'git checkout %s'%(git_branch) )
@@ -70,7 +70,22 @@ def manage_repository_gitstatus( self ):
 			# result = os.system(command)
 			message = '<pre class="zmi-log rounded-0"><b style="color:#8d9eaf;">>> %s</b><br/><br/>%s</pre>'%(gcmd,str(result))
 		else:
-			message = 'Error: To execute this function a user role Manager or ZMSAdministrator is needed.'
+			if not has_valid_roles:
+				message = '''
+					<div class="alert alert-warning my-3" role="alert">
+						Warning: To execute this function a user role Manager or ZMSAdministrator is needed.
+					</div>'''
+			if not base_path_exists:
+				message += '''
+					<div class="alert alert-warning my-3" role="alert">
+						Warning: The configured working-copy path does not exist in the file system: 
+						<code>%s</code>.
+					</div>'''%base_path
+		if not base_path_permitted:
+			message += '''
+				<div class="alert alert-warning my-3" role="alert">
+					Warning: Add working-copy path <code>%s</code> to ZMS-configuration <code>ZMS.localfs_read/write</code>.
+				</div>'''%base_path
 		html.append(message)
 		html.append('<div class="card-body">')
 		html.append('<div class="form-group row">')

@@ -3,10 +3,15 @@
 	global standard modules/Products.zms/standard;
 	global zopeutil modules/Products/zms/zopeutil;
 	global session python:standard.get_session(here);"></tal:block
-><tal:block tal:condition="python:standard.get_session_value(here,'zmi-manage-system',0)==1"><tal:block tal:content="structure python:here.manage_system(here,request)"></tal:block></tal:block
+><tal:block tal:condition="python:standard.get_session_value(here,'zmi-manage-system',0)==1"
+	><tal:block tal:content="structure python:here.manage_system(here,request)"></tal:block
+></tal:block
 ><tal:block tal:condition="not:python:standard.get_session_value(here,'zmi-manage-system',0)==1"
 ><!DOCTYPE html>
-<html lang="en" tal:define="zmscontext python:here.getSelf();">
+<html lang="en" tal:define="
+	zmscontext python:here.getSelf();
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request);">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="class python:here.zmi_body_class(id='metas config metaobj')" xmlns:hx-on="https://htmx.org/">
 <header tal:replace="structure python:here.zmi_body_header(here,request,options=here.customize_manage_options())">zmi_body_header</header>
@@ -22,6 +27,7 @@
 	<div id="insertObj" class="inner">
 		<form class="form-horizontal card p-3" name="insertObjForm" action="manage_changeProperties" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="lang" tal:attributes="value request/lang"/>
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="key" value="obj"/>
 			<div class="form-group row meta_id">
 				<label for="_meta_id" class="col-sm-2 control-label mandatory"><span tal:content="python:here.getZMILangStr('ATTR_ID')">Id</span></label>
@@ -63,6 +69,7 @@
 	<legend tal:content="python:here.getZMILangStr('ZMSMetamodelProvider')">Content Model</legend>
 	<input type="hidden" name="key" value="all"/>
 	<input type="hidden" name="lang" tal:attributes="value request/lang"/>
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 
 	<div class="d-flex flex-row justify-content-between align-items-start py-2 sticky-controls">
 		<div class="btn-group m-2 text-nowrap" role="group" aria-label="Object Class Selector">
@@ -521,6 +528,7 @@
 
 <form tal:condition="python:not request.get('id')" class="form-horizontal card" action="manage_changeProperties" method="post" enctype="multipart/form-data">
 	<input type="hidden" name="lang" tal:attributes="value request/lang"/>
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 	<legend class="has_tooltip"
 		tal:attributes="title python:here.getZMILangStr('TIP_METAOBJ')">
 		<span tal:content="python:here.getZMILangStr('TAB_METAOBJ')">Metaobj</span>
@@ -750,8 +758,12 @@
 		var b = $container.hasClass('enabled')?0:1;
 		// Set wait-cursor.
 		$ZMI.setCursorWait('zmiEnabledBtnClick');
-		// JQuery.AJAX.get
-		$.get( 'manage_ajaxChangeProperties?id='+id+'&lang='+getZMILang()+'&setEnabled:int='+b,function(data) {
+		$.post('manage_ajaxChangeProperties', {
+			id: id,
+			lang: getZMILang(),
+			'setEnabled:int': b,
+			_zms_csrf_token: $('input[name="_zms_csrf_token"]').val()
+		}, function(data) {
 			// Reset wait-cursor.
 			$ZMI.setCursorAuto('zmiEnabledBtnClick');
 			// Get object-id.
@@ -772,11 +784,17 @@
 	 */
 	function zmiExportBtnClick(sender) {
 		var $fm = $(sender).closest('form');
-		var href = $fm.attr('action')+'?lang='+getZMILang()+'&btn=BTN_EXPORT';
-		$('input[name="id"]:text,input[name="ids:list"]:checked',$fm).each(function(){
-			href += '&ids:list='+$(this).val();
-		});
-		window.open(href);
+		$fm.attr('target', '_blank');
+		$('input[name="btn"]',$fm).remove();
+		$fm.append('<input type="hidden" name="btn" value="BTN_EXPORT"/>');
+		$('input[name="ids:list"].zmi-export-id',$fm).remove();
+		var detail_id = $('input[name="id"]',$fm).first().val();
+		if (detail_id && !$('input[name="ids:list"]:checked',$fm).length) {
+			$fm.append('<input type="hidden" class="zmi-export-id" name="ids:list">')
+				.find('.zmi-export-id:last')
+				.val(detail_id);
+		}
+		$fm.submit();
 		return false;
 	}
 

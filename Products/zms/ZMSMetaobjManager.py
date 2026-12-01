@@ -20,6 +20,7 @@ import time
 import zipfile
 from ZPublisher import zpublish
 # Product Imports.
+from Products.zms import csrfutil
 from Products.zms import standard
 from Products.zms import zopeutil
 from Products.zms import _blobfields
@@ -1294,6 +1295,7 @@ class ZMSMetaobjManager(object):
       @return: XML result payload when C{RESPONSE} is passed.
       @rtype: C{str} | C{None}
       """
+      csrfutil.validate_request(REQUEST, operation='meta-model AJAX request')
       xml = self.getXmlHeader()
       xml += '<result '
       xml += ' id="%s"'%id
@@ -1346,6 +1348,7 @@ class ZMSMetaobjManager(object):
         @return: Redirect response or localized status message.
         @rtype: C{object} | C{str}
         """
+        csrfutil.validate_request(REQUEST, operation='meta-model request')
         old_model = copy.deepcopy(self.model)
         message = ''
         messagekey = 'manage_tabs_message'

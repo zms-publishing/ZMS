@@ -13,11 +13,13 @@ def manage_repository_gitconfig(self, request=None):
 	if came_from.find('?') > 0:
 		came_from = came_from[:came_from.find('?')]
 	base_path = self.get_conf_basepath(id='')
-	base_status = ''
+	has_valid_roles = len([x for x in request['AUTHENTICATED_USER'].getRolesInContext(self) if x in ['Manager','ZMSAdminstrator']]) > 0
+	base_path_exists = os.path.isdir(base_path)
 	try:
-		standard.localfs_readPath(base_path)
+		base_path_permitted = standard.localfs_readPath(base_path, context=self)
 	except:
-		base_status = standard.writeError(self,'can\'t read base_path')
+		base_path_permitted = False
+	message = ''
 
 	html.append('<!DOCTYPE html>')
 	html.append('<html lang="en">')
@@ -60,6 +62,22 @@ def manage_repository_gitconfig(self, request=None):
 	else:
 		html.append('<div class="card-body">')
 		html.append('<div class="alert alert-info m-0 mb-4">IMPORTANT NOTE: Please make sure that a certificate based communication with the GIT server is configured properly on the system</div>')
+		if not has_valid_roles:
+			html.append('''
+				<div class="alert alert-warning my-3" role="alert">
+					Warning: To execute this function a user role Manager or ZMSAdministrator is needed.
+				</div>''')
+		if not base_path_exists:
+			html.append('''
+				<div class="alert alert-warning my-3" role="alert">
+					Warning: The configured working-copy path does not exist in the file system: 
+					<code>%s</code>.
+				</div>'''%base_path)
+		if not base_path_permitted:
+			html.append('''
+				<div class="alert alert-warning m-0 mb-4" role="alert">
+					Warning: Add working-copy path <code>%s</code> to ZMS-configuration <code>ZMS.localfs_read/write</code>.
+				</div>'''%base_path)
 		html.append('<div class="form-group row">')
 		html.append('<label for="url" class="col-sm-2 control-label mandatory">Working-copy</label>')
 		html.append('<div class="col-sm-10"><input class="form-control" name="path" type="text" size="25" value="%s" readonly></div>'%base_path)

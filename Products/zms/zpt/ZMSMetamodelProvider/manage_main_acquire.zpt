@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" tal:define="zmscontext python:here.getSelf(); standard modules/Products.zms/standard">
+<html lang="en" tal:define="
+	zmscontext python:here.getSelf();
+	standard modules/Products.zms/standard;
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request)">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:define="metaObjIds python:here.getMetaobjIds();
 		metaObjs python:[here.getMetaobj(x) for x in metaObjIds];
@@ -29,6 +33,7 @@
 		<form class="form-horizontal card-body pt-4" action="manage_changeProperties" method="post" enctype="multipart/form-data"
 			tal:define="dummy0 python:acquireObjs.sort()">
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="target" tal:attributes="value python:request['URL'].split('/')[-1]" />
 			<div title="Step-1: SELECT configuration file"
 				class="badge badge-dark position-absolute mr-1"
@@ -60,6 +65,7 @@
 		<form class="form-horizontal card-body pt-4" action="manage_changeProperties" method="post" enctype="multipart/form-data" target="_parent"
 			tal:define="dummy0 python:acquireObjs.sort()">
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="immediately:int" value="1" />
 			<div title="Step-2: ACQUIRE configuration file"
 				class="badge badge-dark position-absolute mr-1"

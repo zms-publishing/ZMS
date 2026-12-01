@@ -4,7 +4,7 @@ adwords:
   enabled: 1
   name: Adwords (Toptreffer)
   package: com.zms.catalog.opensearch
-  revision: 1.12.1
+  revision: 1.13.0
   type: ZMSRecordSet
   Attrs:
     - id: records

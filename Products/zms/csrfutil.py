@@ -13,6 +13,7 @@ import secrets
 from urllib.parse import urlsplit
 
 from AccessControl.SecurityInfo import ModuleSecurityInfo
+import OFS.misc_
 import zExceptions
 
 
@@ -71,6 +72,9 @@ def validate_token(request, operation='ZMS request'):
     @param request: Current Zope request.
     @param operation: Human-readable operation used in validation errors.
     """
+    if not _validation_enabled():
+        return
+
     source = request.get('HTTP_ORIGIN') or request.get('HTTP_REFERER')
     if source:
         target = request.get('BASE0') or request.get('URL0') or request.get('URL')
@@ -85,6 +89,16 @@ def validate_token(request, operation='ZMS request'):
     if not isinstance(expected, str) or not isinstance(submitted, str) or \
             not hmac.compare_digest(expected, submitted):
         raise zExceptions.Forbidden('Invalid CSRF token for %s.' % operation)
+
+
+def _validation_enabled():
+    """Return whether deployment configuration enables CSRF validation."""
+    zms = getattr(OFS.misc_.misc_, 'zms', None)
+    confdict = zms.get('confdict', {}) if isinstance(zms, dict) else {}
+    value = confdict.get('_ZMS.csrf_validation_enabled', True)
+    if isinstance(value, str):
+        return value.strip().lower() not in ('0', 'false', 'no', 'off')
+    return bool(value)
 
 
 def _request_origin(url):

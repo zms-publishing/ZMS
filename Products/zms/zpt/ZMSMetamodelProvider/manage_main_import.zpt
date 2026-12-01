@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" 
 	tal:define="standard modules/Products.zms/standard;
-		zmscontext python:here.getSelf(); 
+		zmscontext python:here.getSelf();
+		csrfutil modules/Products.zms/csrfutil;
+		csrf_token python:csrfutil.get_token(request);
 		bnobody python:int(request.get('ZMS_NO_BODY','')!='');">
 	<head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 	<script tal:condition="python:not bnobody">
@@ -25,6 +27,7 @@
 		<form tal:condition="python:request.get('section')!='import'"
 			class="form-horizontal card-body" action="manage_changeProperties" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="target" tal:attributes="value python:request['URL'].split('/')[-1]" />
 
 
@@ -62,6 +65,7 @@
 		<form tal:condition="python:request.get('section')=='import'"
 			class="form-horizontal card-body" action="manage_changeProperties" method="post" enctype="multipart/form-data" target="_parent">
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<tal:block tal:condition="python:request.get('temp_import_file_id')">
 				<input type="hidden" name="temp_import_file_id" tal:attributes="value request/temp_import_file_id" />
 				<tal:block tal:define="global

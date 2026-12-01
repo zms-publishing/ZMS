@@ -125,7 +125,9 @@ function renew_sort_options(this_table) {
 				</select>
 				<div class="input-group-append">
 					<a class="btn btn-secondary" title="Delete Meta Attribute"
-						hx-get="manage_changeMetaProperties?btn=BTN_DELETE&target=zmi_manage_tabs_message&lang=${lang}&id=${old_id}"
+						hx-post="manage_changeMetaProperties"
+						hx-vals='{"btn":"BTN_DELETE","target":"zmi_manage_tabs_message","lang":"${lang}","id":"${old_id}"}'
+						hx-include="closest form"
 						hx-target="#zmi_manage_tabs_message"
 						hx-on:htmx:after-request="remove_row(this)">
 						<i class="fas fa-times"></i>

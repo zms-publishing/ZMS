@@ -13,6 +13,7 @@ import sys
 import time
 from ZPublisher import zpublish
 # Product Imports.
+from Products.zms import csrfutil
 from Products.zms import standard
 
 
@@ -240,6 +241,7 @@ class ZMSMetadictManager(object):
     @zpublish
     def manage_changeMetaProperties(self, btn, lang, REQUEST, RESPONSE=None):
       """Handle add/edit/delete/copy/import/export/reorder actions for meta-dictionary attributes."""
+      csrfutil.validate_request(REQUEST, operation='metadata request')
       message = ''
       extra = {}
       t0 = time.time()

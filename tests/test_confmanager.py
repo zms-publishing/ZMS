@@ -8,6 +8,10 @@ from OFS import misc_
 
 from Products.zms import csrfutil, mock_http
 from Products.zms._confmanager import ConfManager
+from Products.zms.ZMSMetacmdProvider import ZMSMetacmdProvider
+from Products.zms.ZMSMetadictManager import ZMSMetadictManager
+from Products.zms.ZMSMetaobjManager import ZMSMetaobjManager
+from Products.zms._multilangmanager import MultiLanguageManager
 
 
 class ConfigCSRFTest(unittest.TestCase):
@@ -69,6 +73,27 @@ class ConfigCSRFTest(unittest.TestCase):
         with self.assertRaises(zExceptions.Forbidden):
             self.manager._validateCustomizeRequest(request)
 
+    def test_validation_can_be_disabled_by_deployment_config(self):
+        request = self.make_request(HTTP_ORIGIN='https://attacker.example')
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        for value in (False, 'False', '0', 'off'):
+            with self.subTest(value=value), patch.object(
+                    misc_.misc_, 'zms',
+                    {'confdict': {'_ZMS.csrf_validation_enabled': value}},
+                    create=True):
+                self.manager._validateCustomizeRequest(request)
+
+    def test_disabled_validation_still_requires_post(self):
+        request = self.make_request(REQUEST_METHOD='GET')
+
+        with patch.object(
+                misc_.misc_, 'zms',
+                {'confdict': {'_ZMS.csrf_validation_enabled': 'False'}},
+                create=True):
+            with self.assertRaises(zExceptions.MethodNotAllowed):
+                self.manager._validateCustomizeRequest(request)
+
     def test_malformed_origin_post_is_rejected(self):
         request = self.make_request(HTTP_ORIGIN='null', BASE0='')
 
@@ -106,6 +131,123 @@ class ConfigCSRFTest(unittest.TestCase):
 
         with self.assertRaises(zExceptions.MethodNotAllowed):
             csrfutil.validate_request(request, operation='legacy update')
+
+
+class MetacmdCSRFTest(unittest.TestCase):
+
+    def setUp(self):
+        self.provider = ZMSMetacmdProvider()
+
+    def make_request(self, **values):
+        data = {
+            'REQUEST_METHOD': 'POST',
+            'BASE0': 'https://zms.example',
+            'HTTP_ORIGIN': 'https://zms.example',
+        }
+        data.update(values)
+        request = mock_http.MockHTTPRequest(data)
+        request.form = data.copy()
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token)
+        request.form[csrfutil.CSRF_TOKEN_NAME] = token
+        return request
+
+    def test_export_requires_post(self):
+        request = self.make_request(REQUEST_METHOD='GET')
+
+        with self.assertRaises(zExceptions.MethodNotAllowed):
+            self.provider.manage_changeMetacmds(
+                'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+    def test_export_requires_valid_token(self):
+        request = self.make_request()
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        with self.assertRaises(zExceptions.Forbidden):
+            self.provider.manage_changeMetacmds(
+                'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+    def test_valid_export_post_is_accepted(self):
+        request = self.make_request(ids=[])
+        self.provider.getMetaCmdIds = Mock(return_value=[])
+        self.provider.getXmlHeader = Mock(return_value='<xml />')
+        self.provider.toXmlString = Mock(return_value='')
+
+        result = self.provider.manage_changeMetacmds(
+            'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+        self.assertEqual('<xml />', result)
+        self.assertEqual(
+            'attachment;filename="export.metacmd.xml"',
+            request.RESPONSE.headers['Content-Disposition'])
+
+
+class MetamodelCSRFTest(unittest.TestCase):
+
+    def make_request(self, **values):
+        data = {
+            'REQUEST_METHOD': 'POST',
+            'BASE0': 'https://zms.example',
+            'HTTP_ORIGIN': 'https://zms.example',
+        }
+        data.update(values)
+        request = mock_http.MockHTTPRequest(data)
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token)
+        return request
+
+    def test_meta_model_requests_require_post(self):
+        manager = ZMSMetaobjManager()
+        request = self.make_request(REQUEST_METHOD='GET')
+
+        with self.assertRaises(zExceptions.MethodNotAllowed):
+            manager.manage_changeProperties(
+                'eng', REQUEST=request, RESPONSE=request.RESPONSE)
+        with self.assertRaises(zExceptions.MethodNotAllowed):
+            manager.manage_ajaxChangeProperties(
+                'ZMS', request, request.RESPONSE)
+
+    def test_meta_model_request_requires_valid_token(self):
+        manager = ZMSMetaobjManager()
+        request = self.make_request()
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeProperties(
+                'eng', REQUEST=request, RESPONSE=request.RESPONSE)
+
+    def test_metadata_request_requires_valid_token(self):
+        manager = ZMSMetadictManager()
+        request = self.make_request()
+        request.set(csrfutil.CSRF_TOKEN_NAME, 'wrong-token')
+
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeMetaProperties(
+                'BTN_EXPORT', 'eng', request, request.RESPONSE)
+
+
+class MultilangCSRFTest(unittest.TestCase):
+
+    def make_request(self):
+        request = mock_http.MockHTTPRequest({
+            'REQUEST_METHOD': 'POST',
+            'BASE0': 'https://zms.example',
+            'HTTP_ORIGIN': 'https://zms.example',
+        })
+        token = csrfutil.get_token(request)
+        request.set(csrfutil.CSRF_TOKEN_NAME, token + '-invalid')
+        return request
+
+    def test_language_requests_require_valid_token(self):
+        manager = MultiLanguageManager()
+        request = self.make_request()
+
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeLanguages(
+                'eng', 'BTN_DELETE', request, request.RESPONSE)
+        with self.assertRaises(zExceptions.Forbidden):
+            manager.manage_changeLangDictProperties(
+                'eng', 'BTN_DELETE', request, request.RESPONSE)
 
 
 class DeploymentConfigTest(unittest.TestCase):

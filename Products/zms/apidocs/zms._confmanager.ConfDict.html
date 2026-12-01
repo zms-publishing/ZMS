@@ -258,6 +258,16 @@
         
 
         
+            <div class="itemName"><code><a href="zms._confmanager.html#PRIVATE_PROPERTIES" class="internal-link" title="zms._confmanager.PRIVATE_PROPERTIES">PRIVATE<wbr></wbr>_PROPERTIES</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="zms._confmanager.html#UNINHERITED_PROPERTIES" class="internal-link" title="zms._confmanager.UNINHERITED_PROPERTIES">UNINHERITED<wbr></wbr>_PROPERTIES</a></code>
             </div>
         
@@ -298,7 +308,7 @@
         </div>
 
         <div class="extrasDocstring">
-          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ConfDict</span>(object): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L66" class="sourceLink">(source)</a></code></p>
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ConfDict</span>(object): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L94" class="sourceLink">(source)</a></code></p>
           <p><a href="classIndex.html#zms._confmanager.ConfDict">View In Hierarchy</a></p>
         </div>
 
@@ -319,7 +329,7 @@
     
     <td>Class Method</td>
     <td><code><a href="#get" class="internal-link" title="zms._confmanager.ConfDict.get">get</a></code></td>
-    <td>Return the global ZMS system configuration dictionary by reading system-configuration from $ZMS_HOME/etc/zms.conf.</td>
+    <td>Return the merged, process-wide ZMS system configuration.</td>
   </tr><tr class="classvariable">
     
     <td>Class Variable</td>
@@ -346,7 +356,7 @@
     
     @classmethod<br />
     <span class="py-keyword">def</span> <span class="py-defname">forName</span><span class="function-signature">(cls, name)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L101">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L141">
       
       (source)
     </a>
@@ -375,7 +385,7 @@
     
     @classmethod<br />
     <span class="py-keyword">def</span> <span class="py-defname">get</span><span class="function-signature">(cls)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L71">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L99">
       
       (source)
     </a>
@@ -387,8 +397,15 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Return the global ZMS system configuration dictionary by reading system-configuration from $ZMS_HOME/etc/zms.conf.</p>
-<p>On first call the dictionary is built by reading <tt class="rst-docutils rst-literal">etc/zms.conf</tt> from both the ZMS product home and the current INSTANCE_HOME.  All <tt class="rst-docutils rst-literal">section.option</tt> pairs found in the INI-formatted file are merged into a flat <tt class="rst-docutils rst-literal">dict</tt>.  Subsequent calls return the already-built dict from the class variable <tt class="rst-docutils rst-literal">__confdict__</tt> without re-reading the files.</p>
+    <div><p>Return the merged, process-wide ZMS system configuration.</p>
+<p>Two INI files are considered, in this order:</p>
+<ol class="rst-simple">
+<li>The ZMS product file at <tt class="rst-docutils rst-literal">Products/zms/etc/zms.conf</tt>.</li>
+<li>The instance file at <tt class="rst-docutils rst-literal">$INSTANCE_HOME/etc/zms.conf</tt>, if present.</li>
+</ol>
+<p>The instance file acts as an overlay and need not be a complete copy of the product file. It may contain only additional settings or replacements for specific values. Each <tt class="rst-docutils rst-literal">[section]</tt> option is flattened to a <tt class="rst-docutils rst-literal">section.option</tt> dictionary key. Later values replace earlier values with the same key.</p>
+<p>Names beginning with <tt class="rst-docutils rst-literal">_</tt> reserve the flattened key for deployment configuration. For example, <tt class="rst-docutils rst-literal">[_ZMS] <span class="pre">localfs_read=...</span></tt> becomes <tt class="rst-docutils rst-literal">_ZMS.localfs_read</tt>. Such deployment-owned values cannot be persisted or changed through the ZMS configuration UI; remove or alter them in the instance <tt class="rst-docutils rst-literal">zms.conf</tt> and restart the Zope process.</p>
+<p>The resulting dictionary is cached after the first read.</p>
 <table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><tt class="rst-docutils rst-literal">dict</tt></td><td class="fieldArgDesc">Merged configuration dictionary from all <tt class="rst-docutils rst-literal">zms.conf</tt> files.</td></tr></table></div>
   </div>
 </div><div class="baseclassvariable">
@@ -403,7 +420,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">__confdict__</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L69">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L97">
       
       (source)
     </a>

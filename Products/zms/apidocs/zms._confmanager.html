@@ -193,6 +193,16 @@
         
 
         
+            <div class="itemName"><code><a href="#PRIVATE_PROPERTIES" class="internal-link" title="zms._confmanager.PRIVATE_PROPERTIES">PRIVATE<wbr></wbr>_PROPERTIES</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#UNINHERITED_PROPERTIES" class="internal-link" title="zms._confmanager.UNINHERITED_PROPERTIES">UNINHERITED<wbr></wbr>_PROPERTIES</a></code>
             </div>
         
@@ -234,6 +244,16 @@
 
         
             <div class="itemName"><code><a href="zms.content_extraction.html" class="internal-link" title="zms.content_extraction">content<wbr></wbr>_extraction</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="zms.csrfutil.html" class="internal-link" title="zms.csrfutil">csrfutil</a></code>
             </div>
         
 
@@ -1083,16 +1103,6 @@
         
 
         
-            <div class="itemName"><code><a href="zms._zpublish_guard.html" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
-            </div>
-        
-
-    </li><li class="private">
-        
-        
-        
-
-        
             <div class="itemName"><code><a href="zms._zreferableitem.html" class="internal-link" title="zms._zreferableitem">_zreferableitem</a></code>
             </div>
         
@@ -1123,6 +1133,16 @@
 
         
             <div class="itemName"><code><a href="index.html#getData" class="internal-link" title="zms.getData">get<wbr></wbr>Data</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#getProperty" class="internal-link" title="zms.getProperty">get<wbr></wbr>Property</a></code>
             </div>
         
 
@@ -1166,6 +1186,16 @@
             </div>
         
 
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#_zpublish_guard" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -1175,7 +1205,17 @@
         <div class="childrenKindTitle">Variables</div>
         <ul>
     
-    <li class="private">
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#security" class="internal-link" title="zms.security">security</a></code>
+            </div>
+        
+
+    </li><li class="private">
         
         
         
@@ -1230,7 +1270,7 @@
 <p>Configuration infrastructure for ZMS.</p>
 <p>This module concentrates the low-level helpers and the main manager class used to read, store, and expose configuration in a ZMS site.  It covers three main areas:</p>
 <ol class="rst-simple">
-<li>Global system configuration: <tt class="rst-docutils rst-literal">ConfDict</tt> loads and caches values from <tt class="rst-docutils rst-literal">etc/zms.conf</tt> so process-wide settings are available as a flat dictionary.</li>
+<li>Global system configuration: <tt class="rst-docutils rst-literal">ConfDict</tt> loads and caches values from the product's <tt class="rst-docutils rst-literal">Products/zms/etc/zms.conf</tt>, followed by the optional instance's <tt class="rst-docutils rst-literal">$INSTANCE_HOME/etc/zms.conf</tt>. The instance file may be a partial configuration: its values override matching product values while all unspecified product values remain available. Section and option names are flattened to <tt class="rst-docutils rst-literal">section.option</tt>. Keys whose flattened name starts with <tt class="rst-docutils rst-literal">_</tt> are deployment-owned. They are read exclusively from these files and cannot be created, changed, deleted, inherited from another portal, or exposed as ZODB configuration values through the ZMS UI.</li>
 <li>Site configuration import and persistence: module-level helper <tt class="rst-docutils rst-literal">initConf</tt> and methods on <tt class="rst-docutils rst-literal">ConfManager</tt> import zipped packages, repository-backed configuration trees, and single XML files.</li>
 <li>Configuration service layer: <tt class="rst-docutils rst-literal">ConfManager</tt> provides access to configuration properties, design and system customization actions, and delegates to related managers such as workflow, filter, meta-object, text-format, media database, and catalog adapters.</li>
 </ol>
@@ -1271,6 +1311,11 @@
   </tr><tr class="constant">
     
     <td>Constant</td>
+    <td><code><a href="#PRIVATE_PROPERTIES" class="internal-link" title="zms._confmanager.PRIVATE_PROPERTIES">PRIVATE<wbr></wbr>_PROPERTIES</a></code></td>
+    <td><span class="undocumented">Undocumented</span></td>
+  </tr><tr class="constant">
+    
+    <td>Constant</td>
     <td><code><a href="#UNINHERITED_PROPERTIES" class="internal-link" title="zms._confmanager.UNINHERITED_PROPERTIES">UNINHERITED<wbr></wbr>_PROPERTIES</a></code></td>
     <td><span class="undocumented">Undocumented</span></td>
   </tr>
@@ -1294,7 +1339,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getRegistry</span><span class="function-signature">()</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1550">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1637">
       
       (source)
     </a>
@@ -1321,7 +1366,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">initConf</span><span class="function-signature">(self, pattern)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L124">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L164">
       
       (source)
     </a>
@@ -1347,7 +1392,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">__REGISTRY__</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1549">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1636">
       
       (source)
     </a>
@@ -1365,6 +1410,40 @@
 </div><div class="baseconstant">
   
   
+  <a name="zms._confmanager.PRIVATE_PROPERTIES">
+    
+  </a>
+  <a name="PRIVATE_PROPERTIES">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">PRIVATE_PROPERTIES</span>: <code>list[<wbr></wbr>str]</code> =
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L78">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#PRIVATE_PROPERTIES" title="zms._confmanager.PRIVATE_PROPERTIES">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    <table class="valueTable"><tr class="fieldStart"><td class="fieldName">Value</td></tr><tr><td><pre class="constant-value"><code>[<wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ZMS.private</span><span class="rst-variable-quote">'</span>,
+ <wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ZMS.security</span><span class="rst-variable-quote">'</span>,
+ <wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ZMS.conf</span><span class="rst-variable-quote">'</span>,
+ <wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ZMS.localfs</span><span class="rst-variable-quote">'</span>,
+ <wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ZMSRepository.</span><span class="rst-variable-quote">'</span>,
+ <wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ZMSAdministrator.</span><span class="rst-variable-quote">'</span>,
+ <wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ZMSFormulator.</span><span class="rst-variable-quote">'</span>,
+<span class="rst-variable-ellipsis">...</span></code></pre></td></tr></table>
+  </div>
+</div><div class="baseconstant">
+  
+  
   <a name="zms._confmanager.UNINHERITED_PROPERTIES">
     
   </a>
@@ -1374,7 +1453,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">UNINHERITED_PROPERTIES</span>: <code>list[<wbr></wbr>str]</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L64">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L73">
       
       (source)
     </a>

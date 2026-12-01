@@ -144,7 +144,27 @@
         
 
         
+            <div class="itemName"><code><a href="#is_mandatory_column" class="internal-link" title="zms.zmssqldb.is_mandatory_column">is<wbr></wbr>_mandatory<wbr></wbr>_column</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#manage_addZMSSqlDb" class="internal-link" title="zms.zmssqldb.manage_addZMSSqlDb">manage_add<wbr></wbr>ZMSSql<wbr></wbr>Db</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#sanitize_sqlparam" class="internal-link" title="zms.zmssqldb.sanitize_sqlparam">sanitize<wbr></wbr>_sqlparam</a></code>
             </div>
         
 
@@ -204,6 +224,16 @@
 
         
             <div class="itemName"><code><a href="zms.content_extraction.html" class="internal-link" title="zms.content_extraction">content<wbr></wbr>_extraction</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="zms.csrfutil.html" class="internal-link" title="zms.csrfutil">csrfutil</a></code>
             </div>
         
 
@@ -1053,16 +1083,6 @@
         
 
         
-            <div class="itemName"><code><a href="zms._zpublish_guard.html" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
-            </div>
-        
-
-    </li><li class="private">
-        
-        
-        
-
-        
             <div class="itemName"><code><a href="zms._zreferableitem.html" class="internal-link" title="zms._zreferableitem">_zreferableitem</a></code>
             </div>
         
@@ -1093,6 +1113,16 @@
 
         
             <div class="itemName"><code><a href="index.html#getData" class="internal-link" title="zms.getData">get<wbr></wbr>Data</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#getProperty" class="internal-link" title="zms.getProperty">get<wbr></wbr>Property</a></code>
             </div>
         
 
@@ -1136,6 +1166,16 @@
             </div>
         
 
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#_zpublish_guard" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -1145,7 +1185,17 @@
         <div class="childrenKindTitle">Variables</div>
         <ul>
     
-    <li class="private">
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#security" class="internal-link" title="zms.security">security</a></code>
+            </div>
+        
+
+    </li><li class="private">
         
         
         
@@ -1244,8 +1294,18 @@
   </tr><tr class="function">
     
     <td>Function</td>
+    <td><code><a href="#is_mandatory_column" class="internal-link" title="zms.zmssqldb.is_mandatory_column">is<wbr></wbr>_mandatory<wbr></wbr>_column</a></code></td>
+    <td>Return True if a reflected SQLAlchemy column needs a value on INSERT.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
     <td><code><a href="#manage_addZMSSqlDb" class="internal-link" title="zms.zmssqldb.manage_addZMSSqlDb">manage_add<wbr></wbr>ZMSSql<wbr></wbr>Db</a></code></td>
     <td>Create a new SQL database content object in the current container.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#sanitize_sqlparam" class="internal-link" title="zms.zmssqldb.sanitize_sqlparam">sanitize<wbr></wbr>_sqlparam</a></code></td>
+    <td>Sanitize and normalize a request parameter to a given type, preventing SQL injection.</td>
   </tr><tr class="variable">
     
     <td>Variable</td>
@@ -1262,6 +1322,35 @@
           <div class="basefunction">
   
   
+  <a name="zms.zmssqldb.is_mandatory_column">
+    
+  </a>
+  <a name="is_mandatory_column">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span> <span class="py-defname">is_mandatory_column</span><span class="function-signature">(column)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L269">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#is_mandatory_column" title="zms.zmssqldb.is_mandatory_column">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Return True if a reflected SQLAlchemy column needs a value on INSERT.</p>
+<p>A column is mandatory if it is NOT NULL, has no server default, is not computed and is not filled by the database (primary key or auto increment).</p>
+<table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">column:</span>sqlalchemy.Column</td><td class="fieldArgDesc">Reflected column.</td></tr><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer">bool</td><td class="fieldArgDesc">True if the ZMI should mark the column as mandatory.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
   <a name="zms.zmssqldb.manage_addZMSSqlDb">
     
   </a>
@@ -1272,7 +1361,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">manage_addZMSSqlDb</span><span class="function-signature">(self, lang, _sort_id, REQUEST, RESPONSE)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L65">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L66">
       
       (source)
     </a>
@@ -1286,6 +1375,58 @@
     
     <div><p>Create a new SQL database content object in the current container.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">self:</span>OFS.ObjectManager.ObjectManager</td><td class="fieldArgDesc">Container that receives the SQL database object.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">lang:</span>str</td><td class="fieldArgDesc">Active content language.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">_sort<wbr></wbr>_id:</span>int</td><td class="fieldArgDesc">Sort position after which the new object is inserted.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">REQUEST:</span>ZPublisher.HTTPRequest.HTTPRequest</td><td class="fieldArgDesc">Current request containing add-form values.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">RESPONSE:</span>ZPublisher.HTTPResponse.HTTPResponse</td><td class="fieldArgDesc">Response used for redirect handling.</td></tr></table></div>
   </div>
+</div><div class="basefunction">
+  
+  
+  <a name="zms.zmssqldb.sanitize_sqlparam">
+    
+  </a>
+  <a name="sanitize_sqlparam">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span> <span class="py-defname">sanitize_sqlparam</span><span class="function-signature">(value, param_type=str, allowed_values=None, default=<span class="rst-variable-quote">'</span><span class="rst-variable-string"></span><span class="rst-variable-quote">'</span>)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L100">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#sanitize_sqlparam" title="zms.zmssqldb.sanitize_sqlparam">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Sanitize and normalize a request parameter to a given type, preventing SQL injection.</p>
+<p>This helper function ensures that parameters extracted from HTTP requests are:</p>
+<ul class="rst-simple">
+<li>Normalized to the expected type (converting lists to single values)</li>
+<li>Validated against allowed values (if specified)</li>
+<li>Safe for use in SQL queries by handling multiple obfuscation/encoding techniques</li>
+</ul>
+<table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">value:</span>object (str, list, tuple, or None)</td><td class="fieldArgDesc">The raw parameter value from REQUEST.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">param<wbr></wbr>_type:</span>type</td><td class="fieldArgDesc">Expected type for the parameter. Defaults to str.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">allowed<wbr></wbr>_values:</span>list, tuple, or None</td><td class="fieldArgDesc">Optional list/tuple of allowed string values. If specified, the normalized value must be in this set, otherwise default is returned. Values in this whitelist bypass obfuscation processing for performance (whitelist validation is inherently safe).</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">default:</span>object</td><td class="fieldArgDesc">Value to return if normalization fails or value is invalid.</td></tr><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer">object</td><td class="fieldArgDesc">Normalized value of the specified type, or default if invalid.</td></tr><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>ValueError</code></td><td><p>If param_type is not a supported type (str, int, float, bool).</p>
+<p>Performance Optimization: When <tt class="rst-docutils rst-literal">allowed_values</tt> is specified, values that are already in the whitelist are returned immediately without processing through the full obfuscation pipeline. This is safe because whitelisted values are inherently protected (e.g., 'asc', 'desc' cannot contain SQL injection). This optimization provides ~3-4x performance improvement for whitelisted parameters.</p>
+<p>Obfuscation Handling: This function handles the following obfuscation techniques to prevent bypasses:</p>
+<ul class="rst-simple">
+<li>URL encoding (%27, %20, etc.)</li>
+<li>HTML entities (&amp;#39;, &amp;apos;, etc.)</li>
+<li>Unicode escape sequences (\u0027, \U00000027, etc.)</li>
+<li>Hex escape sequences (\x27, \x00, etc.)</li>
+<li>Octal escape sequences (\047, etc.)</li>
+<li>SQL comment sequences (--, /*, *, etc.)</li>
+<li>Null byte injection (\0, \x00)</li>
+<li>Internal whitespace and special characters</li>
+<li>Double encoding (recursive decoding)</li>
+</ul>
+<p>Examples: # Convert list parameter to single string value qorder = sanitize_sqlparam(['col1', 'col2'], param_type=str)  # 'col2'</p>
+<p># Normalize with allowed values (e.g., for ORDER BY direction) # Values in whitelist return immediately without sanitization qorderdir = sanitize_sqlparam(['asc', 'desc'], param_type=str, allowed_values=('asc', 'desc'), default='asc')  # 'desc' (fast path: no obfuscation processing)</p>
+<p># Convert to integer with bounds checking page = sanitize_sqlparam('42', param_type=int, default=1)  # 42</p>
+<p># Handle obfuscated SQL injection col = sanitize_sqlparam("col%27; DROP", param_type=str)  # 'col; DROP' (URL decoded, quotes/comments removed)</p>
+</td></tr></table></div>
+  </div>
 </div><div class="basevariable">
   
   
@@ -1298,7 +1439,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_addZMSSqlDbForm</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L62">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L63">
       
       (source)
     </a>

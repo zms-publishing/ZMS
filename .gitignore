@@ -11,6 +11,7 @@ var/mediafolder/*
 
 *~
 .*.swp
+*VIEW*
 
 /.idea/
 /**/BAK/*
@@ -25,8 +26,9 @@ docker/**/Extensions/*
 !docker/**/Extensions/Readme.md
 docker/**/postgres/data/*
 !docker/**/postgres/data/
+docker/**/postgres/data_15/*
+!docker/**/postgres/data_15/
 docker/**/opensearch/data/*
 !docker/**/opensearch/data/
 docker/**/elastic/data/*
 !docker/**/elastic/data/
-

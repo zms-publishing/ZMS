@@ -612,14 +612,6 @@
             <div class="kind">Module</div>
             <div class="privacy">PRIVATE</div>
             <div class="summary">_zmsattributecontainer.py - ZMS Attribute Container for Custom Attribute Storage and Management</div>
-          </li><li id="zms._zpublish_guard">
-            
-            <div class="fullName">zms<wbr></wbr>._zpublish<wbr></wbr>_guard</div>
-            <div class="url">zms._zpublish_guard.html</div>
-            <div class="type">Module</div>
-            <div class="kind">Module</div>
-            <div class="privacy">PRIVATE</div>
-            <div class="summary">_zpublish_guard.py - ZPublisher Guard API</div>
           </li><li id="zms._zreferableitem">
             
             <div class="fullName">zms<wbr></wbr>._zreferableitem</div>
@@ -644,6 +636,14 @@
             <div class="kind">Module</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">content_extraction.py - ZMS Content Extraction Toolkit for Search Indexing</div>
+          </li><li id="zms.csrfutil">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil</div>
+            <div class="url">zms.csrfutil.html</div>
+            <div class="type">Module</div>
+            <div class="kind">Module</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Reusable CSRF helpers for ZMS management requests.</div>
           </li><li id="zms.llmapi">
             
             <div class="fullName">zms<wbr></wbr>.llmapi</div>
@@ -812,6 +812,14 @@
             <div class="kind">Module</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">zopeutil.py - ZMS Zope Utility for Object Management and Data Handling</div>
+          </li><li id="zms._zpublish_guard">
+            
+            <div class="fullName">zms<wbr></wbr>._zpublish<wbr></wbr>_guard</div>
+            <div class="url">index.html#_zpublish_guard</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Default-deny: mark every public method of every class in this package as not publishable via URL (``@zpublish(False)``), unless it carries an explicit ``@zpublish`` mark in the source.</div>
           </li><li id="zms._directory_regs">
             
             <div class="fullName">zms<wbr></wbr>._directory<wbr></wbr>_regs</div>
@@ -828,6 +836,22 @@
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Add a new directory to the registry.</div>
+          </li><li id="zms.security">
+            
+            <div class="fullName">zms<wbr></wbr>.security</div>
+            <div class="url">index.html#security</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.getProperty">
+            
+            <div class="fullName">zms<wbr></wbr>.get<wbr></wbr>Property</div>
+            <div class="url">index.html#getProperty</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Get the type of property 'id'.</div>
           </li><li id="zms.initialize">
             
             <div class="fullName">zms<wbr></wbr>.initialize</div>
@@ -6340,6 +6364,14 @@
             <div class="kind">Constant</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms._confmanager.PRIVATE_PROPERTIES">
+            
+            <div class="fullName">zms<wbr></wbr>._confmanager<wbr></wbr>.PRIVATE<wbr></wbr>_PROPERTIES</div>
+            <div class="url">zms._confmanager.html#PRIVATE_PROPERTIES</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._confmanager.ConfDict">
             
             <div class="fullName">zms<wbr></wbr>._confmanager<wbr></wbr>.<wbr></wbr>Conf<wbr></wbr>Dict</div>
@@ -6363,7 +6395,7 @@
             <div class="type">Function</div>
             <div class="kind">Class Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return the global ZMS system configuration dictionary by reading system-configuration from $ZMS_HOME/etc/zms.conf.</div>
+            <div class="summary">Return the merged, process-wide ZMS system configuration.</div>
           </li><li id="zms._confmanager.ConfDict.forName">
             
             <div class="fullName">zms<wbr></wbr>._confmanager<wbr></wbr>.<wbr></wbr>Conf<wbr></wbr>Dict<wbr></wbr>.for<wbr></wbr>Name</div>
@@ -6604,6 +6636,22 @@
             <div class="kind">Instance Variable</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms._confmanager.ConfManager.is_deployment_conf_property">
+            
+            <div class="fullName">zms<wbr></wbr>._confmanager<wbr></wbr>.<wbr></wbr>Conf<wbr></wbr>Manager<wbr></wbr>.is<wbr></wbr>_deployment<wbr></wbr>_conf<wbr></wbr>_property</div>
+            <div class="url">zms._confmanager.ConfManager.html#is_deployment_conf_property</div>
+            <div class="type">Function</div>
+            <div class="kind">Static Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Return whether a property can only be supplied by instance config.</div>
+          </li><li id="zms._confmanager.ConfManager._validateCustomizeRequest">
+            
+            <div class="fullName">zms<wbr></wbr>._confmanager<wbr></wbr>.<wbr></wbr>Conf<wbr></wbr>Manager<wbr></wbr>._validate<wbr></wbr>Customize<wbr></wbr>Request</div>
+            <div class="url">zms._confmanager.ConfManager.html#_validateCustomizeRequest</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Reject non-POST, cross-origin, or missing-token configuration requests.</div>
           </li><li id="zms._confmanager.ConfManager.manage_customizeSystem">
             
             <div class="fullName">zms<wbr></wbr>._confmanager<wbr></wbr>.<wbr></wbr>Conf<wbr></wbr>Manager<wbr></wbr>.manage_customize<wbr></wbr>System</div>
@@ -6779,7 +6827,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">getMetaCmdDescription</div>
+            <div class="summary">Return metacmddescription.</div>
           </li><li id="zms._confmanager.ConfManager.getMetaCmd">
             
             <div class="fullName">zms<wbr></wbr>._confmanager<wbr></wbr>.<wbr></wbr>Conf<wbr></wbr>Manager<wbr></wbr>.get<wbr></wbr>Meta<wbr></wbr>Cmd</div>
@@ -7730,14 +7778,6 @@
             <div class="url">zms._deprecatedapi.DeprecatedAPI.html#ajaxGetChildNodes</div>
             <div class="type">Function</div>
             <div class="kind">Method</div>
-            <div class="privacy">PUBLIC</div>
-            <div class="summary"><span class="undocumented">Undocumented</span></div>
-          </li><li id="zms._deprecatedapi.PUBLISHED_VIA_URL">
-            
-            <div class="fullName">zms<wbr></wbr>._deprecatedapi<wbr></wbr>.PUBLISHED<wbr></wbr>_VIA<wbr></wbr>_URL</div>
-            <div class="url">zms._deprecatedapi.html#PUBLISHED_VIA_URL</div>
-            <div class="type">Attribute</div>
-            <div class="kind">Constant</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._enummanager.EnumManager">
@@ -9387,7 +9427,7 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattrdefault.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.getobjattr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.getobjattr</div>
@@ -9395,7 +9435,7 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattr.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.setobjattr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.setobjattr</div>
@@ -9403,7 +9443,7 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Set objattr.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.cloneobjattr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.cloneobjattr</div>
@@ -9411,7 +9451,7 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'cloneobjattr'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs</div>
@@ -9419,7 +9459,15 @@
             <div class="type">Class</div>
             <div class="kind">Class</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Provide helpers for ObjAttrs.</div>
+            <div class="summary"><span class="undocumented">No class docstring; 0/1 class variable, 4/27 methods documented</span></div>
+          </li><li id="zms._objattrs.ObjAttrs.security">
+            
+            <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.security</div>
+            <div class="url">zms._objattrs.ObjAttrs.html#security</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.ajaxGetObjOptions">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.ajax<wbr></wbr>Get<wbr></wbr>Obj<wbr></wbr>Options</div>
@@ -9435,7 +9483,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattrs.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjAttr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Attr</div>
@@ -9443,7 +9491,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattr.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjAttrLabel">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Attr<wbr></wbr>Label</div>
@@ -9451,7 +9499,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattrlabel.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjOptions">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Options</div>
@@ -9459,7 +9507,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objoptions.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs._getObjAttrName">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>._get<wbr></wbr>Obj<wbr></wbr>Attr<wbr></wbr>Name</div>
@@ -9467,7 +9515,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PRIVATE</div>
-            <div class="summary">Implement '_getObjAttrName'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjAttrName">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Attr<wbr></wbr>Name</div>
@@ -9475,7 +9523,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattrname.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.isDisabledAttr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.is<wbr></wbr>Disabled<wbr></wbr>Attr</div>
@@ -9483,7 +9531,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return whether disabledattr.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjAttrInput">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Attr<wbr></wbr>Input</div>
@@ -9491,7 +9539,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattrinput.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjInput">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Input</div>
@@ -9499,7 +9547,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objinput.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs._getObjAttrValue">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>._get<wbr></wbr>Obj<wbr></wbr>Attr<wbr></wbr>Value</div>
@@ -9507,7 +9555,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PRIVATE</div>
-            <div class="summary">Implement '_getObjAttrValue'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjAttrValue">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Attr<wbr></wbr>Value</div>
@@ -9515,7 +9563,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objattrvalue.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.attr_is_modified">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.attr<wbr></wbr>_is<wbr></wbr>_modified</div>
@@ -9523,7 +9571,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'attr_is_modified'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.getObjProperty">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.get<wbr></wbr>Obj<wbr></wbr>Property</div>
@@ -9531,7 +9579,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return objproperty.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.attr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.attr</div>
@@ -9539,7 +9587,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'attr'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.evalMetaobjAttr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.eval<wbr></wbr>Metaobj<wbr></wbr>Attr</div>
@@ -9547,7 +9595,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'evalMetaobjAttr'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.evalExtensionPoint">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.eval<wbr></wbr>Extension<wbr></wbr>Point</div>
@@ -9555,7 +9603,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'evalExtensionPoint'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.is_active">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.is<wbr></wbr>_active</div>
@@ -9563,7 +9611,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return whether active.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.isActive">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.is<wbr></wbr>Active</div>
@@ -9571,7 +9619,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Return whether active.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.formatObjAttrValue">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.format<wbr></wbr>Obj<wbr></wbr>Attr<wbr></wbr>Value</div>
@@ -9579,7 +9627,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'formatObjAttrValue'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.setReqProperty">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.set<wbr></wbr>Req<wbr></wbr>Property</div>
@@ -9587,7 +9635,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Set reqproperty.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.setObjProperty">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.set<wbr></wbr>Obj<wbr></wbr>Property</div>
@@ -9595,7 +9643,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Set objproperty.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.preloadObjProperty">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.preload<wbr></wbr>Obj<wbr></wbr>Property</div>
@@ -9603,7 +9651,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">ObjAttrs.preloadObjProperty</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrs.manage_changeTempBlobjProperty">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>.manage_change<wbr></wbr>Temp<wbr></wbr>Blobj<wbr></wbr>Property</div>
@@ -9635,7 +9683,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'cloneObjAttrs'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrsManager">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>Manager</div>
@@ -9643,7 +9691,7 @@
             <div class="type">Class</div>
             <div class="kind">Class</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Provide helpers for ObjAttrsManager.</div>
+            <div class="summary"><span class="undocumented">No class docstring; 0/1 instance variable, 1/2 method documented</span></div>
           </li><li id="zms._objattrs.ObjAttrsManager.synchronizeObjAttr">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>Manager<wbr></wbr>.synchronize<wbr></wbr>Obj<wbr></wbr>Attr</div>
@@ -9651,7 +9699,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Implement 'synchronizeObjAttr'.</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms._objattrs.ObjAttrsManager.synchronizeObjAttrs">
             
             <div class="fullName">zms<wbr></wbr>._objattrs<wbr></wbr>.<wbr></wbr>Obj<wbr></wbr>Attrs<wbr></wbr>Manager<wbr></wbr>.synchronize<wbr></wbr>Obj<wbr></wbr>Attrs</div>
@@ -11188,22 +11236,6 @@
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Persist submitted attribute values for all configured object attributes.</div>
-          </li><li id="zms._zpublish_guard.NOT_PUBLISHABLE">
-            
-            <div class="fullName">zms<wbr></wbr>._zpublish<wbr></wbr>_guard<wbr></wbr>.NOT<wbr></wbr>_PUBLISHABLE</div>
-            <div class="url">zms._zpublish_guard.html#NOT_PUBLISHABLE</div>
-            <div class="type">Attribute</div>
-            <div class="kind">Constant</div>
-            <div class="privacy">PUBLIC</div>
-            <div class="summary"><span class="undocumented">Undocumented</span></div>
-          </li><li id="zms._zpublish_guard.apply">
-            
-            <div class="fullName">zms<wbr></wbr>._zpublish<wbr></wbr>_guard<wbr></wbr>.apply</div>
-            <div class="url">zms._zpublish_guard.html#apply</div>
-            <div class="type">Function</div>
-            <div class="kind">Function</div>
-            <div class="privacy">PUBLIC</div>
-            <div class="summary">Mark the listed methods as not publishable, unless already marked.</div>
           </li><li id="zms._zreferableitem._INLINE_LINK_ATTR_RE">
             
             <div class="fullName">zms<wbr></wbr>._zreferableitem<wbr></wbr>._INLINE<wbr></wbr>_LINK<wbr></wbr>_ATTR<wbr></wbr>_RE</div>
@@ -11588,6 +11620,70 @@
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Apply the pdfminer.six library to extract text from a PDF file. Pdfminer.six is a community maintained fork of the original PDFMiner. It is a tool for extracting information from PDF documents. It focuses on getting and analyzing text data...</div>
+          </li><li id="zms.csrfutil.security">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>.security</div>
+            <div class="url">zms.csrfutil.html#security</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.csrfutil.CSRF_SESSION_KEY">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>.CSRF<wbr></wbr>_SESSION<wbr></wbr>_KEY</div>
+            <div class="url">zms.csrfutil.html#CSRF_SESSION_KEY</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.csrfutil.CSRF_TOKEN_NAME">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>.CSRF<wbr></wbr>_TOKEN<wbr></wbr>_NAME</div>
+            <div class="url">zms.csrfutil.html#CSRF_TOKEN_NAME</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.csrfutil.get_token">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>.get<wbr></wbr>_token</div>
+            <div class="url">zms.csrfutil.html#get_token</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Return the session-bound CSRF token for a request.</div>
+          </li><li id="zms.csrfutil.validate_request">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>.validate<wbr></wbr>_request</div>
+            <div class="url">zms.csrfutil.html#validate_request</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Require POST, a same-origin source, and a valid session token.</div>
+          </li><li id="zms.csrfutil.validate_token">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>.validate<wbr></wbr>_token</div>
+            <div class="url">zms.csrfutil.html#validate_token</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Require a same-origin source and a valid session token.</div>
+          </li><li id="zms.csrfutil._validation_enabled">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>._validation<wbr></wbr>_enabled</div>
+            <div class="url">zms.csrfutil.html#_validation_enabled</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Return whether deployment configuration enables CSRF validation.</div>
+          </li><li id="zms.csrfutil._request_origin">
+            
+            <div class="fullName">zms<wbr></wbr>.csrfutil<wbr></wbr>._request<wbr></wbr>_origin</div>
+            <div class="url">zms.csrfutil.html#_request_origin</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Return a normalized <tt class="rst-docutils rst-literal">(scheme, hostname, port)</tt> origin tuple.</div>
           </li><li id="zms.llmapi._EMBEDDING_MODEL_CACHE">
             
             <div class="fullName">zms<wbr></wbr>.llmapi<wbr></wbr>._EMBEDDING<wbr></wbr>_MODEL<wbr></wbr>_CACHE</div>
@@ -11948,6 +12044,22 @@
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.mock_http.MockUser.getUserName">
+            
+            <div class="fullName">zms<wbr></wbr>.mock<wbr></wbr>_http<wbr></wbr>.<wbr></wbr>Mock<wbr></wbr>User<wbr></wbr>.get<wbr></wbr>User<wbr></wbr>Name</div>
+            <div class="url">zms.mock_http.MockUser.html#getUserName</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.mock_http.MockUser.has_permission">
+            
+            <div class="fullName">zms<wbr></wbr>.mock<wbr></wbr>_http<wbr></wbr>.<wbr></wbr>Mock<wbr></wbr>User<wbr></wbr>.has<wbr></wbr>_permission</div>
+            <div class="url">zms.mock_http.MockUser.html#has_permission</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms.mock_http.MockDict">
             
             <div class="fullName">zms<wbr></wbr>.mock<wbr></wbr>_http<wbr></wbr>.<wbr></wbr>Mock<wbr></wbr>Dict</div>
@@ -12243,7 +12355,15 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Rotate image.</div>
+            <div class="summary">Rotate image counter-clockwise by direction degrees. With expand=True the canvas is enlarged to hold the whole image.</div>
+          </li><li id="zms.pilutil.mirror">
+            
+            <div class="fullName">zms<wbr></wbr>.pilutil<wbr></wbr>.mirror</div>
+            <div class="url">zms.pilutil.html#mirror</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Mirror image horizontally ('h') or vertically ('v').</div>
           </li><li id="zms.pilutil.optimize">
             
             <div class="fullName">zms<wbr></wbr>.pilutil<wbr></wbr>.optimize</div>
@@ -12428,6 +12548,14 @@
             <div class="kind">Function</div>
             <div class="privacy">PRIVATE</div>
             <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.rest_api.has_access">
+            
+            <div class="fullName">zms<wbr></wbr>.rest<wbr></wbr>_api<wbr></wbr>.has<wbr></wbr>_access</div>
+            <div class="url">zms.rest_api.html#has_access</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Return True if the current user may view node (View permission or public access).</div>
           </li><li id="zms.rest_api.get_meta_data">
             
             <div class="fullName">zms<wbr></wbr>.rest<wbr></wbr>_api<wbr></wbr>.get<wbr></wbr>_meta<wbr></wbr>_data</div>
@@ -12483,7 +12611,7 @@
             <div class="type">Class</div>
             <div class="kind">Class</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">RestApiController</div>
+            <div class="summary"><span class="undocumented">No class docstring; 0/4 instance variable, 0/1 class variable, 1/21 method documented</span></div>
           </li><li id="zms.rest_api.RestApiController.__init__">
             
             <div class="fullName">zms<wbr></wbr>.rest<wbr></wbr>_api<wbr></wbr>.<wbr></wbr>Rest<wbr></wbr>Api<wbr></wbr>Controller<wbr></wbr>.__init__</div>
@@ -13259,6 +13387,14 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
+            <div class="summary">Checks whether any dictionary in an iterable has the given value for a key.</div>
+          </li><li id="zms.standard._localfs_permitted">
+            
+            <div class="fullName">zms<wbr></wbr>.standard<wbr></wbr>._localfs<wbr></wbr>_permitted</div>
+            <div class="url">zms.standard.html#_localfs_permitted</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PRIVATE</div>
             <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms.standard.localfs_read">
             
@@ -13572,6 +13708,14 @@
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Returns True if given setting is activated in system properties (= in [True,'true','True',1,'1']) or given setting is found in system property ZMS.Features.enabled (either surrounded by % or not) in current client or inherited from portal masters PLEASE NOTE: System properties with prefix ASP...</div>
+          </li><li id="zms.standard._check_restricted_inputs">
+            
+            <div class="fullName">zms<wbr></wbr>.standard<wbr></wbr>._check<wbr></wbr>_restricted<wbr></wbr>_inputs</div>
+            <div class="url">zms.standard.html#_check_restricted_inputs</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
           </li><li id="zms.standard.initutil">
             
             <div class="fullName">zms<wbr></wbr>.standard<wbr></wbr>.initutil</div>
@@ -15564,10 +15708,10 @@
             <div class="kind">Instance Variable</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary"><span class="undocumented">Undocumented</span></div>
-          </li><li id="zms.zmslog.ZMSLog.setProperties">
+          </li><li id="zms.zmslog.ZMSLog.manage_setProperties">
             
-            <div class="fullName">zms<wbr></wbr>.zmslog<wbr></wbr>.<wbr></wbr>ZMSLog<wbr></wbr>.set<wbr></wbr>Properties</div>
-            <div class="url">zms.zmslog.ZMSLog.html#setProperties</div>
+            <div class="fullName">zms<wbr></wbr>.zmslog<wbr></wbr>.<wbr></wbr>ZMSLog<wbr></wbr>.manage_set<wbr></wbr>Properties</div>
+            <div class="url">zms.zmslog.ZMSLog.html#manage_setProperties</div>
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
@@ -15712,6 +15856,14 @@
             
             <div class="fullName">zms<wbr></wbr>.zmsobject<wbr></wbr>.<wbr></wbr>ZMSObject<wbr></wbr>.zmi<wbr></wbr>_navbar<wbr></wbr>_brand</div>
             <div class="url">zms.zmsobject.ZMSObject.html#zmi_navbar_brand</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="undocumented">Undocumented</span></div>
+          </li><li id="zms.zmsobject.ZMSObject.zmi_manage_lang_dropdown">
+            
+            <div class="fullName">zms<wbr></wbr>.zmsobject<wbr></wbr>.<wbr></wbr>ZMSObject<wbr></wbr>.zmi<wbr></wbr>_manage<wbr></wbr>_lang<wbr></wbr>_dropdown</div>
+            <div class="url">zms.zmsobject.ZMSObject.html#zmi_manage_lang_dropdown</div>
             <div class="type">Attribute</div>
             <div class="kind">Class Variable</div>
             <div class="privacy">PUBLIC</div>
@@ -17060,6 +17212,22 @@
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Create a new SQL database content object in the current container.</div>
+          </li><li id="zms.zmssqldb.sanitize_sqlparam">
+            
+            <div class="fullName">zms<wbr></wbr>.zmssqldb<wbr></wbr>.sanitize<wbr></wbr>_sqlparam</div>
+            <div class="url">zms.zmssqldb.html#sanitize_sqlparam</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Sanitize and normalize a request parameter to a given type, preventing SQL injection.</div>
+          </li><li id="zms.zmssqldb.is_mandatory_column">
+            
+            <div class="fullName">zms<wbr></wbr>.zmssqldb<wbr></wbr>.is<wbr></wbr>_mandatory<wbr></wbr>_column</div>
+            <div class="url">zms.zmssqldb.html#is_mandatory_column</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Return True if a reflected SQLAlchemy column needs a value on INSERT.</div>
           </li><li id="zms.zmssqldb.ZMSSqlDb">
             
             <div class="fullName">zms<wbr></wbr>.zmssqldb<wbr></wbr>.<wbr></wbr>ZMSSql<wbr></wbr>Db</div>

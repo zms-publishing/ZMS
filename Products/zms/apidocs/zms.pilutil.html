@@ -161,6 +161,16 @@
         
 
         
+            <div class="itemName"><code><a href="#mirror" class="internal-link" title="zms.pilutil.mirror">mirror</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#optimize" class="internal-link" title="zms.pilutil.optimize">optimize</a></code>
             </div>
         
@@ -251,6 +261,16 @@
 
         
             <div class="itemName"><code><a href="zms.content_extraction.html" class="internal-link" title="zms.content_extraction">content<wbr></wbr>_extraction</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="zms.csrfutil.html" class="internal-link" title="zms.csrfutil">csrfutil</a></code>
             </div>
         
 
@@ -1100,16 +1120,6 @@
         
 
         
-            <div class="itemName"><code><a href="zms._zpublish_guard.html" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
-            </div>
-        
-
-    </li><li class="private">
-        
-        
-        
-
-        
             <div class="itemName"><code><a href="zms._zreferableitem.html" class="internal-link" title="zms._zreferableitem">_zreferableitem</a></code>
             </div>
         
@@ -1140,6 +1150,16 @@
 
         
             <div class="itemName"><code><a href="index.html#getData" class="internal-link" title="zms.getData">get<wbr></wbr>Data</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#getProperty" class="internal-link" title="zms.getProperty">get<wbr></wbr>Property</a></code>
             </div>
         
 
@@ -1183,6 +1203,16 @@
             </div>
         
 
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#_zpublish_guard" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -1192,7 +1222,17 @@
         <div class="childrenKindTitle">Variables</div>
         <ul>
     
-    <li class="private">
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="index.html#security" class="internal-link" title="zms.security">security</a></code>
+            </div>
+        
+
+    </li><li class="private">
         
         
         
@@ -1271,6 +1311,11 @@
   </tr><tr class="function">
     
     <td>Function</td>
+    <td><code><a href="#mirror" class="internal-link" title="zms.pilutil.mirror">mirror</a></code></td>
+    <td>Mirror image horizontally ('h') or vertically ('v').</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
     <td><code><a href="#optimize" class="internal-link" title="zms.pilutil.optimize">optimize</a></code></td>
     <td>Optimize image.</td>
   </tr><tr class="function">
@@ -1282,7 +1327,7 @@
     
     <td>Function</td>
     <td><code><a href="#rotate" class="internal-link" title="zms.pilutil.rotate">rotate</a></code></td>
-    <td>Rotate image.</td>
+    <td>Rotate image counter-clockwise by direction degrees. With expand=True the canvas is enlarged to hold the whole image.</td>
   </tr><tr class="function">
     
     <td>Function</td>
@@ -1387,6 +1432,33 @@
 </div><div class="basefunction">
   
   
+  <a name="zms.pilutil.mirror">
+    
+  </a>
+  <a name="mirror">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span> <span class="py-defname">mirror</span><span class="function-signature">(img, direction=<span class="rst-variable-quote">'</span><span class="rst-variable-string">h</span><span class="rst-variable-quote">'</span>, qual=75)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/pilutil.py#L218">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#mirror" title="zms.pilutil.mirror">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Mirror image horizontally ('h') or vertically ('v').</p></div>
+  </div>
+</div><div class="basefunction">
+  
+  
   <a name="zms.pilutil.optimize">
     
   </a>
@@ -1397,7 +1469,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">optimize</span><span class="function-signature">(img, qual=75)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/pilutil.py#L217">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/pilutil.py#L249">
       
       (source)
     </a>
@@ -1450,7 +1522,7 @@
   <div class="functionHeader">
     
     
-    <span class="py-keyword">def</span> <span class="py-defname">rotate</span><span class="function-signature">(img, direction, qual=75)</span>:
+    <span class="py-keyword">def</span> <span class="py-defname">rotate</span><span class="function-signature">(img, direction, qual=75, expand=False)</span>:
     <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/pilutil.py#L183">
       
       (source)
@@ -1463,7 +1535,7 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Rotate image.</p></div>
+    <div><p>Rotate image counter-clockwise by direction degrees. With expand=True the canvas is enlarged to hold the whole image.</p></div>
   </div>
 </div><div class="basefunction">
   

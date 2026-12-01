@@ -145,6 +145,16 @@
         
 
         
+            <div class="itemName"><code><a href="zms.csrfutil.html" class="internal-link" title="zms.csrfutil">csrfutil</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="zms.IZMSActionListContributor.html" class="internal-link" title="zms.IZMSActionListContributor"><wbr></wbr>IZMSAction<wbr></wbr>List<wbr></wbr>Contributor</a></code>
             </div>
         
@@ -985,16 +995,6 @@
         
 
         
-            <div class="itemName"><code><a href="zms._zpublish_guard.html" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
-            </div>
-        
-
-    </li><li class="private">
-        
-        
-        
-
-        
             <div class="itemName"><code><a href="zms._zreferableitem.html" class="internal-link" title="zms._zreferableitem">_zreferableitem</a></code>
             </div>
         
@@ -1025,6 +1025,16 @@
 
         
             <div class="itemName"><code><a href="#getData" class="internal-link" title="zms.getData">get<wbr></wbr>Data</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#getProperty" class="internal-link" title="zms.getProperty">get<wbr></wbr>Property</a></code>
             </div>
         
 
@@ -1068,6 +1078,16 @@
             </div>
         
 
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_zpublish_guard" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -1077,7 +1097,17 @@
         <div class="childrenKindTitle">Variables</div>
         <ul>
     
-    <li class="private">
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#security" class="internal-link" title="zms.security">security</a></code>
+            </div>
+        
+
+    </li><li class="private">
         
         
         
@@ -1157,6 +1187,11 @@
     <td>Module</td>
     <td><code><a href="zms.content_extraction.html" class="internal-link" title="zms.content_extraction">content<wbr></wbr>_extraction</a></code></td>
     <td>content_extraction.py - ZMS Content Extraction Toolkit for Search Indexing</td>
+  </tr><tr class="module">
+    
+    <td>Module</td>
+    <td><code><a href="zms.csrfutil.html" class="internal-link" title="zms.csrfutil">csrfutil</a></code></td>
+    <td>Reusable CSRF helpers for ZMS management requests.</td>
   </tr><tr class="module">
     
     <td>Module</td>
@@ -1580,11 +1615,6 @@
   </tr><tr class="module private">
     
     <td>Module</td>
-    <td><code><a href="zms._zpublish_guard.html" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code></td>
-    <td>_zpublish_guard.py - ZPublisher Guard API</td>
-  </tr><tr class="module private">
-    
-    <td>Module</td>
     <td><code><a href="zms._zreferableitem.html" class="internal-link" title="zms._zreferableitem">_zreferableitem</a></code></td>
     <td>_zreferableitem.py - ZMS Referable Item Mixin for Internal Reference Handling and Link Validation</td>
   </tr>
@@ -1607,6 +1637,11 @@
   </tr><tr class="function">
     
     <td>Function</td>
+    <td><code><a href="#getProperty" class="internal-link" title="zms.getProperty">get<wbr></wbr>Property</a></code></td>
+    <td>Get the type of property 'id'.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
     <td><code><a href="#getText" class="internal-link" title="zms.getText">get<wbr></wbr>Text</a></code></td>
     <td><span class="undocumented">Undocumented</span></td>
   </tr><tr class="function">
@@ -1624,6 +1659,16 @@
     <td>Function</td>
     <td><code><a href="#translate_path" class="internal-link" title="zms.translate_path">translate<wbr></wbr>_path</a></code></td>
     <td>translate path</td>
+  </tr><tr class="variable">
+    
+    <td>Variable</td>
+    <td><code><a href="#security" class="internal-link" title="zms.security">security</a></code></td>
+    <td><span class="undocumented">Undocumented</span></td>
+  </tr><tr class="function private">
+    
+    <td>Function</td>
+    <td><code><a href="#_zpublish_guard" class="internal-link" title="zms._zpublish_guard">_zpublish<wbr></wbr>_guard</a></code></td>
+    <td>Default-deny: mark every public method of every class in this package as not publishable via URL (``@zpublish(False)``), unless it carries an explicit ``@zpublish`` mark in the source.</td>
   </tr><tr class="variable private">
     
     <td>Variable</td>
@@ -1647,7 +1692,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">create_session_storage_if_neccessary</span><span class="function-signature">(context)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L402">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L468">
       
       (source)
     </a>
@@ -1674,7 +1719,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getData</span><span class="function-signature">(cell)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L378">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L444">
       
       (source)
     </a>
@@ -1691,6 +1736,35 @@
 </div><div class="basefunction">
   
   
+  <a name="zms.getProperty">
+    
+  </a>
+  <a name="getProperty">
+    
+  </a>
+  <div class="functionHeader">
+    
+    @zpublish(<wbr></wbr>False)<br />@security.protected(<wbr></wbr>access_contents_information)<br />
+    <span class="py-keyword">def</span> <span class="py-defname">getProperty</span><span class="function-signature">(self, id, d=None)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L193">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#getProperty" title="zms.getProperty">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Get the type of property 'id'.</p>
+<p>Returns None if no such property exists.</p>
+</div>
+  </div>
+</div><div class="basefunction">
+  
+  
   <a name="zms.getText">
     
   </a>
@@ -1701,7 +1775,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getText</span><span class="function-signature">(nodelist)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L386">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L452">
       
       (source)
     </a>
@@ -1728,7 +1802,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">initialize</span><span class="function-signature">(context)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L145">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L211">
       
       (source)
     </a>
@@ -1755,7 +1829,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">registerDirectory</span><span class="function-signature">(_context, name, directory=None, recursive=False, ignore=ignore)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L86">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L126">
       
       (source)
     </a>
@@ -1782,7 +1856,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">translate_path</span><span class="function-signature">(s)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L393">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L459">
       
       (source)
     </a>
@@ -1796,6 +1870,63 @@
     
     <div><p>translate path</p></div>
   </div>
+</div><div class="basevariable">
+  
+  
+  <a name="zms.security">
+    
+  </a>
+  <a name="security">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">security</span> =
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L185">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#security" title="zms.security">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    
+  </div>
+</div><div class="basefunction private">
+  
+  
+  <a name="zms._zpublish_guard">
+    
+  </a>
+  <a name="_zpublish_guard">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span> <span class="py-defname">_zpublish_guard</span><span class="function-signature">()</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L63">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#_zpublish_guard" title="zms._zpublish_guard">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Default-deny: mark every public method of every class in this package as not publishable via URL (``@zpublish(False)``), unless it carries an explicit ``@zpublish`` mark in the source.</p>
+<p>Zope's ``ZPublisher`` historically publishes every method that has a docstring. Inverting that default makes newly added methods NOT publishable by URL ("secure by default"). Methods that must stay callable via URL are explicitly decorated with ``@zpublish`` (or ``@zpublish(True)``) at their definition.</p>
+<p>``__call__`` publishing is checked by ``ZPublisher`` with a default of True and stays unaffected; similarly, names beginning with an underscore are not URL-addressable and are skipped.</p>
+</div>
+  </div>
 </div><div class="basevariable private">
   
   
@@ -1808,7 +1939,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">_directory_regs</span>: <code>list</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L84">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L124">
       
       (source)
     </a>

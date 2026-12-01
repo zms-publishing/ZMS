@@ -102,18 +102,15 @@ def sanitize_sqlparam(value, param_type=str, allowed_values=None, default=''):
   Sanitize and normalize a request parameter to a given type, preventing SQL injection.
 
   This helper function ensures that parameters extracted from HTTP requests are:
-  - Normalized to the expected type (converting lists to single values)
-  - Validated against allowed values (if specified)
-  - Safe for use in SQL queries by handling multiple obfuscation/encoding techniques
+    - Normalized to the expected type (converting lists to single values)
+    - Validated against allowed values (if specified)
+    - Safe for use in SQL queries by handling multiple obfuscation/encoding techniques
   
   @param value: The raw parameter value from REQUEST.
   @type value: object (str, list, tuple, or None)
   @param param_type: Expected type for the parameter. Defaults to str.
   @type param_type: type
-  @param allowed_values: Optional list/tuple of allowed string values. If specified,
-                         the normalized value must be in this set, otherwise default is returned.
-                         Values in this whitelist bypass obfuscation processing for performance
-                         (whitelist validation is inherently safe).
+  @param allowed_values: Optional list/tuple of allowed string values. If specified, the normalized value must be in this set, otherwise default is returned. Values in this whitelist bypass obfuscation processing for performance (whitelist validation is inherently safe).
   @type allowed_values: list, tuple, or None
   @param default: Value to return if normalization fails or value is invalid.
   @type default: object
@@ -123,13 +120,13 @@ def sanitize_sqlparam(value, param_type=str, allowed_values=None, default=''):
   @raise ValueError: If param_type is not a supported type (str, int, float, bool).
   
   Performance Optimization:
-    When C{allowed_values} is specified, values that are already in the whitelist are returned
-    immediately without processing through the full obfuscation pipeline. This is safe because
-    whitelisted values are inherently protected (e.g., 'asc', 'desc' cannot contain SQL injection).
-    This optimization provides ~3-4x performance improvement for whitelisted parameters.
+  When C{allowed_values} is specified, values that are already in the whitelist are returned
+  immediately without processing through the full obfuscation pipeline. This is safe because
+  whitelisted values are inherently protected (e.g., 'asc', 'desc' cannot contain SQL injection).
+  This optimization provides ~3-4x performance improvement for whitelisted parameters.
   
   Obfuscation Handling:
-    This function handles the following obfuscation techniques to prevent bypasses:
+  This function handles the following obfuscation techniques to prevent bypasses:
     - URL encoding (%27, %20, etc.)
     - HTML entities (&#39;, &apos;, etc.)
     - Unicode escape sequences (\\u0027, \\U00000027, etc.)
@@ -141,21 +138,18 @@ def sanitize_sqlparam(value, param_type=str, allowed_values=None, default=''):
     - Double encoding (recursive decoding)
   
   Examples:
-    # Convert list parameter to single string value
-    qorder = sanitize_sqlparam(['col1', 'col2'], param_type=str)  # 'col2'
-    
-    # Normalize with allowed values (e.g., for ORDER BY direction)
-    # Values in whitelist return immediately without sanitization
-    qorderdir = sanitize_sqlparam(['asc', 'desc'], 
-                                  param_type=str, 
-                                  allowed_values=('asc', 'desc'),
-                                  default='asc')  # 'desc' (fast path: no obfuscation processing)
-    
-    # Convert to integer with bounds checking
-    page = sanitize_sqlparam('42', param_type=int, default=1)  # 42
-    
-    # Handle obfuscated SQL injection
-    col = sanitize_sqlparam("col%27; DROP", param_type=str)  # 'col; DROP' (URL decoded, quotes/comments removed)
+  # Convert list parameter to single string value
+  qorder = sanitize_sqlparam(['col1', 'col2'], param_type=str)  # 'col2'
+  
+  # Normalize with allowed values (e.g., for ORDER BY direction)
+  # Values in whitelist return immediately without sanitization
+  qorderdir = sanitize_sqlparam(['asc', 'desc'], param_type=str, allowed_values=('asc', 'desc'), default='asc')  # 'desc' (fast path: no obfuscation processing)
+  
+  # Convert to integer with bounds checking
+  page = sanitize_sqlparam('42', param_type=int, default=1)  # 42
+  
+  # Handle obfuscated SQL injection
+  col = sanitize_sqlparam("col%27; DROP", param_type=str)  # 'col; DROP' (URL decoded, quotes/comments removed)
   """
   import re
   from urllib.parse import unquote as url_decode

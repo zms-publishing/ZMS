@@ -221,6 +221,16 @@
         
 
         
+            <div class="itemName"><code><a href="#manage_setProperties" class="internal-link" title="zms.zmslog.ZMSLog.manage_setProperties">manage_set<wbr></wbr>Properties</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#manage_submit" class="internal-link" title="zms.zmslog.ZMSLog.manage_submit">manage<wbr></wbr>_submit</a></code>
             </div>
         
@@ -232,16 +242,6 @@
 
         
             <div class="itemName"><code><a href="#readDir" class="internal-link" title="zms.zmslog.ZMSLog.readDir">read<wbr></wbr>Dir</a></code>
-            </div>
-        
-
-    </li><li class="">
-        
-        
-        
-
-        
-            <div class="itemName"><code><a href="#setProperties" class="internal-link" title="zms.zmslog.ZMSLog.setProperties">set<wbr></wbr>Properties</a></code>
             </div>
         
 
@@ -465,7 +465,7 @@
         </div>
 
         <div class="extrasDocstring">
-          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ZMSLog</span>(ZMSItem.ZMSItem): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L37" class="sourceLink">(source)</a></code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="zms.zmslog.ZMSLog.__init__">ZMSLog(copy_to_stdout, logged_entries)</a></code></p>
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ZMSLog</span>(ZMSItem.ZMSItem): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L38" class="sourceLink">(source)</a></code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="zms.zmslog.ZMSLog.__init__">ZMSLog(copy_to_stdout, logged_entries)</a></code></p>
           <p><a href="classIndex.html#zms.zmslog.ZMSLog">View In Hierarchy</a></p>
         </div>
 
@@ -525,6 +525,11 @@
   </tr><tr class="method">
     
     <td>Method</td>
+    <td><code><a href="#manage_setProperties" class="internal-link" title="zms.zmslog.ZMSLog.manage_setProperties">manage_set<wbr></wbr>Properties</a></code></td>
+    <td>Persist logging settings submitted from the ZMI form.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
     <td><code><a href="#manage_submit" class="internal-link" title="zms.zmslog.ZMSLog.manage_submit">manage<wbr></wbr>_submit</a></code></td>
     <td>Handle remote-filesystem actions: execute a shell command or upload a file.</td>
   </tr><tr class="method">
@@ -532,11 +537,6 @@
     <td>Method</td>
     <td><code><a href="#readDir" class="internal-link" title="zms.zmslog.ZMSLog.readDir">read<wbr></wbr>Dir</a></code></td>
     <td>Return a directory listing for the given filesystem path.</td>
-  </tr><tr class="method">
-    
-    <td>Method</td>
-    <td><code><a href="#setProperties" class="internal-link" title="zms.zmslog.ZMSLog.setProperties">set<wbr></wbr>Properties</a></code></td>
-    <td>Persist logging settings submitted from the ZMI form.</td>
   </tr><tr class="method">
     
     <td>Method</td>
@@ -613,7 +613,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">__init__</span><span class="function-signature">(self, copy_to_stdout=False, logged_entries=[<wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">ERROR</span><span class="rst-variable-quote">'</span>])</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L57">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L58">
       
       (source)
     </a>
@@ -640,7 +640,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">get_log_filename</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L105">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L108">
       
       (source)
     </a>
@@ -665,9 +665,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">getLOG</span><span class="function-signature">(self, REQUEST, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L90">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L92">
       
       (source)
     </a>
@@ -694,7 +694,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getParentDir</span><span class="function-signature">(self, path)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L126">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L129">
       
       (source)
     </a>
@@ -721,7 +721,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getPath</span><span class="function-signature">(self, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L113">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L116">
       
       (source)
     </a>
@@ -748,7 +748,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">hasSeverity</span><span class="function-signature">(self, severity)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L72">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L74">
       
       (source)
     </a>
@@ -775,7 +775,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">LOG</span><span class="function-signature">(self, severity, info)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L77">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L79">
       
       (source)
     </a>
@@ -800,9 +800,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">manage_index_html</span><span class="function-signature">(self, REQUEST, RESPONSE)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L132">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L135">
       
       (source)
     </a>
@@ -829,7 +829,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">manage_options</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L46">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L47">
       
       (source)
     </a>
@@ -846,6 +846,33 @@
 </div><div class="basemethod">
   
   
+  <a name="zms.zmslog.ZMSLog.manage_setProperties">
+    
+  </a>
+  <a name="manage_setProperties">
+    
+  </a>
+  <div class="functionHeader">
+    
+    @zpublish<br />
+    <span class="py-keyword">def</span> <span class="py-defname">manage_setProperties</span><span class="function-signature">(self, REQUEST, RESPONSE)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L65">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#manage_setProperties" title="zms.zmslog.ZMSLog.manage_setProperties">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Persist logging settings submitted from the ZMI form.</p></div>
+  </div>
+</div><div class="basemethod">
+  
+  
   <a name="zms.zmslog.ZMSLog.manage_submit">
     
   </a>
@@ -854,9 +881,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">manage_submit</span><span class="function-signature">(self, REQUEST, RESPONSE)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L142">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L146">
       
       (source)
     </a>
@@ -883,7 +910,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">readDir</span><span class="function-signature">(self, path)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L121">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L124">
       
       (source)
     </a>
@@ -900,33 +927,6 @@
 </div><div class="basemethod">
   
   
-  <a name="zms.zmslog.ZMSLog.setProperties">
-    
-  </a>
-  <a name="setProperties">
-    
-  </a>
-  <div class="functionHeader">
-    
-    
-    <span class="py-keyword">def</span> <span class="py-defname">setProperties</span><span class="function-signature">(self, REQUEST, RESPONSE)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L64">
-      
-      (source)
-    </a>
-    <a class="headerLink" href="#setProperties" title="zms.zmslog.ZMSLog.setProperties">
-      
-      
-      ¶
-    </a>
-  </div>
-  <div class="docstring functionBody">
-    
-    <div><p>Persist logging settings submitted from the ZMI form.</p></div>
-  </div>
-</div><div class="basemethod">
-  
-  
   <a name="zms.zmslog.ZMSLog.tail_event_log">
     
   </a>
@@ -937,7 +937,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">tail_event_log</span><span class="function-signature">(self, linesback=100, returnlist=True)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L99">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L102">
       
       (source)
     </a>
@@ -963,7 +963,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">LOGGER</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L55">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L56">
       
       (source)
     </a>
@@ -990,7 +990,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_main</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L52">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L53">
       
       (source)
     </a>
@@ -1017,7 +1017,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_remote</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L53">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L54">
       
       (source)
     </a>
@@ -1044,7 +1044,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">meta_type</span>: <code>str</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L42">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L43">
       
       (source)
     </a>
@@ -1071,7 +1071,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">security</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L40">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L41">
       
       (source)
     </a>
@@ -1098,7 +1098,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">zmi_icon</span>: <code>str</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L43">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L44">
       
       (source)
     </a>
@@ -1125,7 +1125,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">copy_to_stdout</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L60">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L61">
       
       (source)
     </a>
@@ -1152,7 +1152,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">id</span>: <code>str</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L59">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L60">
       
       (source)
     </a>
@@ -1179,7 +1179,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">logged_entries</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L61">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L62">
       
       (source)
     </a>
@@ -1206,7 +1206,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">tail_event_log_linesback</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L66">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmslog.py#L68">
       
       (source)
     </a>

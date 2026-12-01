@@ -809,7 +809,27 @@
         
 
         
+            <div class="itemName"><code><a href="zms.zmssqldb.html#is_mandatory_column" class="internal-link" title="zms.zmssqldb.is_mandatory_column">is<wbr></wbr>_mandatory<wbr></wbr>_column</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="zms.zmssqldb.html#manage_addZMSSqlDb" class="internal-link" title="zms.zmssqldb.manage_addZMSSqlDb">manage_add<wbr></wbr>ZMSSql<wbr></wbr>Db</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="zms.zmssqldb.html#sanitize_sqlparam" class="internal-link" title="zms.zmssqldb.sanitize_sqlparam">sanitize<wbr></wbr>_sqlparam</a></code>
             </div>
         
 
@@ -868,7 +888,7 @@
         </div>
 
         <div class="extrasDocstring">
-          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ZMSSqlDb</span>(zmscustom.ZMSCustom): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L99" class="sourceLink">(source)</a></code></p>
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ZMSSqlDb</span>(zmscustom.ZMSCustom): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L288" class="sourceLink">(source)</a></code></p>
           <p><a href="classIndex.html#zms.zmssqldb.ZMSSqlDb">View In Hierarchy</a></p>
         </div>
 
@@ -1214,9 +1234,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">ajaxGetAutocompleteColumns</span><span class="function-signature">(self, tableName, fmt=None, REQUEST=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2278">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2495">
       
       (source)
     </a>
@@ -1241,9 +1261,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">ajaxGetObjOptions</span><span class="function-signature">(self, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2244">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2460">
       
       (source)
     </a>
@@ -1270,7 +1290,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">assemble_query_result</span><span class="function-signature">(self, res, encoding=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L407">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L596">
       
       (source)
     </a>
@@ -1297,7 +1317,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">assembleFilter</span><span class="function-signature">(self, l)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1388">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1599">
       
       (source)
     </a>
@@ -1324,7 +1344,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">commit</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L310">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L499">
       
       (source)
     </a>
@@ -1353,7 +1373,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">delete_blob</span><span class="function-signature">(self, auth_user, tablename, id, rowid, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2016">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2229">
       
       (source)
     </a>
@@ -1380,7 +1400,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">execute</span><span class="function-signature">(self, sql, params=(), max_rows=0, encoding=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L340">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L529">
       
       (source)
     </a>
@@ -1409,7 +1429,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">executeQuery</span><span class="function-signature">(self, sql)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L474">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L663">
       
       (source)
     </a>
@@ -1436,7 +1456,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">filteredChildNodes</span><span class="function-signature">(self, REQUEST={}, meta_types=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L169">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L358">
       
       (source)
     </a>
@@ -1461,9 +1481,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">get_blob</span><span class="function-signature">(self, tablename, id, rowid, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2182">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2396">
       
       (source)
     </a>
@@ -1490,7 +1510,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getDA</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L254">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L443">
       
       (source)
     </a>
@@ -1517,7 +1537,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntities</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1071">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1280">
       
       (source)
     </a>
@@ -1566,7 +1586,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntitiesSQLAlchemyDA</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L990">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1179">
       
       (source)
     </a>
@@ -1593,7 +1613,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntity</span><span class="function-signature">(self, tableName)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L950">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1139">
       
       (source)
     </a>
@@ -1620,7 +1640,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntityColumn</span><span class="function-signature">(self, tableName, columnName, row=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L642">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L831">
       
       (source)
     </a>
@@ -1647,7 +1667,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntityDetailsGridContext</span><span class="function-signature">(self, request)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L583">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L772">
       
       (source)
     </a>
@@ -1676,7 +1696,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntityPK</span><span class="function-signature">(self, tableName)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L508">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L697">
       
       (source)
     </a>
@@ -1703,7 +1723,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntityRecordHandler</span><span class="function-signature">(self, tableName, stereotypes=None, colNames=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L523">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L712">
       
       (source)
     </a>
@@ -1730,7 +1750,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getEntityTarget</span><span class="function-signature">(self, sourceTableName, targetTableName)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L962">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1151">
       
       (source)
     </a>
@@ -1759,7 +1779,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getFk</span><span class="function-signature">(self, tablename, id, name, value, createIfNotExists=True)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1548">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1761">
       
       (source)
     </a>
@@ -1786,7 +1806,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getModel</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L198">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L387">
       
       (source)
     </a>
@@ -1813,7 +1833,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getModelContainer</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L183">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L372">
       
       (source)
     </a>
@@ -1838,9 +1858,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">manage_changeConfiguration</span><span class="function-signature">(self, lang, btn=<span class="rst-variable-quote">'</span><span class="rst-variable-string"></span><span class="rst-variable-quote">'</span>, key=<span class="rst-variable-quote">'</span><span class="rst-variable-string">all</span><span class="rst-variable-quote">'</span>, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2309">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2527">
       
       (source)
     </a>
@@ -1865,9 +1885,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">manage_changeProperties</span><span class="function-signature">(self, lang, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2203">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2418">
       
       (source)
     </a>
@@ -1894,7 +1914,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">query</span><span class="function-signature">(self, sql, max_rows=0, encoding=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L452">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L641">
       
       (source)
     </a>
@@ -1921,7 +1941,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">record_encode__</span><span class="function-signature">(self, cols, record, encoding=<span class="rst-variable-quote">'</span><span class="rst-variable-string">utf-8</span><span class="rst-variable-quote">'</span>)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L231">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L420">
       
       (source)
     </a>
@@ -1948,7 +1968,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_Delete</span><span class="function-signature">(self, tablename, rowid)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1938">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2151">
       
       (source)
     </a>
@@ -1975,7 +1995,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_Filter</span><span class="function-signature">(self, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1417">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1628">
       
       (source)
     </a>
@@ -2002,7 +2022,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_Init</span><span class="function-signature">(self, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1353">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1564">
       
       (source)
     </a>
@@ -2029,7 +2049,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_Insert</span><span class="function-signature">(self, tablename, values={}, update_intersections=False)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1630">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1843">
       
       (source)
     </a>
@@ -2056,7 +2076,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_Select</span><span class="function-signature">(self, tablename, select=None, where=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1303">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1514">
       
       (source)
     </a>
@@ -2083,7 +2103,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_Sort</span><span class="function-signature">(self, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1514">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1725">
       
       (source)
     </a>
@@ -2110,7 +2130,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_Update</span><span class="function-signature">(self, tablename, rowid, values={}, old_values={}, update_intersections=False)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1749">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1962">
       
       (source)
     </a>
@@ -2137,7 +2157,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">recordSet_UpdateIntersections</span><span class="function-signature">(self, tablename, rowid, values={})</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1870">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2083">
       
       (source)
     </a>
@@ -2164,7 +2184,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">rollback</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L325">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L514">
       
       (source)
     </a>
@@ -2191,9 +2211,9 @@
   </a>
   <div class="functionHeader">
     
-    
+    @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">set_blob</span><span class="function-signature">(self, auth_user, tablename, id, rowid=None, xml=None, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2101">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2314">
       
       (source)
     </a>
@@ -2220,7 +2240,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">setModel</span><span class="function-signature">(self, newModel)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L218">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L407">
       
       (source)
     </a>
@@ -2247,7 +2267,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">sql_quote__</span><span class="function-signature">(self, tablename, columnname, v)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L268">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L457">
       
       (source)
     </a>
@@ -2274,7 +2294,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">substitute_params</span><span class="function-signature">(self, sql, params=())</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L374">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L563">
       
       (source)
     </a>
@@ -2300,7 +2320,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">__ac_permissions__</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L134">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L323">
       
       (source)
     </a>
@@ -2327,7 +2347,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">__administratorPermissions__</span>: <code>tuple[<wbr></wbr>str, <wbr></wbr><span class="rst-variable-ellipsis">...</span>]</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L130">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L319">
       
       (source)
     </a>
@@ -2354,7 +2374,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">__authorPermissions__</span>: <code>tuple[<wbr></wbr>str, <wbr></wbr><span class="rst-variable-ellipsis">...</span>]</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L120">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L309">
       
       (source)
     </a>
@@ -2381,7 +2401,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_configuration</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L146">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L335">
       
       (source)
     </a>
@@ -2408,7 +2428,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_configuration_table</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L147">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L336">
       
       (source)
     </a>
@@ -2435,7 +2455,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_main</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L144">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L333">
       
       (source)
     </a>
@@ -2462,7 +2482,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_options</span>: <code>tuple</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L113">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L302">
       
       (source)
     </a>
@@ -2489,7 +2509,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_properties</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L145">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L334">
       
       (source)
     </a>
@@ -2516,7 +2536,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_zmi_details_form</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L142">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L331">
       
       (source)
     </a>
@@ -2543,7 +2563,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_zmi_details_grid</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L141">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L330">
       
       (source)
     </a>
@@ -2570,7 +2590,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_zmi_input_form</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L140">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L329">
       
       (source)
     </a>
@@ -2597,7 +2617,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_zmi_lazy_select_form</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L143">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L332">
       
       (source)
     </a>
@@ -2624,7 +2644,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">meta_id</span>: <code>str</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L110">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L299">
       
       (source)
     </a>
@@ -2651,7 +2671,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">meta_type</span>: <code>str</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L110">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L299">
       
       (source)
     </a>
@@ -2678,7 +2698,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">security</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L107">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L296">
       
       (source)
     </a>
@@ -2705,7 +2725,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">valid_types</span>: <code>dict</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L150">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L339">
       
       (source)
     </a>
@@ -2732,7 +2752,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">charset</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2226">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2442">
       
       (source)
     </a>
@@ -2759,7 +2779,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">connection_id</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2225">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2441">
       
       (source)
     </a>
@@ -2786,7 +2806,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">model</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L211">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L400">
       
       (source)
     </a>
@@ -2813,7 +2833,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">model_xml</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L210">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L399">
       
       (source)
     </a>
@@ -2840,7 +2860,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">table_filter</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2227">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2443">
       
       (source)
     </a>
@@ -2868,7 +2888,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">_delete_blob</span><span class="function-signature">(self, tablename, id, rowid)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L1974">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2187">
       
       (source)
     </a>
@@ -2895,7 +2915,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">_get_blob</span><span class="function-signature">(self, tablename, id, rowid, cache=<span class="rst-variable-quote">'</span><span class="rst-variable-string">public, max-age=3600</span><span class="rst-variable-quote">'</span>, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2128">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2342">
       
       (source)
     </a>
@@ -2922,7 +2942,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">_set_blob</span><span class="function-signature">(self, tablename, id, rowid=None, file=None, xml=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2041">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/zmssqldb.py#L2254">
       
       (source)
     </a>

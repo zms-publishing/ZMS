@@ -60,7 +60,10 @@ The package version is read from `Products/zms/version.txt`; the `+...`
 suffix, if present, is stripped when building the package. For example,
 `6.3.0+6ec0d96` produces version `6.3.0`. PyPI does not allow overwriting an
 already published version, so increment the version before publishing if that
-version is already present on the destination.
+version is already present on the destination. Check availability separately
+on TestPyPI and PyPI before uploading. If a release tag points to a commit with
+the wrong version, rerunning its workflow will build that same commit; publish
+the corrected commit using a manual run or a new release tag instead.
 
 Starting the TestPyPI workflow is not a production release. The production
 workflow publishes to PyPI and should only be run after confirming the version,

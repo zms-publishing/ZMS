@@ -134,7 +134,13 @@ class ConfDict(object):
                 cfp.read_file(ffp)
                 for section in cfp.sections():
                     for option in cfp.options(section):
-                        cls.__confdict__[section+'.'+option] = cfp.get( section, option)
+                        # Interpret $-marked values as environment variable name
+                        conf_value = cfp.get(section, option)
+                        if conf_value.startswith('$'):
+                            env_value = os.environ.get(conf_value[1:])
+                            if env_value is not None:
+                                conf_value = env_value
+                        cls.__confdict__[section+'.'+option] = conf_value
                 ffp.close()
         return cls.__confdict__
 
@@ -222,7 +228,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
     # - C{'default'}: The default value of the configuration property, used when no explicit value is set.
     # - C{'options'}: A list of valid options for the configuration property, used for validation and selection in the management interface.
     default_conf_properties = [
-        {'key':'ZMS.conf.path','title':'ZMS conf-path','desc':'ZMS conf-path','datatype':'string','default':'$INSTANCE_HOME/var/$HOME_ID'}, 
+        {'key':'ZMS.conf.path','title':'ZMS conf-path','desc':'ZMS conf-path','datatype':'string','default':'$INSTANCE_HOME/customizing/$HOME_ID'}, 
         {'key':'ZMS.mode.debug','title':'ZMS Debug Mode','desc':'Run ZMS in debug mode','datatype':'boolean','default':0}, 
         {'key':'ZMS.mode.maintenance','title':'ZMS Maintenance Mode','desc':'Run ZMS in maintenance mode','datatype':'boolean','default':0}, 
         {'key':'ZMSAdministrator.email','title':'Admin e-Mail','desc':'Administrators e-mail address.','datatype':'string'},
@@ -668,6 +674,24 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         return d
 
 
+    def getDeploymentConfProperties(self):
+        """
+        Return deployment-owned properties read from C{zms.conf}.
+
+        Only keys whose first segment starts with an underscore are included.
+        ZODB configuration is deliberately not consulted because these
+        properties are exclusively controlled by the merged product and instance
+        C{zms.conf} files.
+
+        @return: Deployment-owned configuration properties.
+        @rtype: C{dict}
+        """
+        return {
+            key: value for key, value in ConfDict.get().items()
+            if self.is_deployment_conf_property(key)
+        }
+
+
 
     @zpublish(False)
     def delConfProperty(self, key):
@@ -713,6 +737,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         system_confdict = {}
         if hasattr(OFS.misc_.misc_,'zms'):
             system_confdict = OFS.misc_.misc_.zms['confdict']
+        # Prefer deployment configuration (zms.conf) for key if applicable
         if self.is_deployment_conf_property(key):
             return system_confdict.get(key, default)
         if key in system_confdict:
@@ -775,6 +800,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         self.__attr_conf_dict__ = d
         self.__attr_conf_dict__ = self.__attr_conf_dict__.copy()
 
+
     @staticmethod
     def is_deployment_conf_property(key):
         """
@@ -785,6 +811,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         C{_ZMS.localfs_read}.
         """
         return isinstance(key, str) and key.startswith('_')
+
 
     def _validateCustomizeRequest(self, REQUEST):
         """
@@ -1630,6 +1657,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
                 if IZMSLLMConnector.IZMSLLMConnector in list(providedBy(ob)):
                     return ob
         return None
+
 # does the right thing with the security assertions.
 InitializeClass(ConfManager)
 

@@ -7,11 +7,11 @@
 	csrf_token python:csrfutil.get_token(request);">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="
-	data-path python:here.getRootElement().getRefObjPath(here);
-	data-root python:here.getRootElement().getHome().id;
-	data-client python:here.getHome().id;
-	id python:'zmsid_%s'%(here.id);
-	class python:here.zmi_body_class(id='customize config')"
+		data-path python:here.getRootElement().getRefObjPath(here);
+		data-root python:here.getRootElement().getHome().id;
+		data-client python:here.getHome().id;
+		id python:'zmsid_%s'%(here.id);
+		class python:here.zmi_body_class(id='customize config')"
 	xmlns:hx-on="https://htmx.org/">
 	<header tal:replace="structure python:here.zmi_body_header(here,request,options=here.customize_manage_options())">zmi_body_header</header>
 	<div id="zmi-tab">
@@ -54,12 +54,14 @@
 
 			<div class="tab-pane fade card active show" id="Custom" role="tabpanel"
 				tal:define="
-						conf python:here.getConfProperties();
-						conf_inherited python:here.getConfProperties(inherited=True);
-						conf_keys python:[x for x in conf_inherited if not x.startswith('ZMS.workflow') and not x.startswith('ZMS.version') and not x=='ZMS.log' and not x.startswith('ZMS.security') and not x.startswith('zms.misc') and not x.startswith('ZMS.filter') and not x.startswith('ZMS.custom') and not x.startswith('Portal.') ];
-						dummy0 python:conf_keys.sort();
-						res python:here.default_conf_properties;
-						res_keys python:[x['key'] for x in here.sort_list(res,'title','asc')]">
+					conf python:here.getConfProperties();
+					conf_inherited python:here.getConfProperties(inherited=True);
+					conf_keys python:[x for x in conf_inherited if not x.startswith('ZMS.workflow') and not x.startswith('ZMS.version') and not x=='ZMS.log' and not x.startswith('ZMS.security') and not x.startswith('zms.misc') and not x.startswith('ZMS.filter') and not x.startswith('ZMS.custom') and not x.startswith('Portal.') ];
+					dummy0 python:conf_keys.sort();
+					res python:here.default_conf_properties;
+					res_keys python:[x['key'] for x in here.sort_list(res,'title','asc')];
+					deployment_conf python:here.getDeploymentConfProperties();
+					immutable_keys python:sorted(deployment_conf.keys())">
 				<form class="form-horizontal" name="CustomForm" action="manage_customizeSystem" method="post" enctype="multipart/form-data">
 					<input type="hidden" name="lang" tal:attributes="value python:request['lang']" />
 					<input type="hidden" name="key" value="Custom" />
@@ -67,18 +69,19 @@
 					<div class="form-group row">
 						<label class="col-sm-2 control-label" for="conf_opt" tal:content="python:here.getZMILangStr('ATTR_OPTION')">Option</label>
 						<div class="col-sm-10">
-							<select class="form-control zmi-code" id="conf_opt" name="conf_opt" tal:attributes="onchange python:'self.location.href=\'%s?lang=%s&amp;conf_key=\'+$(this).val()+\'#Custom\''%(request['URL'],request['lang'])">
+							<select class="form-control zmi-code" id="conf_opt" name="conf_opt" 
+								tal:attributes="onchange python:'self.location.href=\'%s?lang=%s&amp;conf_key=\'+$(this).val()+\'#Custom\''%(request['URL'],request['lang'])">
 								<option></option>
 								<tal:block tal:repeat="res_key res_keys">
-									<tal:block tal:define="res_item python:[x for x in res if x['key']==res_key][0]">
-										<option tal:attributes="
-												value python:res_item['key']; 
-												title python:res_item['desc']; 
-												selected python:['','selected'][int(request.get('conf_key')==res_item['key'])]" 
-											tal:content="python:res_item['title']">
-											the title
-										</option>
-									</tal:block>
+									<option 
+										tal:define="res_item python:[x for x in res if x['key']==res_key][0]"
+										tal:attributes="
+											value python:res_item['key']; 
+											title python:res_item['desc']; 
+											selected python:['','selected'][int(request.get('conf_key')==res_item['key'])]" 
+										tal:content="python:res_item['title']">
+										the title
+									</option>
 								</tal:block>
 							</select>
 						</div>
@@ -133,63 +136,90 @@
 					</div><!-- .form-group -->
 				</form>
 				<table class="table table-sm table-striped table-hover table-bordered mb-0">
-						<thead>
-							<tr>
-								<th>&nbsp;</th>
-								<th>Key</th>
-								<th>Value</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr tal:repeat="conf_key conf_keys" tal:attributes="class python:['','zmi-selected'][int(conf_key==request.get('conf_key'))]">
-								<td class="systemprop-delete">
-									<a tal:condition="python:conf_key not in conf" class="btn btn-secondary" tal:attributes="href python:'%s/manage_customize?lang=%s#Custom'%(here.getPortalMaster().absolute_url(),request['lang']); title python:'Edit'"><i class="fas fa-pencil-alt"></i></a>
-									<form tal:condition="python:conf_key in conf" action="manage_customizeSystem" method="post">
-										<input type="hidden" name="lang" tal:attributes="value python:request['lang']" />
-										<input type="hidden" name="key" value="Custom" />
-										<input type="hidden" name="conf_key" tal:attributes="value conf_key" />
-										<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
-										<button class="btn btn-secondary" name="btn" type="submit" value="Delete" title="Delete">
-											<i class="fas fa-times text-danger"></i>
-										</button>
-									</form>
-								</td>
-								<td class="systemprop-key">
-									<a class="zmi-code pt-1" target="_self"
+					<thead>
+						<tr>
+							<th>&nbsp;</th>
+							<th>Key</th>
+							<th>Value</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr tal:repeat="conf_key conf_keys" 
+							tal:attributes="class python:['','zmi-selected'][int(conf_key==request.get('conf_key'))]">
+							<td class="systemprop-delete">
+								<a tal:condition="python:conf_key not in conf" class="btn btn-secondary" 
+									tal:attributes="href python:'%s/manage_customize?lang=%s#Custom'%(here.getPortalMaster().absolute_url(),request['lang']); title python:'Edit'">
+									<i class="fas fa-pencil-alt"></i>
+								</a>
+								<form tal:condition="python:conf_key in conf" action="manage_customizeSystem" method="post">
+									<input type="hidden" name="lang" tal:attributes="value python:request['lang']" />
+									<input type="hidden" name="key" value="Custom" />
+									<input type="hidden" name="conf_key" tal:attributes="value conf_key" />
+									<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
+									<button class="btn btn-secondary" name="btn" type="submit" value="Delete" title="Delete">
+										<i class="fas fa-times text-danger"></i>
+									</button>
+								</form>
+							</td>
+							<td class="systemprop-key align-middle"
+								tal:define="is_immutable python:bool('_%s'%(conf_key) in list(immutable_keys))">
+								<a target="_self"
+									tal:omit-tag="python:is_immutable"
+									tal:attributes="
+										href python:'%s?lang=%s&amp;conf_key=%s#Custom'%(request['URL'],request['lang'],conf_key); 
+										title python:{i['key']:i['title'] for i in res}.get(conf_key, 'Change')">
+									<strong class="zmi-code" 
 										tal:attributes="
-											href python:'%s?lang=%s&amp;conf_key=%s#Custom'%(request['URL'],request['lang'],conf_key); 
-											title python:{i['key']:i['title'] for i in res}.get(conf_key, 'Change')">
-										<strong tal:content="conf_key">the conf_key</strong>
-										(<tal:block tal:content="python:standard.operator_getattr(standard.operator_gettype(here.getConfProperty(conf_key)),'__name__')"></tal:block>)
-									</a>
-								</td>
-								<td class="systemprop-value">
-									<span class="zmi-code pt-1"
-										tal:define="
-											conf_value python:here.getConfProperty(conf_key);
-											conf_value_is_mutiline python:isinstance(conf_value, str) and '\n' in conf_value"
-										tal:attributes="
-											onclick python:conf_value_is_mutiline and 'this.classList.toggle(\'multiline\')' or None;
-											title python:conf_value_is_mutiline and 'Click to expand/collapse' or None"
-										tal:content="python:conf_key.endswith('.password') and '******' or conf_value">
-										the conf_value
-									</span>
-								</td>
-							</tr>
-						</tbody>	
+											class python:['zmi-code', 'zmi-code text-muted'][is_immutable];
+											title python:is_immutable and 'Overridden by Immutable Deployment Property _%s'%(conf_key) or None"
+										tal:content="conf_key">
+										the conf_key
+									</strong>
+									(<tal:block tal:content="python:standard.operator_getattr(standard.operator_gettype(here.getConfProperty(conf_key)),'__name__')"></tal:block>)
+								</a>
+							</td>
+							<td class="systemprop-value align-middle">
+								<span class="zmi-code"
+									tal:define="
+										conf_value python:here.getConfProperty(conf_key);
+										conf_value_is_mutiline python:isinstance(conf_value, str) and '\n' in conf_value"
+									tal:attributes="
+										onclick python:conf_value_is_mutiline and 'this.classList.toggle(\'multiline\')' or None;
+										title python:conf_value_is_mutiline and 'Click to expand/collapse' or None"
+									tal:content="python:conf_key.endswith('.password') and '******' or conf_value">
+									the conf_value
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="3" class="systemprop-info p-0 ">
+								<div class="alert alert-info m-0 border-0 rounded-0">
+									<b>Deployment-Specific System Properties</b>
+									<br/>
+									If available, ZMS reads the configuration file 
+									<code>$INSTANCE_HOME/etc/zms.conf</code> in the filesystem.
+									Therefore, to customize deployment-specific system properties, edit this file
+									and add the necessary system properties there according to the format shown in 
+									<a href="https://github.com/zms-publishing/ZMS/blob/main/Products/zms/etc/zms.conf" 
+									target="_blank">Products/zms/etc/zms.conf</a>. 
+									Use the leading underscore for the first key-segment, e.g. <code>[_ZMS]</code> 
+									to make properties immutable for ZMS. Specific, security sensitive properties 
+									e.g. <code>_ZMS.localfs_*</code> or <code>_opensearch.*</code> will override 
+									ZMS-client's configuration when provided by the configuration file.
+								</div>
+							</td>
+						</tr>
+						<tr tal:repeat="immutable_key immutable_keys">
+							<td class="systemprop-delete">&nbsp;</td>
+							<td class="systemprop-key">
+								<strong class="zmi-code pt-1 text-muted" tal:content="immutable_key">the conf_key</strong>
+							</td>
+							<td class="systemprop-value">
+								<span class="zmi-code pt-1 text-muted" tal:content="python:immutable_key.endswith('.password') and '******' or deployment_conf[immutable_key]">the conf_value</span>
+							</td>
+						</tr>
+					</tbody>	
 				</table>
-				<div class="alert alert-info mx-0 my-4">
-					<i class="far fa-question-circle mr-1"></i> 
-					For <i>deployment-specific</i> system properties, please create a 
-					configuration file <code>$INSTANCE_HOME/etc/zms.conf</code> in the filesystem 
-					and add the necessary system properties there according to the format shown in 
-					<a href="https://github.com/zms-publishing/ZMS/blob/main/Products/zms/etc/zms.conf" 
-					target="_blank">Products/zms/etc/zms.conf</a>. 
-					Use the leading underscore for the first key-segment, e.g. <code>[_ZMS]</code> 
-					to make properties immutable for ZMS. Specific, security sensitive properties 
-					e.g. <code>_ZMS.localfs_*</code> or <code>_opensearch.*</code> will override 
-					ZMS-client's configuration when provided by the configuration file.
-				</div>
 			</div><!-- #System-Properties -->
 
 			<div class="tab-pane fade card" id="Clients" role="tabpanel">

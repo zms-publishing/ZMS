@@ -674,6 +674,24 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         return d
 
 
+    def getDeploymentConfProperties(self):
+        """
+        Return deployment-owned properties read from C{zms.conf}.
+
+        Only keys whose first segment starts with an underscore are included.
+        ZODB configuration is deliberately not consulted because these
+        properties are exclusively controlled by the merged product and instance
+        C{zms.conf} files.
+
+        @return: Deployment-owned configuration properties.
+        @rtype: C{dict}
+        """
+        return {
+            key: value for key, value in ConfDict.get().items()
+            if self.is_deployment_conf_property(key)
+        }
+
+
 
     @zpublish(False)
     def delConfProperty(self, key):
@@ -719,6 +737,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         system_confdict = {}
         if hasattr(OFS.misc_.misc_,'zms'):
             system_confdict = OFS.misc_.misc_.zms['confdict']
+        # Prefer deployment configuration (zms.conf) for key if applicable
         if self.is_deployment_conf_property(key):
             return system_confdict.get(key, default)
         if key in system_confdict:
@@ -781,6 +800,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         self.__attr_conf_dict__ = d
         self.__attr_conf_dict__ = self.__attr_conf_dict__.copy()
 
+
     @staticmethod
     def is_deployment_conf_property(key):
         """
@@ -791,6 +811,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         C{_ZMS.localfs_read}.
         """
         return isinstance(key, str) and key.startswith('_')
+
 
     def _validateCustomizeRequest(self, REQUEST):
         """
@@ -1636,6 +1657,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
                 if IZMSLLMConnector.IZMSLLMConnector in list(providedBy(ob)):
                     return ob
         return None
+
 # does the right thing with the security assertions.
 InitializeClass(ConfManager)
 

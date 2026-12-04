@@ -286,3 +286,20 @@ class DeploymentConfigTest(unittest.TestCase):
         self.assertEqual(
             '/legacy/path',
             self.manager.__attr_conf_dict__['ZMS.localfs_read'])
+
+    @patch('Products.zms._confmanager.ConfDict.get')
+    def test_deployment_properties_are_exclusively_read_from_zms_conf(
+            self, get_confdict):
+        get_confdict.return_value = {
+            'last_modified': 123,
+            'ZMS.mode.debug': '0',
+            '_ZMS.localfs_read': '/instance/path',
+            '_opensearch.url': 'http://127.0.0.1:9200',
+        }
+
+        properties = self.manager.getDeploymentConfProperties()
+
+        self.assertEqual({
+            '_ZMS.localfs_read': '/instance/path',
+            '_opensearch.url': 'http://127.0.0.1:9200',
+        }, properties)

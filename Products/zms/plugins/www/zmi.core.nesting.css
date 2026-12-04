@@ -527,7 +527,7 @@ body.zmi {
 		& > a {
 			overflow-x: hidden;
 			text-overflow: ellipsis;
-			display: inline-block;
+			display: block;
 			white-space: nowrap;
 		}
 		&.systemprop-delete {

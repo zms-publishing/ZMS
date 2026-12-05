@@ -1,10 +1,15 @@
 # encoding: utf-8
 
+from OFS.DTMLMethod import DTMLMethod
 from OFS.Folder import Folder
+from Products.PageTemplates.ZopePageTemplate import ZopePageTemplate
+import ast
 import os
+import re
 import tempfile
 import shutil
 import unittest
+import warnings
 
 # Product imports.
 from tests.zms_test_util import *
@@ -237,6 +242,61 @@ class RepositoryUtilTest(ZMSTestCase):
       self.context.getMetaobjManager().delMetaobj(meta_id)
     self._import_model_from_temp_repo('metaobj_manager/demo/%s' % meta_id, '__init__.yaml', init_yaml)
     self._assert_imported_option_semantics(meta_id)
+
+
+def escape_warnings(func):
+  """
+  Call func and return the messages of all 'invalid escape sequence' warnings.
+  Python 3.11 emits them as DeprecationWarning (hidden by default), Python 3.12+
+  as SyntaxWarning, which ends up in the log whenever Zope compiles the code.
+  """
+  with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter('always')
+    func()
+  return [str(w.message) for w in caught if 'invalid escape sequence' in str(w.message)]
+
+
+def read_text(path):
+  with open(path, encoding='utf-8') as f:
+    return f.read()
+
+
+# /ZMS5> python3 -m unittest tests.test_repositoryutil.SystemConfCodeTest
+class SystemConfCodeTest(unittest.TestCase):
+
+  def test_cachepurge_list_keeps_backslash(self):
+    # The action passes each URL to the site's External Method cache_purge(url)
+    # with '&' escaped as backslash-ampersand. '\\&' is the valid spelling of
+    # that same string; '\&' gave "SyntaxWarning: invalid escape sequence".
+    path = os.path.join(repositoryutil.get_system_conf_basepath(),
+      'metacmd_manager', 'manage_cachepurge_list', 'manage_cachepurge_list.zpt')
+    expr = re.search(r'tal:content="python:(here\.cache_purge\([^"]*)"', read_text(path)).group(1)
+    self.assertEqual([], escape_warnings(lambda: ast.parse(expr, mode='eval')))
+    constants = [n.value for n in ast.walk(ast.parse(expr, mode='eval')) if isinstance(n, ast.Constant)]
+    self.assertIn('\\&', constants)
+
+  def test_conf_code_has_no_invalid_escape_sequences(self):
+    # Python Scripts, Page Templates and DTML of the system conf (actions,
+    # content models) are compiled into the ZODB of every site.
+    basepath = repositoryutil.get_system_conf_basepath()
+    found = []
+    checked = 0
+    for dirpath, dirnames, filenames in os.walk(basepath):
+      for filename in sorted(filenames):
+        path = os.path.join(dirpath, filename)
+        ext = os.path.splitext(filename)[1]
+        if ext == '.py':
+          compile_ = lambda text=read_text(path): ast.parse(text)
+        elif ext == '.zpt':
+          compile_ = lambda text=read_text(path): ZopePageTemplate('test', text, 'text/html')
+        elif ext == '.dtml':
+          compile_ = lambda text=read_text(path): DTMLMethod(text, __name__='test').cook()
+        else:
+          continue
+        checked += 1
+        found.extend('%s: %s' % (os.path.relpath(path, basepath), m) for m in escape_warnings(compile_))
+    self.assertGreater(checked, 0)
+    self.assertEqual([], found)
 
 
 if __name__ == "__main__":

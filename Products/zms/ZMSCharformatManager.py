@@ -11,6 +11,7 @@ Organization: ZMS Publishing
 import copy
 from ZPublisher import zpublish
 # Product Imports.
+from Products.zms import csrfutil
 from Products.zms import standard
 
 
@@ -155,6 +156,7 @@ class ZMSCharformatManager(object):
       @return: Redirect response or XML export payload.
       @rtype: C{object}
       """
+      csrfutil.validate_request(REQUEST, operation='character-format request')
       message = ''
       id = REQUEST.get('id', '')
       target = REQUEST.get('target', None)

@@ -14,6 +14,7 @@ import copy
 from ZPublisher import zpublish
 
 from Products.zms import ZMSTextformat
+from Products.zms import csrfutil
 from Products.zms import standard
 
 
@@ -111,6 +112,7 @@ class ZMSTextformatManager(object):
     @zpublish
     def manage_changeTextformat(self, lang, btn, REQUEST, RESPONSE):
       """Handle add/edit/delete/import/export actions for text-format entries."""
+      csrfutil.validate_request(REQUEST, operation='text-format request')
       message = ''
       id = REQUEST.get('id', '')
       target = REQUEST.get('target', None)

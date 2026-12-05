@@ -43,6 +43,7 @@ import time
 import zExceptions
 # Product Imports.
 from Products.zms import _xmllib
+from Products.zms import csrfutil
 from Products.zms import standard
 
 
@@ -532,6 +533,7 @@ class AccessableObject(object):
       @param REQUEST: Zope request object
       @param RESPONSE: Zope response object
       """
+      csrfutil.validate_request(REQUEST, operation='user profile request')
       message = ''
       
       # Change.
@@ -1277,6 +1279,7 @@ class AccessManager(AccessableContainer):
       @param REQUEST: Zope request object
       @param RESPONSE: Optional Zope response object
       """
+      csrfutil.validate_request(REQUEST, operation='role management request')
       message = ''
       messagekey = 'manage_tabs_message'
       id = REQUEST.get('id', '')
@@ -1372,6 +1375,7 @@ class AccessManager(AccessableContainer):
       @param REQUEST: Zope request object
       @param RESPONSE: Optional Zope response object
       """
+      csrfutil.validate_request(REQUEST, operation='user management request')
       message = ''
       messagekey = 'manage_tabs_message'
       id = REQUEST.get('id', '')

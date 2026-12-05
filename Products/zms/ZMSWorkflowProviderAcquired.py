@@ -17,6 +17,7 @@ from Products.zms import standard
 from Products.zms import IZMSConfigurationProvider
 from Products.zms import IZMSWorkflowProvider, ZMSWorkflowProvider
 from Products.zms import ZMSItem
+from Products.zms import csrfutil
 
 
 @implementer(
@@ -141,6 +142,7 @@ class ZMSWorkflowProviderAcquired(
       @return: Redirect response.
       @rtype: C{object}
       """
+      csrfutil.validate_request(REQUEST, operation='acquired workflow request')
       message = ''
       
       # Active.

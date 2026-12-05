@@ -104,6 +104,7 @@ from Products.zms import _textformatmanager
 from Products.zms import _zreferableitem
 from Products.zms import ZMSItem
 from Products.zms import ZMSWorkflowItem
+from Products.zms import csrfutil
 from Products.zms import standard
 from Products.zms import zopeutil
 from zope.globalrequest import getRequest
@@ -943,6 +944,8 @@ class ZMSObject(ZMSItem.ZMSItem,
       @return: Redirect response when C{RESPONSE} is provided.
       @rtype: C{object}
       """
+      if REQUEST.get('preview') == 'preview':
+        csrfutil.validate_request(REQUEST, operation='co-author request')
       message = ''
       messagekey = 'manage_tabs_message'
       t0 = time.time()

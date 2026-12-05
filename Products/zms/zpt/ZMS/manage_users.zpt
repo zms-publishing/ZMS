@@ -129,6 +129,8 @@ function zmiModalInsertUserOpen(context) {
 </script>
 
 <tal:block tal:define="
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request);
 	userFolder python:here.getUserFolder();
 	userAdderPlugin python:here.getUserAdderPlugin();
 	show_acquired python:request.get('show_acquired', False);
@@ -143,6 +145,7 @@ function zmiModalInsertUserOpen(context) {
 <div class="d-none">
 	<div id="importUsers" class="inner">
 		<form class="form-horizontal" action="manage_userProperties" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<input type="hidden" name="key" value="" />
 			<div class="input-group" title="Select Local File for Uploading">
@@ -171,6 +174,7 @@ function zmiModalInsertUserOpen(context) {
 <div class="d-none">
 	<div id="insertNode" class="inner">
 		<form class="form-horizontal" name="insertNodeForm" tal:attributes="action action" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="key" value="attr" />
 			<input type="hidden" name="id" tal:attributes="value request/id" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
@@ -199,6 +203,7 @@ function zmiModalInsertUserOpen(context) {
 </div><!-- #insertNode -->
 
 <form class="form-horizontal card" name="editUserForm" tal:attributes="action action" method="post" enctype="multipart/form-data">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 	<input type="hidden" name="key" value="obj" />
 	<input type="hidden" name="id" tal:attributes="value request/id" />
 	<input type="hidden" name="lang" tal:attributes="value request/lang" />
@@ -328,6 +333,7 @@ function zmiModalInsertUserOpen(context) {
 	tal:define="
 		security_roles python:here.getRootElement().getSecurityRoles().get(request['id'],{});
 		nodelist python:[{'key':x,'value':nodes[x],'target':here.getLinkObj(x)} for x in nodes]">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 	<input type="hidden" name="btn" value="" />
 	<input type="hidden" name="key" value="attr" />
 	<input type="hidden" name="id" tal:attributes="value request/id" />
@@ -421,7 +427,8 @@ function zmiModalInsertUserOpen(context) {
 
 <div class="d-none">
 	<div id="addUser" class="inner" title="not request.get('id')">
-		<form id="addUserForm" class="form-horizontal" action="manage_userProperties" method="get" enctype="multipart/form-data">
+		<form id="addUserForm" class="form-horizontal" action="manage_userProperties" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="key" value="obj" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<div class="form-group row">
@@ -466,7 +473,8 @@ function zmiModalInsertUserOpen(context) {
 	</div>
 -->
 
-<form class="form-horizontal card" action="manage_userProperties" method="get">
+<form class="form-horizontal card" action="manage_userProperties" method="post">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 	<input type="hidden" name="btn" value="" />
 	<input type="hidden" name="key" value="" />
 	<input type="hidden" name="lang" tal:attributes="value python:request['lang']">
@@ -547,6 +555,7 @@ function zmiModalInsertUserOpen(context) {
 <div class="d-none">
 	<div id="insertRole" class="inner">
 		<form class="form-horizontal" action="manage_roleProperties" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="key" value="obj" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<div class="form-group row">

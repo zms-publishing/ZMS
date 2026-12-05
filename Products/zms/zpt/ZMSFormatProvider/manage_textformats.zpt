@@ -2,7 +2,9 @@
 <html lang="en" tal:define="
 	dummy0 python:here.zmi_page_request(here,request);
 	zmscontext python:here.getSelf();
-	standard modules/Products.zms/standard">
+	standard modules/Products.zms/standard;
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request)">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="class python:here.zmi_body_class(id='textformats config')" hx-boost="true" xmlns:hx-on="https://htmx.org/">
 <header tal:replace="structure python:here.zmi_body_header(here,request,options=here.customize_manage_options())">zmi_body_header</header>
@@ -14,6 +16,7 @@
 <div class="d-none" tal:condition="python:request.get('id') in [x.getId() for x in formats]">
 	<div id="editObj" class="inner" tal:define="format python:[x for x in formats if x.getId()==request['id']][0]">
 		<form class="form-horizontal" action="manage_changeTextformat" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="id" tal:attributes="value request/id"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang"/>
 			<div class="form-group row">
@@ -74,6 +77,7 @@
 <div class="d-none">
 	<div id="insertObj" class="inner">
 		<form class="form-horizontal" action="manage_changeTextformat" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<div class="form-group row">
 				<label for="_id" class="col-lg-2 control-label mandatory"><span tal:content="python:here.getZMILangStr('ATTR_ID')">Id</span></label>
@@ -95,6 +99,7 @@
 <div class="d-none">
 	<div id="importConf" class="inner">
 		<form class="form-horizontal" action="manage_changeTextformat" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 
 			<div class="form-group col-12">
@@ -125,6 +130,7 @@
 </div><!-- #importConf -->
 
 <form class="form-horizontal card" action="manage_changeTextformat" method="post" enctype="multipart/form-data">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 	<input type="hidden" name="lang" tal:attributes="value request/lang">
 	<legend>
 		<span tal:content="python:here.getZMILangStr('TAB_TEXTFORMATS')">Text-Formats</span>
@@ -163,13 +169,20 @@
 					</span>
 					<button class="btn btn-secondary btn-sm"
 						hx-confirm="Do you really want to delete this object?"
-						hx-get="manage_changeTextformat" 
+						hx-post="manage_changeTextformat"
+						hx-vals="{}"
 						hx-target="#zmi_manage_tabs_message"
 						hx-indicator="body"
 						hx-on:htmx:after-request="$(this).closest('tr').hide('slow',function(){$(this).closest('tr').remove()})"
 						tal:attributes="
 							hx-confirm python:here.getZMILangStr('MSG_CONFIRM_DELOBJ');
-							hx-get python:'manage_changeTextformat?btn=BTN_DELETE&target=zmi_manage_tabs_message&lang=%s&ids:list=%s'%(request.get('lang',here.getPrimaryLanguage()),format.getId()); 
+							hx-vals python:standard.str_json({
+								'_zms_csrf_token':csrf_token,
+								'btn':'BTN_DELETE',
+								'target':'zmi_manage_tabs_message',
+								'lang':request.get('lang',here.getPrimaryLanguage()),
+								'ids:list':format.getId()
+							}).replace('\042','&quot;');
 							title python:here.getZMILangStr('BTN_DELETE')">
 						<i class="fas fa-times"></i>
 					</button>
@@ -201,11 +214,27 @@
 // Export xml.
 function zmiExportBtnClick(sender) {
 	var fm = $(sender).parents("form")[0];
-	var href = fm.action+'?lang='+getZMILang()+'&btn=BTN_EXPORT';
-	$('input[name="ids:list"]:checked',fm).each(function(){
-		href += '&'+$(this).attr("name")+'='+$(this).val();
+	var form = document.createElement('form');
+	form.method = 'post';
+	form.action = fm.action;
+	form.target = '_blank';
+	['lang','_zms_csrf_token'].forEach(function(name){
+		var input = fm.elements[name];
+		if (input) {
+			var copy = document.createElement('input');
+			copy.type = 'hidden'; copy.name = name; copy.value = input.value;
+			form.appendChild(copy);
+		}
 	});
-	window.open(href);
+	var btn = document.createElement('input');
+	btn.type = 'hidden'; btn.name = 'btn'; btn.value = 'BTN_EXPORT';
+	form.appendChild(btn);
+	$('input[name="ids:list"]:checked',fm).each(function(){
+		var copy = document.createElement('input');
+		copy.type = 'hidden'; copy.name = 'ids:list'; copy.value = this.value;
+		form.appendChild(copy);
+	});
+	document.body.appendChild(form); form.submit(); form.remove();
 	return false;
 }
 

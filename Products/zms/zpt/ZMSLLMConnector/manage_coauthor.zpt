@@ -9,6 +9,8 @@
 		session python:request.SESSION;
 		standard modules/Products.zms/standard;
 		coauthor modules/Products.zms.coauthor;
+		csrfutil modules/Products.zms/csrfutil;
+		csrf_token python:csrfutil.get_token(request);
 		dummy1 python:request.set('fmName',request.get('fmName','form0'));
 		dummy2 python:coauthor.set_language_options(here,request,session);
 		coauthor_mode python:coauthor.get_coauthor_mode(request,session);
@@ -23,6 +25,7 @@
 	<tal:block tal:content="structure python:here.zmi_breadcrumbs(here,request)">zmi_breadcrumbs</tal:block>
 
 	<form class="card form-horizontal translate-forms" action="manage_changeProperties" method="post" enctype="multipart/form-data">
+		<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 		<input type="hidden" name="preview" value="preview"/>
 		<input type="hidden" id="translate_lang" name="lang" tal:attributes="value python:request.get('lang2')"/>
 		<input type="hidden" id="same_language" name="same_language" tal:attributes="value python:same_language"/>

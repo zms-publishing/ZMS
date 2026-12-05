@@ -1005,6 +1005,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         @return: A message indicating the result of the design customization action.
         @rtype: C{string}
         """
+        self._validateCustomizeRequest(REQUEST)
         message = ''
         home = self.getHome()
         section = REQUEST.get('section','')

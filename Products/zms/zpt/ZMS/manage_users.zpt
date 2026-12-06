@@ -482,12 +482,12 @@ function zmiModalInsertUserOpen(context) {
 	<table class="table table-sm table-striped table-bordered table-hover mb-0">
 	<thead>
 		<tr>
-			<th>
-				<div class="btn-group managing mr-1">
+			<th class="p-0">
+				<div class="btn-group managing py-2 pl-2 pr-0">
 					<button type="button" class="btn btn-secondary btn-users_add" onclick="zmiModalInsertUserOpen(this)" tal:attributes="title python:'%s %s / %s '%(here.getZMILangStr('ATTR_USERS'), here.getZMILangStr('BTN_SEARCH'), here.getZMILangStr('BTN_INSERT'))"><i class="fas fa-plus"></i></button>
 					<button type="button" class="btn btn-secondary btn-users_delete" onclick="zmiDeleteObjBtnClick(this,{btn:'BTN_DELETE',key:'obj'})" title="Delete Selected User Profiles"><i class="fas fa-times"></i></button>
 				</div>
-				<div class="btn-group maintainance mr-1">
+				<div class="btn-group maintainance py-2 pl-2 pr-0">
 					<a title="Refresh User Assignments to ZMS-Clients" tal:condition="python:here.getPortalMaster() is None" class="btn btn-secondary btn-refresh_client_assignments" tal:attributes="href python:'?lang=%s&btn=btn-refresh_client_assignments'%request['lang']" tal:condition="python:here.getPortalMaster() is None"><i class="fas fa-home"></i></a>
 					<a title="Show acquired users" tal:condition="python:here.getPortalMaster() is not None" class="btn btn-secondary btn-users_acquired" tal:attributes="href python:'?lang=%s&show_acquired:boolean=%s'%(request['lang'],str(not show_acquired)); class python:'btn btn-users_acquired '+['btn-secondary','btn-success'][show_acquired]"><i class="fas fa-share"></i></a>
 					<a class="btn btn-secondary btn-users_sitemap" tal:attributes="href python:'manage_users_sitemap?lang=%s'%request['lang']; title python:here.getZMILangStr('TAB_SITEMAP')"><i class="fas fa-sitemap fa-rotate-90"></i></a>
@@ -496,7 +496,7 @@ function zmiModalInsertUserOpen(context) {
 					<button type="button" class="btn btn-secondary btn-users_sync" onclick="zmiSynchronizeUsers(this)" tal:attributes="title python:'%s %s'%(here.getZMILangStr('ATTR_USERS'), here.getZMILangStr('BTN_SYNCHRONIZE'))"><i class="fas fa-sync"></i></button>
 					<button type="button" class="btn btn-secondary btn-users_lastlogin" onclick="$(this).closest('table').toggleClass('show_lastlogin')" title="Last Logins"><i class="far fa-clock"></i></button>
 				</div>
-				<div class="btn-group packaging mr-1">
+				<div class="btn-group packaging py-2 pl-2 pr-0">
 					<button type="button" class="btn btn-secondary btn-users_import" onclick="zmiModal('#importUsers',{title:$(this).attr('title')})" tal:attributes="title python:'%s...'%here.getZMILangStr('BTN_IMPORT')"><i class="fas fa-upload"></i></button>
 					<button type="button" class="btn btn-secondary btn-users_export" onclick="var $fm=$(this).closest('form');$('input[name=btn]',$fm).val('BTN_EXPORT');$fm.attr('target','_blank').submit();" tal:attributes="title python:here.getZMILangStr('BTN_EXPORT')"><i class="fas fa-download"></i></button>
 				</div>

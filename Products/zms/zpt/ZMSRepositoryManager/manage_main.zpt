@@ -39,19 +39,19 @@
 			<label class="col-sm-2"></label>
 			<div class="col-sm-10 text-nowrap form-group">
 				<span class="btn btn-secondary" tal:attributes="title python:'%s/%s'%(here.getZMILangStr('BTN_SLCTALL'),here.getZMILangStr('BTN_SLCTNONE'))" onclick="zmiToggleSelectionButtonClick(this)"><i class="fas fa-check-square"></i></span>
-				<button type="submit" class="btn btn-secondary" name="btn" value="refresh"><i class="icon-repeat fas fa-redo-alt"></i> Refresh</button>
+				<button type="submit" class="btn btn-secondary" name="btn" value="refresh"><i class="fas fa-redo-alt mr-1"></i> Refresh</button>
 				<tal:block tal:define="meta_cmds python:standard.sort_list(here.getMetaCmds(here,'repository'),'name')">
 					<div class="btn-group">
 						<button id="btn_save_to_repo" 
 							type="submit" class="btn btn-secondary" name="btn" value="commit" title="Export to Filesystem"
 							tal:attributes="class python:here.get_update_direction()=='Saving' and 'btn btn-primary' or default">
-							<i class="fas fa-download"></i>
+							<i class="fas fa-download mr-1"></i>
 							<span>Export</span>
 						</button>
 						<button id="btn_load_from_repo" 
 							type="submit" class="btn btn-secondary" name="btn" value="update" title="Import from Filesystem"
 							tal:attributes="class python:here.get_update_direction()=='Loading' and 'btn btn-primary' or default">
-							<i class="fas fa-upload"></i>
+							<i class="fas fa-upload mr-1"></i>
 							<span>Import</span>
 						</button>
 					</div>
@@ -62,7 +62,7 @@
 						<div class="dropdown-menu" aria-labelledby="teamDropdownMenuButton">
 							<a tal:repeat="meta_cmd meta_cmds" class="dropdown-item"
 								tal:attributes="href python:meta_cmd['id'];title python:meta_cmd.get('title','id')">
-								<i tal:condition="python:meta_cmd.get('icon_clazz')" tal:attributes="class python:meta_cmd.get('icon_clazz','fas fa-square')"></i>
+								<i class="mr-1" tal:condition="python:meta_cmd.get('icon_clazz')" tal:attributes="class python:meta_cmd.get('icon_clazz','fas fa-square')"></i>
 								<span tal:replace="python:here.getZMILangStr(meta_cmd['name'])">the action-name</span>
 							</a>
 						</div>

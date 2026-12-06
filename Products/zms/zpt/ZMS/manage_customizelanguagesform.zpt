@@ -26,7 +26,7 @@
 	<thead>
 	<tr>
 		<th class="meta-sort"></th>
-		<th title="ISO-639/2" tal:content="python:here.getZMILangStr('ATTR_ID')">Id</th>
+		<th class="lang-id" title="ISO-639/2" tal:content="python:here.getZMILangStr('ATTR_ID')">Id</th>
 		<th tal:content="python:here.getZMILangStr('ATTR_LANG')">Language</th>
 		<th tal:content="python:here.getZMILangStr('ATTR_PARENT')">Parent</th>
 		<th>Interface</th>

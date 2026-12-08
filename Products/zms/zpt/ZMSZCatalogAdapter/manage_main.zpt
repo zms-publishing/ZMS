@@ -2,7 +2,9 @@
 	dummy0 python:here.zmi_page_request(here,request); 
 	standard modules/Products.zms/standard; 
 	zopeutil modules/Products.zms/zopeutil;
-	session python:standard.get_session(here);"
+	session python:standard.get_session(here);
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request)"
 ><tal:block tal:condition="python:standard.get_session_value(here,'zmi-manage-system',0)==1"
 	><tal:block tal:content="structure python:here.manage_system(here,request)"></tal:block
 ></tal:block
@@ -75,6 +77,7 @@
 </div>
 
 <form class="form-horizontal card" action="manage_changeProperties" method="post" tal:define="zcatalogs python:here.getDocumentElement().objectValues(['ZCatalog'])">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 	<input type="hidden" name="lang" tal:attributes="value python:request['lang']" />
 	<input type="hidden" name="tab" value="" />
 	<input type="hidden" id="getIds" tal:attributes="value python:','.join(here.getIds())" />

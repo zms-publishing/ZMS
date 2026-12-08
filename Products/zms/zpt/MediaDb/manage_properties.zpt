@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" tal:define="standard modules/Products.zms/standard">
+<html lang="en" xmlns:tal="http://xml.zope.org/namespaces/tal" xmlns:metal="http://xml.zope.org/namespaces/metal" xmlns:i18n="http://xml.zope.org/namespaces/i18n">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="class python:here.zmi_body_class(id='properties')">
 <header tal:replace="structure python:here.zmi_body_header(here,request)">zmi_body_header</header>
-	<div id="zmi-tab">
-	<tal:block tal:content="structure python:here.zmi_breadcrumbs(here,request)">zmi_breadcrumbs</tal:block>
+	<div id="zmi-tab" tal:define="
+		standard modules/Products.zms/standard;
+		csrfutil modules/Products.zms/csrfutil;
+		csrf_token python:csrfutil.get_token(request)">
+
+		<tal:block tal:content="structure python:here.zmi_breadcrumbs(here,request)">zmi_breadcrumbs</tal:block>
 	
-		<form class="form-horizontal card mb-4" action="manage_changeProperties" method="get">
+		<form class="form-horizontal card mb-4" action="manage_changeProperties" method="post">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 		
 			<legend>
 				<i tal:attributes="class python:here.icon_clazz"></i>

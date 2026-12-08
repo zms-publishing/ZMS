@@ -945,7 +945,7 @@ class ZMSObject(ZMSItem.ZMSItem,
       @rtype: C{object}
       """
       if REQUEST.get('preview') == 'preview':
-        csrfutil.validate_request(REQUEST, operation='co-author request')
+        csrfutil.validate_request(REQUEST, operation='editor request')
       message = ''
       messagekey = 'manage_tabs_message'
       t0 = time.time()

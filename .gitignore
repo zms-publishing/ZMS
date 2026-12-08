@@ -16,6 +16,7 @@ var/mediafolder/*
 /.idea/
 /**/BAK/*
 /**/snippets_00*
+git_*
 
 dist/
 build/

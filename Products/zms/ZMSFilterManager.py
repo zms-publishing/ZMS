@@ -21,6 +21,7 @@ from zope.interface import implementer
 from Products.zms import _blobfields
 from Products.zms import IZMSConfigurationProvider, IZMSRepositoryProvider
 from Products.zms import ZMSItem
+from Products.zms import csrfutil
 from Products.zms import standard
 from Products.zms import zopeutil
 
@@ -601,6 +602,7 @@ class ZMSFilterManager(
       @return: Redirect response or export payload.
       @rtype: C{object}
       """
+      csrfutil.validate_request(REQUEST, operation='filter request')
       message = ''
       id = REQUEST.get('id', '')
       index = REQUEST.get('index', -1)
@@ -795,6 +797,7 @@ class ZMSFilterManager(
       @return: Redirect response or export payload.
       @rtype: C{object}
       """
+      csrfutil.validate_request(REQUEST, operation='process request')
       message = ''
       id = REQUEST.get('id', '')
 

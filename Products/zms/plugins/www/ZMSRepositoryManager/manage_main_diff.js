@@ -1,6 +1,6 @@
 	$(function() {
 		if ( $('.prettyTextDiff').length > 0 ) {
-			$('#repo-changesets').prepend('<p class="h6">Changesets</p>');
+			$('#repo-changesets').prepend('<legend>Changesets</legend>');
 		}
 		$(".prettyTextDiff").each(function() {
 			var diffContainer = ".diff";
@@ -41,7 +41,7 @@
 				changed &= !(line.indexOf("<"+"/del>")>=0 || line.indexOf("<"+"/ins>")>=0);
 			}
 			$diffContainer.html(html.join(""));
-			$("strong",$(this).closest("tr").prev("tr")).addClass("zmi-helper-clickable").click(function() {
+			$(".toggle-code-view",$(this).closest("tr").prev("tr")).addClass("zmi-helper-clickable").click(function() {
 				if ($(".diff-unchanged.d-none",$diffContainer).length > 0) {
 					$(".diff-unchanged",$diffContainer).removeClass("d-none").after("<br>");
 				}

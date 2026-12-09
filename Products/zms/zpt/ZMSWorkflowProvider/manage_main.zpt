@@ -5,7 +5,7 @@
 ><tal:block tal:condition="python:standard.get_session_value(here,'zmi-manage-system',0)==1"><tal:block tal:content="structure python:here.manage_system(here,request)"></tal:block></tal:block
 ><tal:block tal:condition="not:python:standard.get_session_value(here,'zmi-manage-system',0)==1"
 ><!DOCTYPE html>
-<html lang="en" tal:define="zmscontext python:here.getSelf(); standard modules/Products.zms/standard">
+<html lang="en" tal:define="zmscontext python:here.getSelf(); standard modules/Products.zms/standard; csrfutil modules/Products.zms/csrfutil; csrf_token python:csrfutil.get_token(request)">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 
 <body tal:attributes="class python:here.zmi_body_class(id='workflow_manager_main config')" hx-disable="hx-disable">
@@ -55,6 +55,7 @@
 
 		<form id="workflow_properties_form" name="workflow_properties_form" 
 			class="form-horizontal" action="manage_changeWorkflow" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<input type="hidden" name="key" value="workflow_properties" />
 
@@ -81,25 +82,22 @@
 							onclick="zmiModal('#importConf',{title:$(this).text(),closeText:getZMILangStr('BTN_CLOSE')});return false;">
 							<i class="fas fa-upload"></i>
 						</span>
-						<a class="btn btn-secondary" download="download" 
-							tal:attributes="
-								href python:'manage_changeWorkflow?lang=%s&btn=BTN_EXPORT'%request['lang']; 
-								title python:here.getZMILangStr('BTN_EXPORT')+'...'" >
+						<button type="submit" name="btn" value="BTN_EXPORT" class="btn btn-secondary"
+							tal:attributes="title python:here.getZMILangStr('BTN_EXPORT')+'...'">
 							<i class="fas fa-download"></i>
-						</a>
+						</button>
 					</div>
 
 					<button type="submit" name="btn" class="btn btn-primary mx-1" value="BTN_SAVE" 
 						tal:content="python:here.getZMILangStr('BTN_SAVE')">
 						Save
 					</button>
-					<a class="btn btn-secondary mx-1" 
-						tal:attributes="
-							href python:'javascript:if(confirm(getZMILangStr(\'MSG_CONFIRM_DELOBJ\'))){self.location.href=\'manage_changeWorkflow?lang=%s&btn=%s\'}'%(request['lang'],'BTN_CLEAR'); 
-							title python:here.getZMILangStr('BTN_CLEAR')+'...'" 
+					<button type="submit" name="btn" value="BTN_CLEAR" class="btn btn-secondary mx-1"
+						onclick="return confirm(getZMILangStr('MSG_CONFIRM_DELOBJ'))"
+						tal:attributes="title python:here.getZMILangStr('BTN_CLEAR')+'...'" 
 						tal:content="python:here.getZMILangStr('BTN_CLEAR')">
 						BTN_CLEAR
-					</a>
+					</button>
 				</div>
 				<div class="form-group"> 
 
@@ -112,6 +110,7 @@
 		<form id="workflow_activities_form" name="workflow_activities_form" 
 			class="form-horizontal activities border-bottom-0" action="manage_changeActivities" method="post" enctype="multipart/form-data" 
 			tal:define="activityIds python:here.getActivityIds()">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang"/>
 			<input type="hidden" name="key" value="workflow_model" />
 
@@ -174,6 +173,7 @@
 		<form id="workflow_transitions_form" name="workflow_transitions_form" 
 			class="form-horizontal transitions" action="manage_changeTransitions" method="post" enctype="multipart/form-data" 
 			tal:define="transitionIds python:here.getTransitionIds()">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<input type="hidden" name="key" value="workflow_model" />
 			<table class="table zmi-sortable">
@@ -257,6 +257,7 @@
 		tal:attributes="class python:request.get('key')=='workflow_assignment' and 'tab-pane card fade show active' or 'tab-pane card  fade'">
 		<form id="workflow_assignment_form" name="workflow_assignment_form" 
 			class="form-horizontal" action="manage_changeWorkflow" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<input type="hidden" name="key" value="workflow_assignment" />
 			<input type="hidden" name="workflow:int" value="0" tal:attributes="value python:[0,1][int(not here.getAutocommit())]" />
@@ -280,6 +281,7 @@
 		<form id="workflow_versioning_form" name="workflow_versioning_form" 
 			class="form-horizontal" title="Versioning: Activate or deactivate the integrated versioning-mechanism." 
 			action="manage_changeWorkflow" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="lang" tal:attributes="value python:request['lang']" />
 			<input type="hidden" name="key" value="workflow_versioning" />
 			<div class="controls form-row form-inline px-3">
@@ -315,6 +317,7 @@
 <div class="d-none">
 	<div id="importConf" class="inner">
 		<form class="form-horizontal" name="importConfForm" action="manage_changeWorkflow" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 			<input type="hidden" name="lang" tal:attributes="value request/lang" />
 			<div class="form-group col-12">
 				<div class="custom-file">
@@ -348,6 +351,7 @@
 <div class="d-none" tal:condition="python:request.get('id') in here.getActivityIds()">
 	<div id="updateActivity" class="inner" tal:define="global activity python:here.getActivity(request['id'])">
 		<form class="form-horizontal" action="manage_changeActivities" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang"/>
 			<input type="hidden" name="id" tal:attributes="value request/id"/>
 			<div class="form-group form-group-sm row inpId">
@@ -393,6 +397,7 @@
 <div class="d-none" tal:condition="python:request.get('id') in here.getTransitionIds()">
 	<div id="updateTransition" class="inner" tal:define="global transition python:here.getTransition(request['id'])">
 		<form class="form-horizontal" action="manage_changeTransitions" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang"/>
 			<input type="hidden" name="id" tal:attributes="value request/id"/>
 			<input type="hidden" name="key" value="workflow_model" />
@@ -482,6 +487,7 @@
 <div class="d-none">
 	<div id="insertActivity" class="inner">
 		<form class="form-horizontal" name="insertObjForm" action="manage_changeActivities" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang"/>
 			<div class="form-group row newId">
 				<label for="newId" class="col-sm-2 control-label mandatory">
@@ -513,6 +519,7 @@
 <div class="d-none">
 	<div id="insertTransition" class="inner">
 		<form class="form-horizontal" name="insertObjForm" action="manage_changeTransitions" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 			<input type="hidden" name="lang" tal:attributes="value request/lang"/>
 			<div class="form-group row newId">
 				<label for="newId" class="col-sm-2 control-label mandatory">

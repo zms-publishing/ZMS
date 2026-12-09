@@ -9,9 +9,12 @@
 		metaObj python:here.getMetaobj(meta_id);
 		metaObjIds python:here.getMetaobjIds();
 		metaObjAttrIds python:here.getMetaobjAttrIds(metaObj['id']);
-		objAttrs python:here.getObjAttrs(metaObj['id'])">
+		objAttrs python:here.getObjAttrs(metaObj['id']);
+		csrfutil modules/Products.zms/csrfutil;
+		csrf_token python:csrfutil.get_token(request)">
 
 <form class="form-horizontal" id="form0" name="form0" tal:attributes="action action" method="post" enctype="multipart/form-data">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 	<input type="hidden" id="lang" name="lang" tal:attributes="value request/lang" />
 	<input type="hidden" id="preview" name="preview" tal:attributes="value request/preview" />
 	<input type="hidden" id="form_id" name="form_id" tal:attributes="value python:DateTime().timeTime()" />
@@ -243,6 +246,7 @@
 	tal:attributes="class python:'card zmi-form-container zmi-container input_fields_%s'%(meta_id)">
 
 	<form class="zmi-action-form d-none">
+		<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 		<input type="hidden" id="lang" name="lang" tal:attributes="value request/lang" />
 		<input type="hidden" id="preview" name="preview" tal:attributes="value request/preview" />
 		<input type="hidden" id="custom" name="custom" value="" />

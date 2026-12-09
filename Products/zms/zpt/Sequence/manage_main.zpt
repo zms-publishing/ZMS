@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" tal:define="standard modules/Products.zms/standard">
+<html lang="en" tal:define="
+	standard modules/Products.zms/standard;
+	csrfutil modules/Products.zms/csrfutil;
+	csrf_token python:csrfutil.get_token(request)">
 
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 
 <body tal:attributes="class python:here.zmi_body_class(id='sequence')">
 
 	<form class="form-horizontal card" action="manage_changeProperties" method="post">
-
-		<legend class="navbar navbar-nav navbar-expand navbar-dark">
-				<tal:block tal:content="python:here.meta_type">the meta_type</tal:block>
+		<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
+		<legend class="navbar navbar-nav navbar-expand navbar-dark"
+			tal:content="python:here.meta_type">
+			the meta_type
 		</legend>
 
 		<div class="container">

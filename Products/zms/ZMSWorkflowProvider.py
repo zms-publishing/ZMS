@@ -20,6 +20,7 @@ from Products.zms import IZMSConfigurationProvider, IZMSRepositoryProvider
 from Products.zms import IZMSWorkflowProvider, ZMSWorkflowActivitiesManager, ZMSWorkflowTransitionsManager
 from Products.zms import ZMSItem
 from Products.zms import _accessmanager
+from Products.zms import csrfutil
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -328,6 +329,7 @@ class ZMSWorkflowProvider(
     @zpublish
     def manage_changeWorkflow(self, lang, btn='', key='workflow_properties', REQUEST=None, RESPONSE=None):
       """ ZMSWorkflowProvider.manage_changeWorkflow """
+      csrfutil.validate_request(REQUEST, operation='workflow request')
       message = ''
 
       # Version Control.

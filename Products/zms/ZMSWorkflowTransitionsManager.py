@@ -11,6 +11,7 @@ Organization: ZMS Publishing
 import copy
 from ZPublisher import zpublish
 # Product Imports.
+from Products.zms import csrfutil
 from Products.zms import standard
 from Products.zms import zopeutil
 
@@ -105,6 +106,7 @@ class ZMSWorkflowTransitionsManager(object):
   @zpublish
   def manage_changeTransitions(self, lang, btn='', key='', REQUEST=None, RESPONSE=None):
     """ ZMSWorkflowTransitionsManager.manage_changeTransitions """
+    csrfutil.validate_request(REQUEST, operation='workflow transition request')
     message = ''
     id = REQUEST.get('id', '')
     

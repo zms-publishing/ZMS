@@ -137,8 +137,8 @@
 			<div class="form-group row" tal:repeat="property properties">
 				<label class="col-sm-2 control-label"><span tal:content="property/label">the label</span></label>
 				<div class="col-sm-10" tal:define="
-						value python:here.getConfProperty(property['id'],property.get('default_value',''));
-						is_immutable python:here.getConfProperty('_'+property['id'], None) is not None;
+						immutable_value python:here.getConfProperty('_'+property['id']);
+						value python:immutable_value or here.getConfProperty(property['id'],property.get('default_value',''));
 						is_target_of python:property.get('is_target_of','')">
 					<input tal:condition="python:property.get('type') not in ['text', 'number', 'boolean', 'password']"
 							data-property-type="string" class="form-control zmi-code" type="text" 
@@ -146,15 +146,15 @@
 								name property/id;
 								value value;
 								data-is_target_of is_target_of;
-								disabled python:is_immutable and True;
-								title python:is_immutable and 'This property is defined in zms.conf' or None" />
+								disabled python:immutable_value and True;
+								title python:immutable_value and 'This property is defined in zms.conf' or None" />
 					<input tal:condition="python:property.get('type')=='password'" 
 							data-property-type="password"
 							class="form-control zmi-code" type="password" placeholder="*****" 
 							tal:attributes="
 								name property/id;
-								disabled python:is_immutable and True;
-								title python:is_immutable and 'This property is defined in zms.conf' or None" />
+								disabled python:immutable_value and True;
+								title python:immutable_value and 'This property is defined in zms.conf' or None" />
 					<div tal:condition="python:property.get('type')=='text'"
 						data-property-type="text"
 						class="single-line zmi-code">
@@ -163,8 +163,8 @@
 								id property/id;
 								placeholder python:property.get('default_value','');
 								data-is_target_of is_target_of;
-								disabled python:is_immutable and True;
-								title python:is_immutable and 'This property is defined in zms.conf' or None"
+								disabled python:immutable_value and True;
+								title python:immutable_value and 'This property is defined in zms.conf' or None"
 							data-content_type="application/javascript"
 							class="form-control-ace-editor form-control js"
 							ondblclick ="show_ace_editor(e=this, toggle=true)"
@@ -178,8 +178,8 @@
 								name property/id;
 								value value;
 								data-is_target_of is_target_of;
-								disabled python:is_immutable and True;
-								title python:is_immutable and 'This property is defined in zms.conf' or None"
+								disabled python:immutable_value and True;
+								title python:immutable_value and 'This property is defined in zms.conf' or None"
 							step="any"
 							placeholder="3.0" />
 					<input tal:condition="python:property.get('type')=='boolean'"
@@ -190,8 +190,8 @@
 							value value;
 							data-is_target_of is_target_of;
 							checked python:value=='1' or value==True;
-							disabled python:is_immutable and True;
-							title python:is_immutable and 'This property is defined in zms.conf' or None" />
+							disabled python:immutable_value and True;
+							title python:immutable_value and 'This property is defined in zms.conf' or None" />
 				</div>
 			</div><!-- .form-group.row -->
 			<div class="form-group row">

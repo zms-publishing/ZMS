@@ -13,7 +13,7 @@
 				tal:define="urls python:here.string_list(request.get('url_list',''))"
 				tal:condition="python:request.get('btn','')=='purge' and len(urls)>0">
 			<ol>
-				<li tal:repeat="u urls" tal:content="python:here.cache_purge(u.replace('&','\&').split('#')[0])">u</li>
+				<li tal:repeat="u urls" tal:content="python:here.cache_purge(u.replace('&','\\&').split('#')[0])">u</li>
 			</ol>
 		</div>
 

@@ -11,11 +11,12 @@ var/mediafolder/*
 
 *~
 .*.swp
-*VIEW*
+@work*
 
 /.idea/
 /**/BAK/*
 /**/snippets_00*
+git_*
 
 dist/
 build/

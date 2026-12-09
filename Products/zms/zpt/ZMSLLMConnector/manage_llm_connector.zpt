@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" tal:define="standard modules/Products.zms/standard">
+<html lang="en" tal:define="standard modules/Products.zms/standard; csrfutil modules/Products.zms/csrfutil; csrf_token python:csrfutil.get_token(request)">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 <body tal:attributes="
 	data-path python:here.getRootElement().getRefObjPath(here);
@@ -87,6 +87,7 @@
 			<!-- ===== CONFIG TAB ===== -->
 			<div class="tab-pane fade card" id="panel-config" role="tabpanel">
 				<form class="form-horizontal" method="post" action="manage_changeConfig" id="form-config">
+					<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 					<input type="hidden" name="lang" tal:attributes="value python:request.get('lang','eng')" />
 					<input type="hidden" name="btn" value="BTN_SAVE" />
 
@@ -332,6 +333,7 @@
 						Enable or disable individual AI features for the ZMS editing interface. Features that require a configured LLM connector will be automatically disabled if no connector is available.
 					</p>
 					<form class="form-horizontal" method="post" action="manage_changeFeatures" id="form-features">
+						<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />
 						<input type="hidden" name="lang" tal:attributes="value python:request.get('lang','eng')" />
 						<div class="form-check">
 							<input type="checkbox" class="form-check-input position-static mr-1" name="feature_rte_assist" value="1" id="feature_rte_assist" 

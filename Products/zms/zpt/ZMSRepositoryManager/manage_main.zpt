@@ -39,19 +39,19 @@
 			<label class="col-sm-2"></label>
 			<div class="col-sm-10 text-nowrap form-group">
 				<span class="btn btn-secondary" tal:attributes="title python:'%s/%s'%(here.getZMILangStr('BTN_SLCTALL'),here.getZMILangStr('BTN_SLCTNONE'))" onclick="zmiToggleSelectionButtonClick(this)"><i class="fas fa-check-square"></i></span>
-				<button type="submit" class="btn btn-secondary" name="btn" value="refresh"><i class="icon-repeat fas fa-redo-alt"></i> Refresh</button>
+				<button type="submit" class="btn btn-secondary" name="btn" value="refresh"><i class="fas fa-redo-alt mr-1"></i> Refresh</button>
 				<tal:block tal:define="meta_cmds python:standard.sort_list(here.getMetaCmds(here,'repository'),'name')">
 					<div class="btn-group">
 						<button id="btn_save_to_repo" 
 							type="submit" class="btn btn-secondary" name="btn" value="commit" title="Export to Filesystem"
 							tal:attributes="class python:here.get_update_direction()=='Saving' and 'btn btn-primary' or default">
-							<i class="fas fa-download"></i>
+							<i class="fas fa-download mr-1"></i>
 							<span>Export</span>
 						</button>
 						<button id="btn_load_from_repo" 
 							type="submit" class="btn btn-secondary" name="btn" value="update" title="Import from Filesystem"
 							tal:attributes="class python:here.get_update_direction()=='Loading' and 'btn btn-primary' or default">
-							<i class="fas fa-upload"></i>
+							<i class="fas fa-upload mr-1"></i>
 							<span>Import</span>
 						</button>
 					</div>
@@ -62,7 +62,7 @@
 						<div class="dropdown-menu" aria-labelledby="teamDropdownMenuButton">
 							<a tal:repeat="meta_cmd meta_cmds" class="dropdown-item"
 								tal:attributes="href python:meta_cmd['id'];title python:meta_cmd.get('title','id')">
-								<i tal:condition="python:meta_cmd.get('icon_clazz')" tal:attributes="class python:meta_cmd.get('icon_clazz','fas fa-square')"></i>
+								<i class="mr-1" tal:condition="python:meta_cmd.get('icon_clazz')" tal:attributes="class python:meta_cmd.get('icon_clazz','fas fa-square')"></i>
 								<span tal:replace="python:here.getZMILangStr(meta_cmd['name'])">the action-name</span>
 							</a>
 						</div>
@@ -74,11 +74,14 @@
 			title="File System Path connected to a Versioning Repository. Please, Double-Click for Editing.">
 			<label class="col-sm-2 control-label">System-Path</label>
 			<div class="col-sm-10">
-				<div class="form-control" readonly="readonly" 
+				<div class="form-control" readonly="readonly"
 					style="user-select:none;background:#f5f5f5;white-space:nowrap;overflow:hidden;text-overflow: ellipsis;"
 					ondblclick="javascript:$('a#nav-link-properties').click();$('#basepath').focus()"
-					tal:attributes="title python:here.get_conf_basepath('')"
-					tal:content="python:here.get_conf_property('ZMS.conf.path')">
+					tal:define="
+						paths python:zmscontext.getConfProperty('ZMS.conf.paths');
+						deployment_conf_path python:zmscontext.getConfProperty('_ZMS.conf.path')"
+					tal:attributes="title python:'Interpreted repository basepath: %s'%(here.get_conf_basepath(''))"
+					tal:content="python:deployment_conf_path or ( zmscontext.getConfProperty('ZMS.conf.path') )">
 				</div>
 			</div>
 		</div>
@@ -102,17 +105,21 @@
 					System Path
 				</label>
 				<div class="col-sm-10"
-					tal:define="paths python:zmscontext.getConfProperty('ZMS.conf.paths')">
-					<input id="basepath" name="basepath" class="form-control" type="text"
-						placeholder="$INSTANCE_HOME/var/$HOME_ID"
-						tal:condition="python:paths is None"
+					tal:define="
+						paths python:zmscontext.getConfProperty('ZMS.conf.paths');
+						deployment_conf_path python:zmscontext.getConfProperty('_ZMS.conf.path')">
+					<!--! Enter repository path ... -->
+					<input tal:condition="python:paths is None"
+						id="basepath" name="basepath" class="form-control" type="text"
+						placeholder="'$INSTANCE_HOME/customizing/$HOME_ID'"
 						tal:attributes="
-							value python:zmscontext.getConfProperty('ZMS.conf.path','$INSTANCE_HOME/var/$HOME_ID') or '$INSTANCE_HOME/var/$HOME_ID';
-							title python:here.get_conf_basepath('')" />
-					<select id="basepath" name="basepath" class="form-control"
-						tal:condition="python:paths is not None">
+							value python:deployment_conf_path or ( zmscontext.getConfProperty('ZMS.conf.path') );
+							title python:'Interpreted repository basepath: %s'%(here.get_conf_basepath(''))"/>
+					<!--! ... or select one from available ZMS.conf.paths -->
+					<select tal:condition="python:paths is not None"
+						id="basepath" name="basepath" class="form-control">
 						<option tal:repeat="path python:map(lambda x: x.strip(), paths.split(','))"
-							tal:attributes="value path; selected python:path==zmscontext.getConfProperty('ZMS.conf.path');"
+							tal:attributes="value path; selected python:path in [deployment_conf_path, zmscontext.getConfProperty('ZMS.conf.path')];"
 							tal:content="path"></option>
 					</select>
 				</div>

@@ -1730,7 +1730,7 @@ def _localfs_permitted(context, ospath, permission='read'):
   if config_value is None:
     config_value = context.getConfProperty(config_key, '')
   perms = re.findall(r'[^,;\s]+', config_value)
-  perms.append(getTempFolder(context))
+  perms.append(getTempFolder(context, create=False))
   if  permission=='read':
       perms.append(package_home(globals()))
   mediadb = context.getMediaDb()
@@ -2673,21 +2673,22 @@ def getTempFile( context, id):
 
 
 security.declarePublic('getTempFolder')
-def getTempFolder(context):
+def getTempFolder(context, create=True):
   """
   Return a temporary working filesystem folder
   and create if not existing.
   @param context: the context
   @type context: C{ZMSObject}
+  @param create: create a sub-folder or return temporary root-folder
+  @type create: C{bool}
   """
   tempdir = context.getConfProperty('_ZMS.localfs_write.tempfolder', None)
   if tempdir is None:
     tempdir = context.getConfProperty('ZMS.localfs_write.tempfolder', '')
-  if not tempdir:
-    return tempfile.mkdtemp() # use default OS tempfs folder
-  else:
+  if tempdir:
     os.makedirs(tempdir, exist_ok=True)
-    return tempfile.mkdtemp(dir=tempdir)
+    return tempfile.mkdtemp(dir=tempdir) if create else tempdir
+  return tempfile.mkdtemp() if create else tempfile.gettempdir()
 
 
 security.declarePublic('raiseError')

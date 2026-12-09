@@ -12,6 +12,7 @@ import ZPublisher.HTTPRequest
 import copy
 
 from Products.zms import _blobfields
+from Products.zms import csrfutil
 from Products.zms import standard
 
 
@@ -137,6 +138,7 @@ class ZMSWorkflowActivitiesManager(object):
   @zpublish
   def manage_changeActivities(self, lang, btn='', REQUEST=None, RESPONSE=None):
     """Handle add/edit/delete/reorder actions for workflow activities in the ZMI."""
+    csrfutil.validate_request(REQUEST, operation='workflow activity request')
     message = ''
     id = REQUEST.get('id', '')
 

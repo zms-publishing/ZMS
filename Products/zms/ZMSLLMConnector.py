@@ -32,6 +32,7 @@ from Products.zms import IZMSLLMConnector
 from Products.zms import IZMSRepositoryProvider
 from Products.zms import IZMSConfigurationProvider
 from Products.zms import ZMSItem
+from Products.zms import csrfutil
 
 
 def _json_dumps_safe(obj, **kwargs):
@@ -615,6 +616,7 @@ class ZMSLLMConnector(ZMSItem.ZMSItem):
     @zpublish
     def manage_changeConfig(self, btn, lang, REQUEST, RESPONSE=None):
         """Save connector configuration fields from the Config tab form."""
+        csrfutil.validate_request(REQUEST, operation='LLM connector request')
         message = ''
         try:
             config_keys = [
@@ -661,6 +663,7 @@ class ZMSLLMConnector(ZMSItem.ZMSItem):
     @zpublish
     def manage_changeFeatures(self, btn, lang, REQUEST, RESPONSE=None):
         """Save feature-flag checkboxes from the Features tab form."""
+        csrfutil.validate_request(REQUEST, operation='LLM feature request')
         message = ''
         try:
             features = {}

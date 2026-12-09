@@ -1,20 +1,21 @@
 <tal:block 
 	tal:define="
-	dummy0 python:request.set('ZMI_LIBS_JS',request.get('ZMI_LIBS_JS',[])+
-		['/++resource++zms_/jquery/diff/diff_match_patch.js'
-		,'/++resource++zms_/jquery/diff/jquery.pretty-text-diff.min.js'
-		,'/++resource++zms_/ZMSRepositoryManager/manage_main_diff.js'
-		]);
-	standard modules/Products.zms/standard;
-	repositoryutil modules/Products.zms/repositoryutil;
-	ids_name options/ids_name;
-	providers options/providers;
-	ignore options/ignore;
-	direction options/direction;
-	remote options/remote;
-	local options/local;
-	provider_diffs python:[(x,repositoryutil.get_diffs(local.get(x,{}),remote.get(x,{}),ignore)) for x in providers];
-	provider_diffs_count python:sum([len(x[1]) for x in provider_diffs]+[0])">
+		dummy0 python:request.set('ZMI_LIBS_JS',request.get('ZMI_LIBS_JS',[])+
+			['/++resource++zms_/jquery/diff/diff_match_patch.js'
+			,'/++resource++zms_/jquery/diff/jquery.pretty-text-diff.min.js'
+			,'/++resource++zms_/ZMSRepositoryManager/manage_main_diff.js'
+			]);
+		standard modules/Products.zms/standard;
+		repositoryutil modules/Products.zms/repositoryutil;
+		ids_name options/ids_name;
+		providers options/providers;
+		ignore options/ignore;
+		direction options/direction;
+		remote options/remote;
+		local options/local;
+		provider_diffs python:[(x,repositoryutil.get_diffs(local.get(x,{}),remote.get(x,{}),ignore)) for x in providers];
+		provider_diffs_count python:sum([len(x[1]) for x in provider_diffs]+[0]);
+		global zmi_locations python:dict({ '__init__.yaml': '%s/manage_customize?lang=%s'%(here.getDocumentElement().absolute_url(),request['lang']) })">
 
 	<div class="form-group row mb-5 diffcoloring">
 		<label class="col-sm-2 control-label">Working Mode</label>
@@ -32,11 +33,11 @@
 
 	<tal:block tal:condition="not:provider_diffs_count">
 		<div class="form-group filelist row" tal:repeat="provider providers">
-			<label class="col-sm-2 control-label zms-component">
+			<label class="col-sm-2 pt-1 control-label zms-component">
 				<a target="_blank" title="Provider"
-					tal:omit-tag="python:provider.id=='sys_conf'"
-					tal:attributes="href python:'%s/manage_main?lang=%s'%(provider.absolute_url(),request['lang'])" 
-					tal:content="python:provider.id">the provider
+					tal:attributes="href python:provider.id=='sys_conf' and zmi_locations.get('__init__.yaml','#') or '%s/manage_main?lang=%s'%(provider.absolute_url(),request['lang'])" 
+					tal:content="python:provider.id">
+					the provider
 				</a>
 			</label>
 			<div class="col-sm-10" tal:define="
@@ -47,8 +48,9 @@
 					<i class="fas fa-check-circle text-success"></i>
 					<a target="_blank" title="Code-Object"
 						tal:omit-tag="python:provider.id=='sys_conf'"
-						tal:attributes="href python:'%s/manage_%s?lang=%s&id=%s'%(provider.absolute_url(), id=='__metas__' and 'metas' or 'main',request['lang'],id)"
-						tal:content="id">the id
+						tal:attributes="href python:provider.id=='sys_conf' and zmi_locations.get('__init__.yaml','#') or '%s/manage_%s?lang=%s&id=%s'%(provider.absolute_url(), id=='__metas__' and 'metas' or 'main',request['lang'],id)"
+						tal:content="id">
+						the id
 					</a>
 				</div>
 			</div>
@@ -65,62 +67,62 @@
 			ids python:standard.distinct_list([x[2] for x in diffs]);
 			ids_sorting python:ids.sort();"
 	><div class="form-group row" tal:condition="ids">
-		<label class="col-sm-2 control-label zms-component">
+		<label class="col-sm-2 pt-1 control-label zms-component">
 			<a target="_blank" title="Provider"
-				tal:omit-tag="python:provider.id=='sys_conf'"
-				tal:attributes="href python:'%s/manage_main?lang=%s'%(provider.absolute_url(),request['lang'])"
-				tal:content="python:provider.id">the provider_diff
+				tal:attributes="href python:provider.id=='sys_conf' and zmi_locations.get('__init__.yaml','#') or '%s/manage_main?lang=%s'%(provider.absolute_url(),request['lang'])"
+				tal:content="python:provider.id">
+				the provider_diff
 			</a>
 		</label>
 		<div class="col-sm-10">
 			<table class="table repo-diff-files table-sm table-hover">
-			<tal:block tal:repeat="id ids">
-				<tr>
-					<td style="width:1rem"><input type="checkbox" tal:attributes="name python:'%s:list'%ids_name; value python:'%s%s%s%s'%(['conf:',''][ids_name=='ids'],provider.id,['/',':'][ids_name=='ids'],id)" checked="checked"></td>
+				<tr tal:repeat="id ids">
+					<td style="width:1rem">
+						<input type="checkbox" tal:attributes="name python:'%s:list'%ids_name; value python:'%s%s%s%s'%(['conf:',''][ids_name=='ids'],provider.id,['/',':'][ids_name=='ids'],id)" checked="checked" />
+					</td>
 					<td class="meta-id" style="white-space: nowrap; width: 20vw !important; max-width: 20vw !important; overflow:hidden; text-overflow:ellipsis;">
-						<a target="_blank" title="Code-Object"
-							tal:omit-tag="python:provider.id=='sys_conf'"
-							tal:attributes="href python:'%s/manage_%s?lang=%s&id=%s'%(provider.absolute_url(), id=='__metas__' and 'metas' or 'main',request['lang'],id)">
+						<a target="_blank" title="Code-Object" class="text-decoration-none"
+							tal:attributes="href python:provider.id=='sys_conf' and zmi_locations.get('__init__.yaml','#') or '%s/manage_%s?lang=%s&id=%s'%(provider.absolute_url(), id=='__metas__' and 'metas' or 'main',request['lang'],id)">
 							<i tal:on-error="string:" style="text-align:center;width:2em;" tal:attributes="class python:zmscontext.zmi_icon(id)"></i>
 							<strong tal:content="id">the id</strong>
 						</a>
 					</td>
 					<td>
-					<div style="white-space: nowrap;" 
-						tal:repeat="diff python:[x for x in diffs if x[2]==id]">
-						<tal:block 
-							tal:on-error="structure python:'<code><i class=\042fa fa-exclamation-triangle\042></i> PROCESSING-ERROR: %s</code>'%(diff[0])"
-							tal:define="
-								filename python:diff[0];
-								mt python:diff[1];
-								l python:diff[3];
-								r python:diff[4];
-								ld python:[l.get('data'),''][l.get('data') is None];
-								rd python:[r.get('data'),''][r.get('data') is None];
-								is_new python:len(ld)==0 and len(rd)>0;
-								is_modified python:len(ld)>0 and len(rd)>0;
-								is_removed python:len(ld)>0 and len(rd)==0;
-								filestate python:is_new and 'new' or (is_modified and 'modified' or (is_removed and 'removed' or ''));
-								filestate_css python:{'new':'success','modified':'warning','removed':'danger','':'info'}[filestate];">
-							<i tal:condition="python:l and l.get('data') is None" class="fa fa-exclamation-triangle text-danger" title="not found!"></i>
-							<span title="State"
-								tal:condition="not:python:l and l.get('data') is None"
-								tal:attributes="
-									class python:'state alert-%s'%(filestate_css);
-									title python:'State: %s'%(filestate)">&nbsp;
-							</span>
-							<a href="#" title="Jumop to Diff View"
-								tal:define="attr_id python:[id,filename.replace(id+'/','').split('.')[0]][len(filename.split(id+'/'))>0]"
-								tal:attributes="
-									onclick python:'javascript:focus_anchorid(\'#%s\');;return false'%(standard.id_quote(filename));
-									ondblclick python:'javascript:window.open(\'%s/manage_%s?lang=%s&id=%s&attr_id=%s\', target=\'_blank\')'%(provider.absolute_url(), id=='__metas__' and 'metas' or 'main',request['lang'],id, attr_id);" 
-								tal:content="python:filename">the filename
-							</a>
-						</tal:block>
-					</div>
+						<div tal:repeat="diff python:[x for x in diffs if x[2]==id]" style="white-space: nowrap;">
+							<tal:block 
+								tal:on-error="structure python:'<code><i class=\042fa fa-exclamation-triangle\042></i> PROCESSING-ERROR: %s</code>'%(diff[0])"
+								tal:define="
+									filename python:diff[0];
+									mt python:diff[1];
+									l python:diff[3];
+									r python:diff[4];
+									ld python:[l.get('data'),''][l.get('data') is None];
+									rd python:[r.get('data'),''][r.get('data') is None];
+									is_new python:len(ld)==0 and len(rd)>0;
+									is_modified python:len(ld)>0 and len(rd)>0;
+									is_removed python:len(ld)>0 and len(rd)==0;
+									filestate python:is_new and 'new' or (is_modified and 'modified' or (is_removed and 'removed' or ''));
+									filestate_css python:{'new':'success','modified':'warning','removed':'danger','':'info'}[filestate];">
+								<i tal:condition="python:l and l.get('data') is None" class="fa fa-exclamation-triangle text-danger" title="not found!"></i>
+								<span title="State"
+									tal:condition="not:python:l and l.get('data') is None"
+									tal:attributes="
+										class python:'state alert-%s'%(filestate_css);
+										title python:'State: %s'%(filestate)">
+									&nbsp;
+								</span>
+								<a href="#" title="Jump to Diff View" class="text-decoration-none"
+									tal:define="
+										attr_id python:[id, filename.replace(id+'/','').split('.')[0]][len(filename.split(id+'/'))>0];
+										zmi_locations python:filename not in list(zmi_locations.keys()) and zmi_locations.update({filename:'%s/manage_%s?lang=%s&id=%s&attr_id=%s'%(provider.absolute_url(), id=='__metas__' and 'metas' or 'main',request['lang'],id, attr_id)})"
+									tal:attributes="onclick python:'javascript:focus_anchorid(\'#%s\');;return false'%(standard.id_quote(filename))"
+									tal:content="python:filename">
+									the filename
+								</a>
+							</tal:block>
+						</div>
 					</td>
 				</tr>
-			</tal:block>
 			</table>
 		</div><!-- .col-sm-10 -->
 	</div><!-- .form-group -->
@@ -147,7 +149,10 @@
 							<tr>
 								<td>
 									<span class="file_name">
-										<strong class="text-primary" tal:content="filename"></strong>
+										<a target="_blank" title="Open Object Location in New Tab"
+											class="text-primary font-weight-bold text-decoration-none" 
+											tal:attributes="href python:zmi_locations.get(filename, '#')"
+											tal:content="filename"></a>
 										<em class="text-muted" tal:content="python:'(%s)'%(mt)"></em>
 									</span>
 									<small class="file_details d-block" style="cursor:help"
@@ -157,6 +162,7 @@
 										<i tal:condition="python:direction=='Loading'" class="icon-arrow-left fas fa-arrow-left"></i>
 										<tal:block tal:condition="r" tal:content="python:'Repository: %s - %i Bytes'%(rversion,len(rd))"></tal:block>
 									</small>
+									<i title="Expand/Focus Code View" class="toggle-code-view text-primary d-block position-absolute p-3 fas fa-expand-alt" style="right: 1rem;"></i>
 								</td>
 							</tr>
 							<tr>

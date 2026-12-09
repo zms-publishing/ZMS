@@ -79,7 +79,11 @@
 						hx-push-url="true"
 						tal:attributes="value python:request.get('ignore','True');
 							hx-get request/URL;
-							hx-vals python:'{\042ignore\042:\042%s\042,\042provider_id\042:\042%s\042,\042action\042:\042%s\042}'%({'True':'False','False':'True'}.get(request.get('ignore','True'),'False'),request['provider_id'],request['action'])"
+							hx-vals python:standard.str_json({
+								'ignore':{'True':'False','False':'True'}.get(request.get('ignore','True'),'False'),
+								'provider_id':request['provider_id'],
+								'action':request['action']
+							}).replace('\042','&quot;')"
 						title="Display new elements of current ZMS source files compared to working content model">
 					</button>
 				</div>

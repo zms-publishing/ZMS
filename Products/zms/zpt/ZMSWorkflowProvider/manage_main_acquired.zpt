@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" tal:define="standard modules/Products.zms/standard">
+<html lang="en" tal:define="standard modules/Products.zms/standard; csrfutil modules/Products.zms/csrfutil; csrf_token python:csrfutil.get_token(request)">
 <head tal:replace="structure python:here.zmi_html_head(here,request)">zmi_html_head</head>
 
 <body tal:attributes="class python:here.zmi_body_class(id='workflow_manager_main')">
@@ -23,6 +23,7 @@
 
 <form id="workflow_acquired_form" name="workflow_acquired_form"  
 	class="form-horizontal card" action="manage_changeWorkflow" method="post" enctype="multipart/form-data">
+	<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token"/>
 	<input type="hidden" name="lang" tal:attributes="value request/lang"/>
 	<input type="hidden" name="key" value="custom"/>
 	<legend>

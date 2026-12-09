@@ -6,8 +6,8 @@ Install
 
 ```bash
 cd /path/to/your/ZMS/.github
-chmod +x .github/scripts/pre-commit-update-version.sh
-ln -sf "$PWD/.github/scripts/pre-commit-update-version.sh" .git/hooks/pre-commit
+chmod +x ./scripts/pre-commit-update-version.sh
+ln -sf "$PWD/scripts/pre-commit-update-version.sh" ../.git/hooks/pre-commit
 ```
 
 Notes

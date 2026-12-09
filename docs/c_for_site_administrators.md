@@ -159,13 +159,61 @@ Inline (character) formats add custom `<span>` wrappers or other inline HTML ele
 
 ## 7. Search
 
-### 7.1 ZCatalog (built-in)
+### 7.1 Adapter and connectors
 
-ZMS integrates with Zope's built-in **ZCatalog** for lightweight full-text search.
+The **ZMS Catalog Adapter** (`zcatalog_adapter`) defines *what* is indexed. It is
+not itself a search engine and stores no search data. The adapter:
 
-- Open **Administration → Search → Adapter** to choose which content classes and attributes to index.
-- Index objects are named `catalog_<lang>` (e.g. `catalog_eng`) and are held inside the ZMS `content` object.
-- In a **multisite** hierarchy only the root ZMS catalog collects all index data. Local content classes not inherited from the root must be registered individually in each client's Search configuration. **Important:** attribute schemas defined in sub-sites are ignored for global indexing — all indexed attributes must be declared in the root ZMS object.
+- selects the ZMS content classes and attributes to index;
+- extracts the selected values and a set of technical fields such as `uid`,
+  `home_id`, `loc`, `lang`, and modification dates;
+- applies an optional custom filter function;
+- converts binary file content to text when a parser is configured; and
+- forwards index updates to one or more search connectors.
+
+A **ZMS Catalog Connector** (`ZMSZCatalogConnector`) is the child object that
+connects the adapter to a concrete backend. ZMS currently ships connector
+libraries for **ZCatalog**, **OpenSearch**, **Elasticsearch**, and **Apache
+Solr**. The connectors share the same extracted data and expose search and
+suggestion endpoints, while connector-specific actions implement indexing in
+their backend.
+
+Multiple connectors can be active at the same time. This is useful, for
+example, when migrating from ZCatalog to an external search engine or when
+testing a second backend. The site-wide search configuration selects which
+connector serves frontend requests.
+
+### 7.2 Configuring indexing
+
+1. Import the required catalog package in **Administration → Metamodel**. Each
+   package provides a connector ZMSLibrary such as `zcatalog_connector`,
+   `opensearch_connector`, `elasticsearch_connector`, or `solr_connector`.
+2. Open **Administration → Search**. In the **Connectors** section, add an
+   available connector. Connector configuration is available only on the
+   master site of a multisite installation.
+3. In **Schema**, select the content classes and attributes to index.
+   `standard_html` usually supplies the full text; `title`, `titlealt`, and
+   description attributes are useful in result lists. Configure field types
+   and relevance boosts as required.
+4. Add a **Custom Filter Function** when the selected classes alone are not
+   sufficient. The function receives `context` and `meta_ids` and must return
+   `True` or `False`. It can exclude inactive, hidden, redirected, or otherwise
+   non-public content.
+5. Enable **Awareness** to update the connected backends automatically when
+   content changes. After a bulk import or model change, use the connector's
+   refresh action to rebuild the index.
+
+In a multisite hierarchy the connector instances belong to the root/master
+ZMS site. The local `home_id` stored with every indexed object is used to
+filter results by client. The ZCatalog connector maintains its
+language-specific `catalog_<lang>` objects on the master site; external
+connectors store the language with the indexed document.
+
+Custom content classes can influence extraction:
+
+- `catalog_indexable` may return `False` to exclude a node.
+- `catalog_index` may return a list of data dictionaries when one node needs
+  to produce custom or multiple index entries.
 
 ![Metadata to be indexed](images/admin_gui_search1.gif)\
 *Selecting content classes and attributes for indexing*
@@ -173,7 +221,7 @@ ZMS integrates with Zope's built-in **ZCatalog** for lightweight full-text searc
 ![Indexer Connector](images/admin_gui_search2.gif)\
 *ZCatalog connector administration*
 
-### Integrating the search form in your theme
+### 7.3 Integrating the search form in your theme
 
 Your theme template must:
 
@@ -244,7 +292,8 @@ Full search form TAL template (input section + asynchronous results placeholder)
 </form>
 ```
 
-The form's request is answered by an XML stream transformed into HTML by JavaScript.
+The JavaScript module calls the selected connector's `search_json` endpoint and
+renders the JSON response as HTML.
 
 **Permalink for the search page:** Instead of hardcoding the node ID, define a permalink property `ZMS.permalink.search` on the ZMS root node. Reference it in master templates like this:
 
@@ -276,37 +325,61 @@ Generate the search link:
 
 Reference the search page via a permalink system property `ZMS.permalink.search` to avoid hardcoded IDs across templates.
 
-### 7.2 Apache Solr connector
+### 7.4 Connector-specific setup
 
-For large sites or advanced search features (facets, highlighting, PDF indexing) ZMS provides a Solr connector.
+Open a connector from **Administration → Search** to configure its connection,
+generate its schema, initialize the backend, and refresh the content. The
+connector page also provides query and suggestion tests and a sitemap for
+selective reindexing.
 
-**Overview:**
+For OpenSearch, Elasticsearch, and Solr the normal initial sequence is:
 
-1. Import the two default ZMS actions from **Administration → Actions**:
-   - `manage_zcatalog_create_sitemap` — generates a Solr-schema-conformant XML file.
-   - `manage_zcatalog_update_documents` — transfers the XML to the Solr server.
+1. Select the adapter schema and choose **Create Schema** in the connector.
+2. Configure the backend URL, credentials, index/core name, and optional
+   document parser, such as Apache Tika.
+3. Run **Initialisation** to create the backend index/schema.
+4. Run **Refresh** to load all selected content.
 
-2. Under **Administration → Search**, add the `ZMSZCatalogSolrConnector` and configure:
-   - **URL** — HTTP API URL of the Solr server.
-   - **Core** — name of the Solr core.
+Initialization creates or recreates an empty index. After changing the schema
+or initializing again, a full refresh is required.
 
-3. Create the Solr core on the server:
-   ```shell
-   solr@server:~$ solr create_core -c mysite
-   ```
+The ZCatalog connector needs no separate server. It creates and maintains
+ZCatalog objects in Zope. It is useful for smaller installations and remains
+the default connector for sites initialized with the bundled
+`com.zms.catalog.zcatalog` package.
 
-4. Run *Create XML Sitemap* then *Update SOLR Document Index* to perform the initial index load.
+OpenSearch and Elasticsearch additionally support backend-specific settings
+such as suggestion fields and scoring scripts. Consult the connector's own
+README on its management page for these options. Binary content extraction is
+performed by the content-extraction pipeline (Apache Tika or `pdfminer.six`);
+it is not an XML sitemap upload step.
 
-**PDF indexing:** Install `pdfminer.six` to enable automatic PDF text extraction into the sitemap XML:
+For frontend requests, set:
 
-```shell
-zope@server:~$ ~/venv/bin/pip install pdfminer.six
+```text
+zms.search.adapter.id = zcatalog_adapter
+zms.search.connector.id = opensearch_connector
 ```
 
-![Indexing PDF Content](images/SOLR_PDF_Index.gif)\
-*ZMS transfers PDF content by extracting plain text and adding it to the sitemap XML.*
+Replace `opensearch_connector` with the active connector ID. The optional
+`zms.search.connector.base_url` property redirects connector requests to
+another URL. The bundled search templates demonstrate the required form
+fields and JavaScript integration for their backend.
 
-### Running Solr as a Docker container
+#### Apache Solr
+
+Solr cannot be fully created through the web API used by the connector. Create
+a core outside ZMS before initializing the connector. The default Solr
+configuration expects a core matching the ZMS root name:
+
+```shell
+solr@server:~$ solr create -c myzmsearch
+```
+
+Configure the Solr URL and core in the connector, then create the schema,
+initialize it, and perform a full refresh as described above.
+
+#### Running Solr as a Docker container
 
 #### Dockerfile
 

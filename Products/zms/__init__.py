@@ -314,50 +314,7 @@ def initialize(context):
                 standard.writeStdout(context, "add %s (%i Bytes)"%(fn, l0))
               else:
                 # Pack
-                s0 = []
-                s1 = []
-                s2 = []
-                s3 = []
-                if fn.endswith('.js'):
-                  s0 = [ \
-                      r'\$ZMI\.writeDebug\((.*?)\);', \
-                      r'/\*(\!|\*|\s)((.|\n|\r|\t)*?)\*/', \
-                      r'//( |-|\$)((.|\r|\t)*?)\n', \
-                    ]
-                  s1 = ['=', '+', '-', '(', ')', ';', ',', ':', '&', '|']
-                  s2 = []
-                  s3 = ['\t', ' ', '{ ', '{', '{\n', '{', ' }', '}', ';}', '}', ',\n', ',', ';\n', ';', '\n ', '\n', '  ', ' ', '\n\n', '\n', '}\n}\n', '}}\n']
-                elif fn.endswith('.css'):
-                  s0 = [ \
-                      r'/\*((.|\n|\r|\t)*?)\*/', \
-                    ]
-                  s1 = ['=', '+', '{', '}', '(', ';', ',', ':']
-                  s2 = [') ', '}\n']
-                  s3 = ['\t', ' ', '  ', ' ', '\n\n', '\n', ';}', '}']
-                fc = fc.strip()
-                for s in s0:
-                  l1 = len(fc)
-                  fc = re.sub(s, '', fc)
-                while True:
-                  done = False
-                  for k in s1:
-                    for sk in [' ', '\n']:
-                      while fc.find(sk+k)>=0:
-                        fc=fc.replace(sk+k, k)
-                        done = True
-                      while k+sk not in s2 and fc.find(k+sk)>=0:
-                        fc=fc.replace(k+sk, k)
-                        done = True
-                  d = s3
-                  for i in range(len(d)//2):
-                    k = d[i*2]
-                    v = d[i*2+1]
-                    while fc.find(k) >= 0:
-                      l1 = len(fc)
-                      fc = fc.replace(k, v)
-                      done = True
-                  if not done:
-                    break
+                fc = minify(fn, fc)
                 l1 = len(fc)
                 standard.writeStdout(context, "add %s (Packed: %i -> %i Bytes)"%(fn, l0, l1))
               fileobj.write(fc)
@@ -455,6 +412,78 @@ def getText(nodelist):
         if node.nodeType == node.TEXT_NODE:
             rc.append(node.data)
     return ''.join(rc)
+
+def minify(fn, fc):
+  """
+  Pack the content of a JavaScript- or CSS-file: remove comments and
+  dispensable whitespace. In JavaScript only code is packed. Literals (strings,
+  templates, regular expressions) are kept as they are, because whitespace is
+  significant there, e.g. the blank in the selector C{':not(.a) .b'}.
+  @param fn: the filename (decides on the rules by its extension)
+  @type fn: C{str}
+  @param fc: the file content
+  @type fc: C{str}
+  @return: the packed content
+  @rtype: C{str}
+  """
+  s0 = []
+  s1 = []
+  s2 = []
+  s3 = []
+  s4 = None
+  if fn.endswith('.js'):
+    s0 = [ \
+        r'\$ZMI\.writeDebug\((.*?)\);', \
+        r'/\*(\!|\*|\s)((.|\n|\r|\t)*?)\*/', \
+        r'//( |-|\$)((.|\r|\t)*?)\n', \
+      ]
+    s1 = ['=', '+', '-', '(', ')', ';', ',', ':', '&', '|']
+    s2 = []
+    s3 = ['\t', ' ', '{ ', '{', '{\n', '{', ' }', '}', ';}', '}', ',\n', ',', ';\n', ';', '\n ', '\n', '  ', ' ', '\n\n', '\n', '}\n}\n', '}}\n']
+    # Remaining comments, strings, templates and regular expressions.
+    s4 = r'(' \
+      + r'//[^\n]*\n?' \
+      + r'|/\*[\s\S]*?\*/' \
+      + r"|'(?:\\[\s\S]|[^'\\\n])*'" \
+      + r'|"(?:\\[\s\S]|[^"\\\n])*"' \
+      + r'|`(?:\\[\s\S]|[^`\\])*`' \
+      + r'|(?<=[=(,:!&|?{};\[])[ \t]*/(?![*/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/[a-z]*' \
+      + r')'
+  elif fn.endswith('.css'):
+    s0 = [ \
+        r'/\*((.|\n|\r|\t)*?)\*/', \
+      ]
+    s1 = ['=', '+', '{', '}', '(', ';', ',', ':']
+    s2 = [') ', '}\n']
+    s3 = ['\t', ' ', '  ', ' ', '\n\n', '\n', ';}', '}']
+  fc = fc.strip()
+  for s in s0:
+    fc = re.sub(s, '', fc)
+  # Every second segment is a literal and remains untouched.
+  segs = s4 and re.split(s4, fc) or [fc]
+  for i in range(0, len(segs), 2):
+    seg = segs[i]
+    while True:
+      done = False
+      for k in s1:
+        for sk in [' ', '\n']:
+          while seg.find(sk+k)>=0:
+            seg=seg.replace(sk+k, k)
+            done = True
+          while k+sk not in s2 and seg.find(k+sk)>=0:
+            seg=seg.replace(k+sk, k)
+            done = True
+      d = s3
+      for j in range(len(d)//2):
+        k = d[j*2]
+        v = d[j*2+1]
+        while seg.find(k) >= 0:
+          seg = seg.replace(k, v)
+          done = True
+      if not done:
+        break
+    segs[i] = seg
+  return ''.join(segs)
 
 def translate_path(s):
   """

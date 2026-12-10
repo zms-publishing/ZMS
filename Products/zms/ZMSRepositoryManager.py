@@ -128,7 +128,8 @@ class ZMSRepositoryManager(
       deployment_conf_path = self.getConfProperty('_ZMS.conf.path')
       basepath = deployment_conf_path or self.get_conf_property('ZMS.conf.path')
       basepath = basepath.replace('$INSTANCE_HOME', standard.getINSTANCE_HOME())
-      basepath = basepath.replace('$HOME_ID',"/".join([x.getHome().id for x in self.breadcrumbs_obj_path() if x.meta_id=='ZMS']))
+      basepath = basepath.replace('$HOME_ID', self.getHome().id)
+      basepath = basepath.replace('$HOME_PATH', "/".join([x.getHome().id for x in self.breadcrumbs_obj_path() if x.meta_id=='ZMS']))
       basepath = basepath.replace("/", os.path.sep)
       basepath = os.path.join(basepath, id)
       return basepath

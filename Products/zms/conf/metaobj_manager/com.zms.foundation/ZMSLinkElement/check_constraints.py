@@ -16,7 +16,10 @@ try:
     ref = zmscontext.getRef()
     if ref.startswith('{$') and ref.endswith('}'):
       ref_obj = zmscontext.getRefObj()
-      if ref_obj is None:
+      if ref == '{$%s}'%zmscontext.get_uid():
+        constraints['ERRORS'] = constraints.get('ERRORS',[])
+        constraints['ERRORS'].append(('ref-obj','Recursion-Danger: Link-target is set to self (embed-type=%s).'%zmscontext.getEmbedType()))
+      elif ref_obj is None:
         constraints['ERRORS'] = constraints.get('ERRORS',[])
         constraints['ERRORS'].append(('ref-obj','link-target not found: '+str(ref)))
 except:

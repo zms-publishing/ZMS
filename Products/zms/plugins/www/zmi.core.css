@@ -3089,6 +3089,10 @@ body.zmi {
 		padding: 0.5rem;
 		border: 1px dotted #ced4da;
 		background: aliceblue;
+		&:has(.alert-danger.m-0) {
+			padding: 0rem;
+			border: 0;
+		}
 	}
 
 	/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */

@@ -126,7 +126,8 @@ class ZMSLinkElement(zmscustom.ZMSCustom):
       Special handling for _embed_type, because it is a raw attribute 
       and not a property. If the selected mode would recursively embed an 
       ancestor, the value is replaced with C{'cyclic'} so callers can react 
-      to the invalid state.
+      to the invalid state. Please, keep in mind that getRefObj() may return 
+      None for self-referencing links.
 
       Expected values for C{REQUEST['attr_type']} are for example C{'embed'},
       C{'recursive'}, C{'remote'}, or an empty string for a plain non-embedded
@@ -141,7 +142,8 @@ class ZMSLinkElement(zmscustom.ZMSCustom):
       if embed_type in [ 'embed', 'recursive', 'remote']:
         # check for cyclic embedding
         ref_obj = self.getRefObj()
-        if ref_obj is not None and ref_obj.isAncestor( self):
+        is_selRef = self.getRef()=='{$%s}'%self.get_uid()
+        if is_selRef or (ref_obj is not None and ref_obj.isAncestor( self)):
           embed_type = 'cyclic' # Error!
       self._embed_type = embed_type
 

@@ -280,7 +280,7 @@
 					</tr>
 					<tr>
 						<td style="border-right:1px solid #dfdfdf !important">
-							<form class="form-horizontal" title="Compontent-Manager" name="ManagerForm" action="manage_customizeSystem" method="post" enctype="multipart/form-data">
+							<form class="form-horizontal" title="Component-Manager" name="ManagerForm" action="manage_customizeSystem" method="post" enctype="multipart/form-data">
 								<input type="hidden" name="lang" tal:attributes="value python:request['lang']" />
 								<input type="hidden" name="key" value="Manager" />
 								<input type="hidden" name="_zms_csrf_token" tal:attributes="value csrf_token" />

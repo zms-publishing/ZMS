@@ -80,7 +80,14 @@
 			<i class="far fa-question-circle"></i>
 		</span>
 	</legend>
-	<table id="meta_properties" class="table table-striped table-bordered table-sm zmi-sortable">
+	<table id="meta_properties" class="table table-striped table-bordered table-sm zmi-sortable"
+		tal:define="metaobj_ids python:[metaobj_id for metaobj_id in here.getMetaobjIds(sort=True) if here.getMetaobj(metaobj_id).get('type') in ['ZMSDocument', 'ZMSObject']]"
+		tal:attributes="
+			data-metaobjs-baseurl python:here.getDocumentElement().absolute_url() + '/metaobj_manager/manage_main';
+			data-metaobjs-dict python:standard.str_json({
+				metaobj_id:here.display_type(meta_id=metaobj_id)
+				for metaobj_id in metaobj_ids
+			}).replace('\042','&quot;')">
 	<thead>
 	<tr>
 		<th class="meta-sort">
@@ -183,24 +190,17 @@
 			</tal:block>
 			<td class="meta-usage" title="Attribute is used in schemas" style="overflow: visible !important;">
 				<div class="btn-group dropleft"
-					tal:define="using_metaobj_ids python:[metaobj_id for metaobj_id in here.getMetaobjIds(sort=True) if (here.getMetaobj(metaobj_id).get('type') in ['ZMSDocument', 'ZMSObject']) and (metadictAttr['id'] in here.getMetaobjAttrIds(metaobj_id, types=[]))]"
-					tal:condition="python:len(using_metaobj_ids) > 0">
+					tal:define="using_metaobj_ids python:[metaobj_id for metaobj_id in metaobj_ids if (metadictAttr['id'] in here.getMetaobjAttrIds(metaobj_id, types=[]))]">
 					<button type="button" class="btn btn-secondary btn-sm dropdown-toggle" 
 						style="width: 3rem;"
 						data-toggle="dropdown" aria-expanded="false"
+						onclick="zmiRenderMetaobjUsage(this)"
+						tal:attributes="
+							data-attr-id metadictAttr/id;
+							data-using-metaobj-ids python:standard.str_json(using_metaobj_ids).replace('\042','&quot;')"
 						tal:content="python:len(using_metaobj_ids)">
 						3
 					</button>
-					<div class="dropdown-menu">
-						<tal:block tal:repeat="metaobj_id python:using_metaobj_ids">
-							<a class="dropdown-item" target="_blank" 
-								tal:attributes="title metaobj_id;
-									href python:here.getDocumentElement().absolute_url() + '/metaobj_manager/manage_main?id=' + metaobj_id"
-								tal:content="python:here.display_type(meta_id=metaobj_id)">
-								metaobj_id
-							</a>
-						</tal:block>
-					</div>
 				</div>
 			</td>
 		</tal:block>
@@ -286,6 +286,88 @@
 		$fm
 			.append(html)
 			.submit();
+	}
+
+	/**
+	 * Render a meta-object usage dropdown only when it is opened.
+	 */
+	function zmiRenderMetaobjUsage(sender) {
+		var $group = $(sender).closest('.btn-group');
+		if ($group.children('.dropdown-menu').length) {
+			return;
+		}
+		var table = sender.closest('#meta_properties');
+		var metaobjs = JSON.parse(table.dataset.metaobjsDict);
+		var usingMetaobjIds = JSON.parse(sender.dataset.usingMetaobjIds);
+		var $menu = $('<div class="dropdown-menu"></div>');
+		Object.entries(metaobjs).forEach(function(metaobj) {
+			var metaobjId = metaobj[0];
+			var $icon = $('<i></i>')
+				.attr({
+					id: 'METAOBJ__' + metaobjId + '__' + sender.dataset.attrId,
+					class: 'far fa-' + (usingMetaobjIds.indexOf(metaobjId) >= 0 ? 'check-square' : 'square') + ' mr-2',
+					'data-metaobj-id': metaobjId,
+					'data-attr-id': sender.dataset.attrId
+				})
+				.on('click', function(event) {
+					event.stopPropagation();
+					zmiToggleMetaobjAttr(this);
+				});
+			$menu.append(
+				$('<span class="dropdown-item pl-3"></span>')
+					.append($icon)
+					.append(
+						$('<a target="_blank" class="text-dark"></a>')
+							.attr({
+								title: metaobjId,
+								href: table.dataset.metaobjsBaseurl + '?id=' + encodeURIComponent(metaobjId)
+							})
+							.text(metaobj[1])
+					)
+			);
+		});
+		$group.append($menu);
+	}
+
+	/**
+	 * Toggle a meta-dictionary attribute on a meta-object class.
+	 */
+	function zmiToggleMetaobjAttr(sender) {
+		if (!confirm('Are you sure to add/remove the attribute from the meta object?')) {
+			return;
+		}
+		var $form = $(sender).closest('form');
+		sender.addEventListener('htmx:afterRequest', function(event) {
+			$(sender).removeClass('disabled');
+			if (event.detail.successful) {
+				var $sender = $(sender);
+				$sender.toggleClass('fa-check-square fa-square');
+				var $button = $sender.closest('.btn-group').find('.dropdown-toggle');
+				var usingMetaobjIds = JSON.parse($button.attr('data-using-metaobj-ids'));
+				var index = usingMetaobjIds.indexOf(sender.dataset.metaobjId);
+				if ($sender.hasClass('fa-check-square') && index < 0) {
+					usingMetaobjIds.push(sender.dataset.metaobjId);
+				} else if (!$sender.hasClass('fa-check-square') && index >= 0) {
+					usingMetaobjIds.splice(index, 1);
+				}
+				$button.attr('data-using-metaobj-ids', JSON.stringify(usingMetaobjIds));
+				var $counter = $button;
+				$counter.text(parseInt($counter.text(), 10) + ($sender.hasClass('fa-check-square') ? 1 : -1));
+			}
+		}, {once: true});
+		$(sender).addClass('disabled');
+		htmx.ajax('POST', $form.attr('action'), {
+			source: sender,
+			target: sender,
+			swap: 'none',
+			values: {
+				btn: 'BTN_TOGGLE_METAOBJ_ATTR',
+				id: sender.dataset.attrId,
+				metaobj_id: sender.dataset.metaobjId,
+				lang: $form.find('[name="lang"]').val(),
+				_zms_csrf_token: $form.find('[name="_zms_csrf_token"]').val()
+			}
+		});
 	}
 
 	/**

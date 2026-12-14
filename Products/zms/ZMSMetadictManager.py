@@ -260,6 +260,34 @@ class ZMSMetadictManager(object):
             newAcquired = 1
             id = self.setMetadictAttr( None, newId, newAcquired)
           message = self.getZMILangStr('MSG_INSERTED')%str(len(ids))
+
+        # Toggle assignment to a meta-object.
+        # -----------------------------------
+        elif btn == 'BTN_TOGGLE_METAOBJ_ATTR':
+          metaobj_id = REQUEST.get('metaobj_id', '').strip()
+          metaobj = self.getMetaobj(metaobj_id)
+          metadict_attr = self.getMetadictAttr(id)
+          if metadict_attr is None:
+            raise ValueError('A valid meta-attribute is required.')
+          if metaobj is None or metaobj.get('type') not in ['ZMSDocument', 'ZMSObject']:
+            raise ValueError('A valid target meta-object class is required.')
+
+          if id in self.getMetaobjAttrIds(metaobj_id, types=[]):
+            self.delMetaobjAttr(metaobj_id, id)
+          else:
+            self.setMetaobjAttr(
+              metaobj_id,
+              None,
+              id,
+              metadict_attr.get('name', id),
+              metadict_attr.get('mandatory', 0),
+              metadict_attr.get('multilang', 0),
+              metadict_attr.get('repetitive', 0),
+              id,
+              metadict_attr.get('keys', []),
+              metadict_attr.get('custom', ''),
+              metadict_attr.get('default', ''),
+            )
         
         # Change.
         # -------
@@ -349,6 +377,8 @@ class ZMSMetadictManager(object):
         
         ##### SYNCHRONIZE ####
         self.synchronizeObjAttrs()
+        if btn == 'BTN_TOGGLE_METAOBJ_ATTR':
+          return ''
       
       # Handle exception.
       except:
@@ -356,7 +386,11 @@ class ZMSMetadictManager(object):
         error = str( sys.exc_info()[0])
         if sys.exc_info()[1]:
           error += ': ' + str( sys.exc_info()[1])
-        if target=='zmi_manage_tabs_message':
+        if btn == 'BTN_TOGGLE_METAOBJ_ATTR':
+          if RESPONSE is not None:
+            RESPONSE.setStatus(400)
+          return ''
+        elif target=='zmi_manage_tabs_message':
           REQUEST.set('manage_tabs_error_message', error)
           return self.zmi_manage_tabs_message(lang=lang, id=id, extra=extra)
         else:

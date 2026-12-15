@@ -104,7 +104,7 @@
 		<th class="meta-multilang" tal:attributes="title python:here.getZMILangStr('ATTR_MULTILANG')"><i class="fas fa-globe"></i></th>
 		<th class="meta-repetitive" tal:attributes="title python:here.getZMILangStr('ATTR_REPETITIVE')"><i class="fas fa-list-ol"></i></th>
 		<th class="meta-default">Default</th>
-		<th class="meta-usage">Usage</th>
+		<th class="meta-usage" title="Attribute is Used in Schemas">Usage</th>
 
 	</tr>
 	</thead>
@@ -188,7 +188,7 @@
 					</div>
 				</td>
 			</tal:block>
-			<td class="meta-usage" title="Attribute is used in schemas" style="overflow: visible !important;">
+			<td class="meta-usage" style="overflow: visible !important;">
 				<div class="btn-group dropleft"
 					tal:define="using_metaobj_ids python:[metaobj_id for metaobj_id in metaobj_ids if (metadictAttr['id'] in here.getMetaobjAttrIds(metaobj_id, types=[]))]">
 					<button type="button" class="btn btn-secondary btn-sm dropdown-toggle" 
@@ -196,6 +196,7 @@
 						data-toggle="dropdown" aria-expanded="false"
 						onclick="zmiRenderMetaobjUsage(this)"
 						tal:attributes="
+							title python:'Attribute is used in %i in of %i schemas (%i%%)' % (len(using_metaobj_ids), len(metaobj_ids), int(len(using_metaobj_ids)/len(metaobj_ids)*100) if len(metaobj_ids) > 0 else 0); 
 							data-attr-id metadictAttr/id;
 							data-using-metaobj-ids python:standard.str_json(using_metaobj_ids).replace('\042','&quot;')"
 						tal:content="python:len(using_metaobj_ids)">
@@ -320,7 +321,11 @@
 						$('<a target="_blank" class="text-dark"></a>')
 							.attr({
 								title: metaobjId,
-								href: table.dataset.metaobjsBaseurl + '?id=' + encodeURIComponent(metaobjId)
+								href: table.dataset.metaobjsBaseurl + '?id=' + encodeURIComponent(metaobjId) + '&attr_id=' + encodeURIComponent(sender.dataset.attrId) + '&lang=' + $('input[name="lang"]').val(),
+								onmouseover: 'showModelPreview(event)',
+								onmouseout: 'hideModelPreview()',
+								'data-attr-id': sender.dataset.attrId,
+								'data-preview-url': table.dataset.metaobjsBaseurl + '/manage_bigpicture?id=' + encodeURIComponent(metaobjId) + '&lang=' + $('input[name="lang"]').val() + '&content_type=htmx',
 							})
 							.text(metaobj[1])
 					)
@@ -396,9 +401,75 @@
 			.hover(function(){zmiPopulateTypeSelect(this)})
 			;
 	});
+
+	/**
+	* Model Preview Popup.
+	*/
+	function showModelPreview(event) {
+		const modelpreview = document.getElementById('modelpreview');
+		// if the element is too close to the bottom edge of the viewport 
+		// add extra space to the footer.
+		if (event.pageY + 300 >  window.innerHeight) {
+			document.querySelector('footer').style.marginTop= 300 + 'px';
+		}
+		modelpreview.style.display = 'block';
+		modelpreview.style.left = event.pageX - modelpreview.offsetWidth + 'px';
+		modelpreview.style.top = event.pageY + 10 + 'px';
+		modelpreview.dataset.highlightAttrId = event.currentTarget.getAttribute('data-attr-id') || '';
+		function highlightAttribute() {
+			const attrId = modelpreview.dataset.highlightAttrId;
+			modelpreview.querySelectorAll('span.attrId').forEach(el => {
+				el.classList.toggle('highlight', !!attrId && el.textContent === attrId);
+			});
+		}
+		highlightAttribute();
+		// Load preview via fetch (no htmx => no history/URL change).
+		const url = event.currentTarget.getAttribute('data-preview-url');
+		if (window.lastModelPreviewUrl === url) return;
+		window.lastModelPreviewUrl = url;
+		fetch(url, {credentials: 'same-origin'})
+			.then(r => r.text())
+			.then(html => {
+				if (window.lastModelPreviewUrl !== url) return;
+				const doc = new DOMParser().parseFromString(html, 'text/html');
+				const main = doc.querySelector('main');
+				modelpreview.innerHTML = main ? main.innerHTML : html;
+				highlightAttribute();
+			})
+			.catch(() => { window.lastModelPreviewUrl = null; });
+
+	}
+
+	function hideModelPreview() {
+		$('#modelpreview').hide();
+	}
+
 // -->
 </script>
-
+<style>
+/*<-- Style for meta properties dropdown and model preview */
+	#meta_properties .dropdown-menu {
+		max-height: 60vh;
+		overflow-y: auto;
+		margin-bottom: 30vh;
+	}
+	#modelpreview {
+		position:absolute;
+		display:none;
+		z-index:1000;
+		min-width: 200px;
+		.box {
+			div.attr:has(.highlight) {
+				background-color: #ffeeba !important;
+			}
+			.attr.subobject {
+				display:none;
+			}
+		}
+	}
+/*-->*/
+</style>
+<div id="modelpreview"></div>
 <footer tal:replace="structure python:here.zmi_body_footer(here,request)">zmi_body_footer</footer>
 </body>
 </html>

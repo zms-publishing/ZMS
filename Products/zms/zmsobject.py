@@ -978,8 +978,13 @@ class ZMSObject(ZMSItem.ZMSItem,
       if redirect_self or target_ob is None or REQUEST.get('menulock',0) == 1:
         target_ob = self
         if REQUEST.get('menulock',0) == 1:
-          # Remain in Current Menu
-          REQUEST.set( 'manage_target', '%s/manage_properties'%target_ob.absolute_url())
+          # Remain in Current Menu when menulock is enabled
+          if REQUEST.get('_zms_endpoint'):
+            # Set the manage_target to the appropriate URL based on form given parameter endpoint ...
+            REQUEST.set( 'manage_target', '%s/%s'%(target_ob.absolute_url(), REQUEST.get('_zms_endpoint')))
+          else:
+            # ... or default to manage_properties
+            REQUEST.set( 'manage_target', '%s/manage_properties'%target_ob.absolute_url())
       elif REQUEST.get('preview','preview')=='contentEditable':
         target_ob = self
         REQUEST.set( 'manage_target', '%s/preview_html'%target_ob.absolute_url())

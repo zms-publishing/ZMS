@@ -8,7 +8,7 @@ manage_tab_tasks:
   name: TAB_TASKS
   nodes: '{$}'
   package: com.zms.custom.metacmd.tabs
-  revision: 5.0.5
+  revision: 5.0.6
   roles:
     - '*'
   stereotype: tab

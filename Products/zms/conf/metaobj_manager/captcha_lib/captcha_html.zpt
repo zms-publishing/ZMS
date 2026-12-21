@@ -9,7 +9,7 @@
 		<div class="container" style="max-width:300px">
 			<form action="#" method="POST">
 				<div class="form-group mt-5">
-					<img src="#" class="rounded" id="captcha_data_uri"></img>
+					<img class="rounded" id="captcha_data_uri"></img>
 					<div id="captcha_reload" class="btn btn-secondary" title="Countdown for Auto-Reload"
 						onclick="captcha_create();captcha_timer_restart();return false;">
 						<div id="captcha_timer" class="pie"></div>

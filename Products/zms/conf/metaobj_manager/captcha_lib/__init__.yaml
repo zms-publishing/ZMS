@@ -18,7 +18,7 @@ captcha_lib:
     captcha_lib.captcha_valid:
       ger: Prüfziffer korrekt.
   name: Captcha-Lib
-  revision: 0.5.2
+  revision: 0.5.3
   type: ZMSLibrary
   Attrs:
     - id: captcha_func

@@ -42,12 +42,20 @@ async function captcha_validate() {
 	if (responseJSON.captcha_is_valid) {
 		document.getElementById('captcha_str').setAttribute('class','form-control alert-success')
 		document.getElementById('captcha_is_valid').setAttribute('class','alert alert-success')
-		document.getElementById('captcha_is_valid').innerHTML = 'True'
+		if ($ZMI) {
+			document.getElementById('captcha_is_valid').innerHTML = $ZMI.getLangStr('captcha_lib.captcha_valid')
+		} else {
+			document.getElementById('captcha_is_valid').innerHTML = 'True'
+		}
 		return true
 	} else {
 		document.getElementById('captcha_str').setAttribute('class','form-control alert-danger')
 		document.getElementById('captcha_is_valid').setAttribute('class','alert alert-danger')
-		document.getElementById('captcha_is_valid').innerHTML = 'False'
+		if ($ZMI) {
+			document.getElementById('captcha_is_valid').innerHTML = $ZMI.getLangStr('captcha_lib.captcha_invalid')
+		} else {
+			document.getElementById('captcha_is_valid').innerHTML = 'False'
+		}
 	}
 	return false
 }
@@ -77,7 +85,7 @@ function captcha_timer_restart() {
 // INITALIZE APP
 // #####################################
 document.addEventListener('DOMContentLoaded', function () {
-    $captcha_timer = document.getElementById('captcha_timer')
+	$captcha_timer = document.getElementById('captcha_timer')
 }, false);
 
 (async () => {

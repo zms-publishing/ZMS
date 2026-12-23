@@ -31,6 +31,7 @@ import os
 import unittest
 import uuid
 from unittest import mock
+import zExceptions
 
 # Product imports.
 from Products.zms import _globals
@@ -707,6 +708,100 @@ class ZMSSqlDbModelTest(unittest.TestCase):
     self.sql_db.recordSet_Init(request)
     self.assertEqual('fruit', request.get('qentity'))
     self.assertEqual(['id', 'name'], sorted(x['id'] for x in request.get('grid_cols')))
+
+
+# /ZMS5> python3 -m unittest tests.test_zmssqldb.ZMSSqlDbIntersectionsTest
+class ZMSSqlDbIntersectionsTest(unittest.TestCase):
+  """
+  Unit test for saving multimultiselect columns (combinations 'key|key').
+
+  A combination with a blank key was written as NULL and failed in the
+  database, e.g. MySQL 1048 "Column 'roleid' cannot be null". No database
+  is needed: the SQL statements are recorded.
+  """
+
+  lang = 'eng'
+
+  def setUp(self):
+    folder = Folder('myzmsx')
+    folder.REQUEST = mock_http.MockHTTPRequest({
+      'lang': self.lang,
+      'preview': 'preview',
+      'theme': 'conf:aquire',
+      'minimal_init': 1,
+      'content_init': 1,
+    })
+    context = zms.initZMS(
+      folder, 'content', 'titlealt', 'title', self.lang, self.lang, folder.REQUEST
+    )
+    context._setObject('sql_db_under_test', zmssqldb.ZMSSqlDb('sql_db_under_test', 1))
+    self.sql_db = context.sql_db_under_test
+    self.tables = [
+      {'tablename': 'role', 'fieldname': 'idrole', 'displayfield': 'title', 'fk': 'roleid', 'label': 'Role'},
+      {'tablename': 'office', 'fieldname': 'idoffice', 'displayfield': 'title', 'fk': 'officeid', 'label': 'Office'},
+    ]
+    entities = [
+      {'id': 'person', 'type': 'table', 'columns': [
+        {'id': 'idperson', 'type': 'int', 'pk': 1, 'auto': 'db'},
+        {'id': 'name', 'type': 'string'},
+        {'id': 'office', 'type': '?', 'label': 'Role/Office', 'multimultiselect': {
+          'tablename': 'person_has_office', 'fk': 'personid', 'tables': self.tables}},
+      ]},
+      {'id': 'person_has_office', 'type': 'table', 'columns': [
+        {'id': x, 'type': 'int', 'nullable': True} for x in ['personid', 'roleid', 'officeid']]},
+    ]
+    self.statements = []
+    self.sql_db.getEntities = lambda: entities
+    self.sql_db.getDA = lambda: mock.Mock(meta_type='SQLAlchemyDA')
+    self.sql_db.getEntityColumn = lambda *args, **kwargs: {}
+    # The language dictionary is not loaded in this fixture.
+    self.sql_db.getZMILangStr = {'MSG_REQUIRED': "Please enter a value for '%s'!"}.get
+    self.sql_db.query = lambda *args, **kwargs: {'records': [{'idperson': 7, 'name': 'old'}]}
+    self.sql_db.executeQuery = self.statements.append
+
+  def update(self, office):
+    return self.sql_db.recordSet_Update(
+      'person', 7, {'name': 'new', 'office': office}, update_intersections=True)
+
+  def inserts(self):
+    return [' '.join(x.split()) for x in self.statements if x.startswith('INSERT INTO person_has_office')]
+
+  def test_complete_combinations_are_saved(self):
+    self.assertEqual(7, self.update(['1|2', '3|4']))
+    self.assertEqual([
+      'INSERT INTO person_has_office (personid , roleid , officeid) VALUES (7 , 1 , 2)',
+      'INSERT INTO person_has_office (personid , roleid , officeid) VALUES (7 , 3 , 4)',
+    ], self.inserts())
+
+  def test_no_combination_removes_all(self):
+    for office in [None, []]:
+      del self.statements[:]
+      self.update(office)
+      self.assertTrue([x for x in self.statements if x.startswith('DELETE FROM person_has_office')])
+      self.assertEqual([], self.inserts())
+
+  def test_incomplete_combination_is_rejected_before_writing(self):
+    for value in ['|2', '1|', '|', '1', '', ' |2']:
+      with self.subTest(value=value):
+        # A complete one first: it must not be written either.
+        with self.assertRaises(zExceptions.BadRequest) as cm:
+          self.update(['5|6', value])
+        self.assertRegex(str(cm.exception), "'Role/Office: (Role|Office)'")
+        self.assertEqual([], self.statements)
+
+  def test_insert_is_rejected_before_writing(self):
+    with self.assertRaises(zExceptions.BadRequest):
+      self.sql_db.recordSet_Insert('person', {'name': 'new', 'office': ['|2']}, update_intersections=True)
+    self.assertEqual([], self.statements)
+
+  def test_nullable_dimension_may_be_blank(self):
+    self.tables[0]['nullable'] = 1
+    self.update(['|2'])
+    self.assertEqual(
+      ['INSERT INTO person_has_office (personid , roleid , officeid) VALUES (7 , NULL , 2)'],
+      self.inserts())
+    with self.assertRaises(zExceptions.BadRequest):
+      self.update(['1|'])
 
 
 class SanitizeSqlParamTest(unittest.TestCase):

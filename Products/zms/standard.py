@@ -2512,16 +2512,43 @@ def dt_tal(context, text, options={}):
 security.declarePublic('sendMail')
 def sendMail(context, mto, msubject, mbody, REQUEST=None, mattach=None):
   """
-  Sends Mail via MailHost.
-  @param context: the context
+  Send a MIME email through the context's C{MailHost}.
+
+  The body can be one string or a list of dictionaries. Each dictionary
+  represents a part of the C{multipart/alternative} body and accepts
+  C{text}, C{subtype} (default C{plain}), and C{charset} (default C{utf-8}).
+
+  Attachments can be supplied as one metadata string or a list of metadata
+  strings. A metadata string has the form::
+
+    filename:report.pdf;data:application/pdf;base64,BASE64_DATA
+
+  C{filename} and C{data} are optional; when present, C{data} specifies the
+  MIME type and transfer encoding. To embed an inline image referenced by an
+  HTML C{cid:} URL, add a C{cid} field::
+
+    filename:logo.png;cid:company-logo;data:image/png;base64,BASE64_DATA
+
+  A content-id attachment is placed alongside the alternative body in a
+  C{multipart/related} container, with C{Content-Disposition: inline}.
+  Attachments without a content-id remain regular downloadable attachments
+  under the outer C{multipart/mixed} message. Base64-encoded payloads are
+  decoded before being attached to the MIME image, audio, or application part.
+
+  @param context: the ZMS context used to locate the C{MailHost}
   @type context: C{ZMSObject}
-  @param mto: the recipient(s)
+  @param mto: recipient headers, or a recipient string converted to C{To}
   @type mto: C{str} or C{dict}
-  @param msubject: the subject
-  @type mto: C{str}
-  @param mbody: the body
-  @type mbody: C{str} or C{dict}
-  @rtype: C{Bool}
+  @param msubject: message subject
+  @type msubject: C{str}
+  @param mbody: body text or alternative MIME-part descriptions
+  @type mbody: C{str} or C{list} of C{dict}
+  @param REQUEST: request used to derive the default C{From} header
+  @type REQUEST: C{HTTPRequest} or C{None}
+  @param mattach: regular or inline attachment metadata strings
+  @type mattach: C{str}, C{list} of C{str}, or C{None}
+  @return: C{0} when queued by the MailHost, otherwise C{-1}
+  @rtype: C{int}
   """
   from email.mime.multipart import MIMEMultipart
   from email.mime.text import MIMEText
@@ -2552,24 +2579,26 @@ def sendMail(context, mto, msubject, mbody, REQUEST=None, mattach=None):
   # in an 'alternative' part, so message agents can decide
   # which they want to display.
   msgAlternative = MIMEMultipart('alternative')
-  mime_msg.attach(msgAlternative)
   for ibody in mbody:
     msg = MIMEText(ibody['text'], _subtype=ibody.get('subtype', 'plain'), _charset=ibody.get('charset', 'utf-8'))
     msgAlternative.attach(msg)
 
   # Handle attachments
+  inline_parts = []
+  attachment_parts = []
   if mattach is not None:
     if not isinstance(mattach, list):
       mattach = [mattach]
     for filedata in mattach:
       # Send base64-encoded data stream
       # Give optional prefix naming filename, mimetype and encoding
-      # Example: 'filename:MyImageFile.png;data:image/png;base64,......'
+      # Example: 'filename:MyImageFile.png;cid:my-image;data:image/png;base64,......'
       if isinstance(filedata, str):
         mimetype = 'unknown'
         maintype = 'unknown'
         encoding = 'unknown'
         filename = 'unknown'
+        content_id = None
         filetype = 'attachment'
         fileextn = 'dat'
         metadata = re_search('(^.*[;,])', filedata)
@@ -2577,19 +2606,20 @@ def sendMail(context, mto, msubject, mbody, REQUEST=None, mattach=None):
         if (isinstance(metadata, list) and len(metadata)==1):
           mimetype = re_search('data:([^;,]+[;,][^;,]*)', metadata[0])
           filename = re_search('filename:([^;,]+)', metadata[0])
+          content_id = re_search('cid:([^;,]+)', metadata[0])
           filedata = filedata.replace(metadata[0], '')
         if (isinstance(mimetype, list) and len(mimetype)==1):
           mimetype = mimetype[0].split(';')
           if isinstance(mimetype, list) and len(mimetype)==2:
             maintype = mimetype[0]
             encoding = mimetype[1]
+            subtypes = maintype.split('/')
+            if (isinstance(subtypes, list) and len(subtypes)==2):
+              filetype = subtypes[0]
+              fileextn = subtypes[1]
         if (isinstance(filename, list) and len(filename)==1):
           filename = filename[0]
         else:
-          subtypes = maintype.split('/')
-          if (isinstance(subtypes, list) and len(subtypes)==2):
-            filetype = subtypes[0]
-            fileextn = subtypes[1]
           filename = '%s.%s'%(filetype, fileextn)
         # decode if already encoded because MIME* is encoding by default
         if encoding=='base64':
@@ -2601,8 +2631,25 @@ def sendMail(context, mto, msubject, mbody, REQUEST=None, mattach=None):
           part = MIMEAudio(filedata, fileextn)
         else:
           part = MIMEApplication(filedata)
-        part.add_header('Content-Disposition', 'attachment; filename="%s"'%url_quote(umlaut_quote(filename).replace(' ','_')))
-        mime_msg.attach(part)
+        filename = url_quote(umlaut_quote(filename).replace(' ','_'))
+        if (isinstance(content_id, list) and len(content_id)==1):
+          part.add_header('Content-ID', '<%s>'%content_id[0])
+          part.add_header('Content-Disposition', 'inline; filename="%s"'%filename)
+          inline_parts.append(part)
+        else:
+          part.add_header('Content-Disposition', 'attachment; filename="%s"'%filename)
+          attachment_parts.append(part)
+
+  if inline_parts:
+    msgRelated = MIMEMultipart('related')
+    msgRelated.attach(msgAlternative)
+    for part in inline_parts:
+      msgRelated.attach(part)
+    mime_msg.attach(msgRelated)
+  else:
+    mime_msg.attach(msgAlternative)
+  for part in attachment_parts:
+    mime_msg.attach(part)
 
   # Get MailHost:
   # from ZMS clients container via object type 'Mail Host'

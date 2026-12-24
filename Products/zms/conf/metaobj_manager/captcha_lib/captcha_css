@@ -1,56 +1,62 @@
-#captcha_reload {
+#captcha_group {
 	--color: white;
-	--backgroundcolor:#6c757d;
+	--backgroundcolor:#17a2b8;
+	background-color: var(--backgroundcolor);
+	display: inline-block;
+	border: 0.5rem solid var(--backgroundcolor);
+	border-radius: .35rem;
 
-	&.btn {
-		display: inline-block;
-		white-space:nowrap;
-		background-color: var(--backgroundcolor) !important;
-		border: 1px solid var(--backgroundcolor);
-		margin-left:.5rem;
+	#captcha_reload {
+		&.btn {
+			display: inline-block;
+			white-space:nowrap;
+			background-color: var(--backgroundcolor) !important;
+			border: 1px solid var(--backgroundcolor);
+			margin-left:0rem;
 
-		&::before {
-			content:"Neu laden";
-			content:"Reload";
-			display:inline-block;
-			float:right;
-			padding:0 0 0 1.85rem ;
+			&::before {
+				content:"Neu laden";
+				content:"Reload";
+				display:inline-block;
+				float:right;
+				padding:0 0 0 1.85rem ;
+			}
 		}
-	}
-	/* ############################################################# */
-	/* CSS Pie Timer
-	/* https://kittygiraudel.com/2021/04/11/css-pie-timer-revisited/ */
-	/* ############################################################# */
-	.pie {
-		font-size: 150%;
-		width: 1em;
-		height: 1em;
-		border-radius: 50%;
-		position: relative;
-		border: 0.05em solid var(--color);
+		/* ############################################################# */
+		/* CSS Pie Timer
+		/* https://kittygiraudel.com/2021/04/11/css-pie-timer-revisited/ */
+		/* ############################################################# */
+		.pie {
+			font-size: 150%;
+			width: 1em;
+			height: 1em;
+			border-radius: 50%;
+			position: relative;
+			border: 0.05em solid var(--color);
 
-		&::before,
-		&::after {
-			content: '';
-			width: 50%;
-			height: 100%;
-			border-radius: 0.5em 0 0 0.5em;
-			position: absolute;
-			left: 0;
-			transform-origin: center right;
-			animation-duration: var(--life_time);
-			animation-iteration-count: infinite;
-		}
-		&::before {
-			z-index: 1;
-			background-color: var(--backgroundcolor);
-			animation-name: mask;
-			animation-timing-function: steps(1);
-		}
-		&::after {
-			background-color: var(--color);
-			animation-name: rotate;
-			animation-timing-function: linear;
+			&::before,
+			&::after {
+				content: '';
+				width: 50%;
+				height: 100%;
+				border-radius: 0.5em 0 0 0.5em;
+				position: absolute;
+				left: 0;
+				transform-origin: center right;
+				animation-duration: var(--life_time);
+				animation-iteration-count: infinite;
+			}
+			&::before {
+				z-index: 1;
+				background-color: var(--backgroundcolor);
+				animation-name: mask;
+				animation-timing-function: steps(1);
+			}
+			&::after {
+				background-color: var(--color);
+				animation-name: rotate;
+				animation-timing-function: linear;
+			}
 		}
 	}
 }

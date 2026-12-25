@@ -1,0 +1,70 @@
+LgWebgraphviz:
+  access:
+    insert_custom: '{$}'
+  enabled: 1
+  name: Webgraphviz
+  package: com.webgraphviz
+  revision: 0.1.0
+  type: ZMSObject
+  Attrs:
+    - id: icon_clazz
+      name: Icon (Class)
+      mandatory: 0
+      multilang: 1
+      repetitive: 0
+      type: constant
+      custom: fas fa-project-diagram
+    - id: interface0
+      name: interface0
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: interface
+    - id: db
+      name: Dataaource
+      mandatory: 1
+      multilang: 0
+      repetitive: 0
+      type: LgWebgraphvizDb
+    - id: script.js
+      name: 'Javascript: script'
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: resource
+    - id: zmi.script.js
+      name: ZMI (JS)
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: resource
+    - id: viz.js
+      name: 'Javascript: viz'
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: resource
+    - id: viz_data
+      name: Webgraphviz (data)
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: py
+    - id: viz_elements
+      name: Webgraphviz (distinct elements)
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: py
+    - id: LgWebgraphviz_pathhandler
+      name: PathHandler
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: Script (Python)
+    - id: standard_html
+      name: 'Template: Webgraphviz'
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: zpt

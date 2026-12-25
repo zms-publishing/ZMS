@@ -1,0 +1,48 @@
+LgWebgraphvizDb:
+  access:
+    insert_custom: '{$}'
+  enabled: 0
+  name: Graph-DB
+  package: com.webgraphviz
+  revision: 0.1.0
+  type: ZMSRecordSet
+  Attrs:
+    - id: records
+      name: Records
+      mandatory: 1
+      multilang: 0
+      repetitive: 0
+      type: list
+    - id: col_id
+      name: COL_ID
+      mandatory: 1
+      multilang: 0
+      repetitive: 0
+      type: identifier
+      custom: 1
+    - id: from_title
+      name: From.Title
+      mandatory: 1
+      multilang: 0
+      repetitive: 0
+      type: string
+      custom: 1
+    - id: to_title
+      name: To.Title
+      mandatory: 1
+      multilang: 0
+      repetitive: 0
+      type: string
+      custom: 1
+    - id: style
+      name: Style
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: string
+    - id: standard_html
+      name: 'Template: Graph-DB'
+      mandatory: 0
+      multilang: 0
+      repetitive: 0
+      type: zpt

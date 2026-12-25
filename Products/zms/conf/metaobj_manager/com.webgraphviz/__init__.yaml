@@ -1,0 +1,5 @@
+com.webgraphviz:
+  enabled: 1
+  name: com.webgraphviz
+  revision: 0.1.0
+  type: ZMSPackage

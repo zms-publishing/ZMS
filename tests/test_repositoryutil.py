@@ -10,6 +10,7 @@ import tempfile
 import shutil
 import unittest
 import warnings
+from unittest.mock import patch
 
 # Product imports.
 from tests.zms_test_util import *
@@ -18,6 +19,7 @@ from Products.zms import repositoryutil
 from Products.zms import standard
 from Products.zms import zms
 from Products.zms import yamlutil
+from Products.zms import ZMSRepositoryManager
 
 
 # /ZMS5> python3 -m unittest tests.test_repositoryutil.RepositoryUtilTest
@@ -184,6 +186,184 @@ class RepositoryUtilTest(ZMSTestCase):
     remote = {}
     actual = repositoryutil.get_diffs(local, remote, ignore=True)
     self.assertFalse(actual)  # identical structures should produce no diffs
+
+  def test_get_diffs_ignores_model_orphans_in_both_directions(self):
+    local = {'local/model': {'id': 'local', 'data': 'local'}}
+    remote = {'remote/model': {'id': 'remote', 'data': 'remote'}}
+
+    self.assertEqual([], repositoryutil.get_diffs(local, remote, ignore=True))
+    self.assertEqual(2, len(repositoryutil.get_diffs(local, remote, ignore=False)))
+
+  def test_get_diffs_does_not_ignore_unilateral_files_for_shared_model(self):
+    local = {
+      'shared/init': {'id': 'shared', 'data': 'init'},
+      'shared/local': {'id': 'shared', 'data': 'local'},
+    }
+    remote = {'shared/init': {'id': 'shared', 'data': 'init'}}
+
+    diffs = repositoryutil.get_diffs(local, remote, ignore=True)
+    self.assertEqual(['shared/local'], [diff[0] for diff in diffs])
+
+  def test_disk_fileset_uses_definition_id_for_nested_model(self):
+    with tempfile.TemporaryDirectory() as basepath:
+      modelpath = os.path.join(basepath, 'package', 'nested')
+      os.makedirs(modelpath)
+      with open(os.path.join(modelpath, '__init__.yaml'), 'w', encoding='utf-8') as f:
+        f.write('NestedModel:\n  id: NestedModel\n')
+
+      files = repositoryutil.get_modelfileset_from_disk(self.context, basepath)
+
+    self.assertEqual({'NestedModel'}, {record['id'] for record in files.values()})
+
+  def test_update_changes_preserves_missing_model_by_default(self):
+    manager = ZMSRepositoryManager.ZMSRepositoryManager()
+    manager.ignore_orphans = False
+    provider = unittest.mock.Mock(id='metaobj_manager')
+    provider.provideRepository.return_value = {'removed': {}}
+
+    with patch.object(repositoryutil, 'get_providers', return_value=[provider]), \
+         patch.object(manager, 'get_models_from_disk', return_value={}), \
+         patch.object(standard, 'writeLog'), \
+         patch.object(standard, 'writeError'), \
+         patch.object(standard, 'triggerEvent'):
+      success, failure = manager.updateChanges(['metaobj_manager:removed'])
+
+    self.assertEqual([], success)
+    self.assertEqual([], failure)
+    provider.deleteRepository.assert_not_called()
+
+  def test_update_changes_removes_missing_model_when_enabled(self):
+    manager = ZMSRepositoryManager.ZMSRepositoryManager()
+    manager.ignore_orphans = False
+    manager.allow_removal = True
+    provider = unittest.mock.Mock(id='metaobj_manager')
+    provider.provideRepository.return_value = {'removed': {}}
+
+    with patch.object(repositoryutil, 'get_providers', return_value=[provider]), \
+         patch.object(manager, 'get_models_from_disk', return_value={}), \
+         patch.object(standard, 'writeLog'), \
+         patch.object(standard, 'writeError'), \
+         patch.object(standard, 'triggerEvent'):
+      success, failure = manager.updateChanges(['metaobj_manager:removed'])
+
+    self.assertEqual(['removed'], success)
+    self.assertEqual([], failure)
+    provider.deleteRepository.assert_called_once_with('removed')
+
+  def test_update_changes_ignores_missing_model_when_orphans_ignored(self):
+    manager = ZMSRepositoryManager.ZMSRepositoryManager()
+    manager.ignore_orphans = True
+    manager.allow_removal = True
+    provider = unittest.mock.Mock(id='metaobj_manager')
+    provider.provideRepository.return_value = {'removed': {}}
+
+    with patch.object(repositoryutil, 'get_providers', return_value=[provider]), \
+         patch.object(manager, 'get_models_from_disk', return_value={}), \
+         patch.object(standard, 'writeLog'), \
+         patch.object(standard, 'writeError'), \
+         patch.object(standard, 'triggerEvent'):
+      success, failure = manager.updateChanges(['metaobj_manager:removed'])
+
+    self.assertEqual([], success)
+    self.assertEqual([], failure)
+    provider.deleteRepository.assert_not_called()
+
+  def test_update_changes_ignores_repository_only_model_when_orphans_ignored(self):
+    manager = ZMSRepositoryManager.ZMSRepositoryManager()
+    provider = unittest.mock.Mock(id='metaobj_manager')
+    provider.provideRepository.return_value = {}
+
+    with patch.object(repositoryutil, 'get_providers', return_value=[provider]), \
+         patch.object(manager, 'get_models_from_disk', return_value={'new': {'id': 'new'}}), \
+         patch.object(standard, 'writeLog'), \
+         patch.object(standard, 'writeError'), \
+         patch.object(standard, 'triggerEvent'):
+      success, failure = manager.updateChanges(['metaobj_manager:new'])
+
+    self.assertEqual([], success)
+    self.assertEqual([], failure)
+    provider.updateRepository.assert_not_called()
+
+  def test_commit_changes_removes_nested_repository_model_when_enabled(self):
+    manager = ZMSRepositoryManager.ZMSRepositoryManager()
+    manager.ignore_orphans = False
+    manager.allow_removal = True
+    provider = unittest.mock.Mock(id='metaobj_manager')
+    with tempfile.TemporaryDirectory() as basepath:
+      modelpath = os.path.join(basepath, 'package', 'removed')
+      os.makedirs(modelpath)
+      filepath = os.path.join(modelpath, '__init__.yaml')
+      with open(filepath, 'w', encoding='utf-8') as f:
+        f.write('removed:\n  id: removed\n')
+
+      remote_files = {
+        os.path.relpath(filepath, basepath): {
+          'id': 'removed',
+          'filename': os.path.relpath(filepath, basepath),
+          'data': 'removed',
+        }
+      }
+      with patch.object(repositoryutil, 'get_providers', return_value=[provider]), \
+           patch.object(repositoryutil, 'get_modelfileset_from_zodb', return_value={}), \
+           patch.object(manager, 'get_models_from_disk', return_value={'removed': {}}), \
+           patch.object(manager, 'get_modelfileset_from_disk', return_value=remote_files), \
+           patch.object(manager, 'get_conf_basepath', return_value=basepath), \
+           patch.object(standard, 'writeLog'), \
+           patch.object(standard, 'writeError'), \
+           patch.object(standard, 'triggerEvent'):
+        success, failure = manager.commitChanges(['metaobj_manager:removed'])
+
+      self.assertEqual(['removed'], success)
+      self.assertEqual([], failure)
+      self.assertFalse(os.path.exists(filepath))
+      self.assertFalse(os.path.exists(modelpath))
+
+  def test_commit_changes_preserves_repository_model_when_removal_disabled(self):
+    manager = ZMSRepositoryManager.ZMSRepositoryManager()
+    manager.ignore_orphans = False
+    provider = unittest.mock.Mock(id='metaobj_manager')
+    remote_files = {'removed/__init__.yaml': {'id': 'removed'}}
+
+    with patch.object(repositoryutil, 'get_providers', return_value=[provider]), \
+         patch.object(repositoryutil, 'get_modelfileset_from_zodb', return_value={}), \
+         patch.object(manager, 'get_models_from_disk', return_value={'removed': {}}), \
+         patch.object(manager, 'get_modelfileset_from_disk', return_value=remote_files), \
+         patch.object(manager, 'get_conf_basepath', return_value='/unused'), \
+         patch.object(standard, 'writeLog'), \
+         patch.object(standard, 'writeError'), \
+         patch.object(standard, 'triggerEvent'):
+      success, failure = manager.commitChanges(['metaobj_manager:removed'])
+
+    self.assertEqual([], success)
+    self.assertEqual([], failure)
+
+  def test_commit_changes_ignores_local_only_model_when_orphans_ignored(self):
+    manager = ZMSRepositoryManager.ZMSRepositoryManager()
+    provider = unittest.mock.Mock(id='metaobj_manager')
+    files = {'new/__init__.yaml': {'id': 'new', 'data': 'new'}}
+
+    with patch.object(repositoryutil, 'get_providers', return_value=[provider]), \
+         patch.object(repositoryutil, 'get_modelfileset_from_zodb', return_value=files), \
+         patch.object(manager, 'get_models_from_disk', return_value={}), \
+         patch.object(manager, 'get_modelfileset_from_disk', return_value={}), \
+         patch.object(manager, 'get_conf_basepath', return_value='/unused'), \
+         patch.object(standard, 'writeLog'), \
+         patch.object(standard, 'writeError'), \
+         patch.object(standard, 'triggerEvent'):
+      success, failure = manager.commitChanges(['metaobj_manager:new'])
+
+    self.assertEqual([], success)
+    self.assertEqual([], failure)
+
+  def test_metamodel_provider_deletes_repository_model(self):
+    manager = self.context.getMetaobjManager()
+    meta_id = 'TestRepositoryRemoval'
+    manager.setMetaobj({'id': meta_id, 'name': meta_id, 'type': 'ZMSObject'})
+
+    deleted_id = manager.deleteRepository(meta_id)
+
+    self.assertEqual(meta_id, deleted_id)
+    self.assertNotIn(meta_id, manager.getMetaobjIds())
 
   def test_import_metaobj_from_init_py_preserves_executable_and_static_keys(self):
     meta_id = 'TestRepoInitPyOptions'

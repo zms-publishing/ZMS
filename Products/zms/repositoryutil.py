@@ -141,11 +141,12 @@ def get_modelfileset_from_disk(self, basepath, deep=True):
                 and name.split('.')[-1] in ['py', 'yaml']:
               # Read repository object definition.
               rd = get_file_from_disk(self, base, path, name)
-              r[rd['filename']] = rd
               # Get version from repository definition if available,
               # otherwise use file modification time.
               artefact = parse_modelfile(self, path, name, rd['data'])
               obj_id = artefact.get('id', rd['filename'].split(os.sep)[0])
+              rd['id'] = obj_id
+              r[rd['filename']] = rd
               rd['version'] = artefact.get("revision",rd['version'])
               # Read related file-resources. 
               for file in [x for x in names if x != name and not x.startswith('.')]:
@@ -623,16 +624,18 @@ def get_init_yaml(self, o):
 security.declarePublic('get_diffs')
 def get_diffs(local, remote, ignore=True):
   diff = []
+  local_ids = set(x.get('id') for x in local.values())
+  remote_ids = set(x.get('id') for x in remote.values())
   filenames = sorted(set(list(local)+list(remote)))
   for filename in filenames:
-    if ignore and filename not in local.keys():
-      # ignore orphaned files in filesystem
-      # if there are no references in model
-      continue
     l = local.get(filename, {})
     l_data = l.get('data')
     r = remote.get(filename, {})
     r_data = r.get('data')
+    id = l.get('id', r.get('id'))
+    if ignore and ((id in local_ids) != (id in remote_ids)):
+      # Ignore models that exist only in one synchronization side.
+      continue
     # Check whether any bytes data are decodeable as utf-8 text
     if isinstance(l_data, bytes):
       try:

@@ -1413,21 +1413,20 @@ body.zmi {
 
 	table#meta_overview.table th.meta-count {
 		width: 5rem;
+		text-align: center;
 		& button {
 			width: 4rem;
 		}
 	}
 	
 	table#meta_overview.table td.meta-count {
-		cursor: pointer;
 		text-align: center;
-
-		&.no-data {
+		padding:0.185rem .5rem !important;
+		button {
+			min-width: 3rem;
+			&.no-data {
 			cursor: not-allowed;
-		}
-		&:not(.no-data):hover {
-			background-color: #337ab7;
-			color: #fff;
+			}
 		}
 	}
 

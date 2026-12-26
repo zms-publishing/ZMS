@@ -142,10 +142,10 @@
 										elName python:'%s_%s'%(metaObjAttr['multimultiselect']['tablename'],metaObjAttr['multimultiselect']['fk']);
 										items python:metaObjAttr['multimultiselect'].get('tables',[])">
 									<div class="input-group" style="background-color:#eaedef;">
-										<div class="control-group" tal:repeat="item items">
+										<div class="control-group" tal:repeat="item items" tal:attributes="data-nullable python:[None,'1'][int(bool(item.get('nullable')))]">
 											<tal:block tal:define="global i python:items.index(item)">
 												<div tal:condition="python:item.get('lazy')"
-													class="input-group" tal:attributes="class python:' '.join(['input-group']+[[],['mandatory']][int(item.get('nullable') not in ['',None])])">
+													class="input-group" tal:attributes="class python:' '.join(['input-group']+[['mandatory'],[]][int(bool(item.get('nullable')))])">
 													<input class="lazy" type="hidden" tal:attributes="id python:'%s%i'%(elName,i); name python:'%s%i'%(elName,i)"/>
 													<input class="form-control" type="text" tal:attributes="id python:'label_%s%i'%(elName,i); name python:'label_%s%i'%(elName,i)" disabled="disabled"/>
 													<span class="btn btn-secondary" 
@@ -271,19 +271,20 @@ function zmiMultimultiselect(id) {
 	var l = Array();
 	$("select,input",$tr).each(function() {
 		var $control = $(this);
-		var $controlGroup = $control.parents(".control-group.pull-left");
-		var $label = $("label",$controlGroup);
-		var labelText = $label.text().basicTrim();
+		var $controlGroup = $control.closest(".control-group");
+		var labelText = $("label.control-label",$tr).first().text().basicTrim();
 		if (!($control.attr("name").indexOf(id)==0||$control.attr("name").indexOf("label_")==0)) {
+			// A lazy control is hidden, its value is shown by the label control.
+			var $shown = $control.hasClass("lazy") ? $("#label_"+$control.attr("id")) : $control;
 			$controlGroup.removeClass("has-error");
-			$label.attr("title","");
-			$control.attr("title","");
-			if ($control.val()=="") {
+			$shown.removeClass("is-invalid zmi-mandatory-invalid").attr("title","");
+			// val() is null if a select has no option.
+			if (!$control.val() && !$controlGroup.attr("data-nullable")) {
 				$controlGroup.addClass("has-error");
-				$label.attr("title",getZMILangStr("MSG_REQUIRED").replace(/%s/,labelText));
-				$control.attr("title",getZMILangStr("MSG_REQUIRED").replace(/%s/,labelText)).tooltip({placement:'right'});
+				$shown.addClass("is-invalid zmi-mandatory-invalid");
+				$shown.attr("title",getZMILangStr("MSG_REQUIRED").replace(/%s/,labelText));
 			}
-			v.push($control.val());
+			v.push($control.val() || "");
 			if (this.nodeName.toLowerCase()=="input") {
 				var $displayControl = $("#label_"+$(this).attr("id"));
 				l.push($displayControl.val());
@@ -295,14 +296,48 @@ function zmiMultimultiselect(id) {
 			$controls.push($control);
 		}
 	});
-	if ($(".has-error",$tr).length==0) {
+	var valid = $(".has-error",$tr).length==0;
+	if (valid) {
 		for (var c=0; c < $controls.length; c++) {
 			$controls[c].val("");
 		}
 		var option = {value:v.join("|"),label:l.join(" | "),defaultSelected:true};
 		$ZMI.appendToMultiselect(id, option);
 	}
+	return valid;
 }
+
+/**
+ * multimultiselect:
+ * a combination that is selected but not yet added with + is added on save.
+ * If it is incomplete, it is marked and the form is not submitted. Bound here,
+ * before the ZMI binds its own submit handler, which selects all options.
+ */
+$(".ZMSSqlDbForm-multimultiselect").closest("form").on("submit",function(e) {
+	var submitter = e.originalEvent && e.originalEvent.submitter;
+	if ((submitter ? submitter.value : $ZMI.btnClicked)=="BTN_CANCEL") {
+		return;
+	}
+	var valid = true;
+	$(".ZMSSqlDbForm-multimultiselect",this).each(function() {
+		var id = $("select.form-on-submit-selected",this).attr("id");
+		var $pending = $(".input-group .control-group",this).find("select,input.lazy").filter(function() {
+			return !!$(this).val();
+		});
+		$(".has-error",this).removeClass("has-error");
+		$(".zmi-mandatory-invalid",this).removeClass("is-invalid zmi-mandatory-invalid").attr("title","");
+		if ($pending.length > 0 && !zmiMultimultiselect(id)) {
+			if (valid) {
+				$(".is-invalid",this).first().focus();
+			}
+			valid = false;
+		}
+	});
+	if (!valid) {
+		e.preventDefault();
+		e.stopImmediatePropagation();
+	}
+});
 
 /**
  * select/multiselect:

@@ -177,6 +177,12 @@ Example shape:
 assignment(main_id, employee_id, role_id, project_id)
 ```
 
+Every dimension is required: `+` marks a blank one instead of adding the combination,
+and saving an incomplete combination is rejected before anything is written. A complete
+selection that was not added with `+` yet is added on save. Set
+`nullable` on an entry of `tables` in the model if this dimension may stay blank
+(the foreign key column must then allow `NULL`).
+
 ### Details
 
 Use `details` when a parent record should manage a related child record set directly

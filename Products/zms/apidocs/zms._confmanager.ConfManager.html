@@ -251,6 +251,16 @@
         
 
         
+            <div class="itemName"><code><a href="#getDeploymentConfProperties" class="internal-link" title="zms._confmanager.ConfManager.getDeploymentConfProperties">get<wbr></wbr>Deployment<wbr></wbr>Conf<wbr></wbr>Properties</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#getFilterManager" class="internal-link" title="zms._confmanager.ConfManager.getFilterManager">get<wbr></wbr>Filter<wbr></wbr>Manager</a></code>
             </div>
         
@@ -898,7 +908,7 @@
         </div>
 
         <div class="extrasDocstring">
-          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ConfManager</span>(_multilangmanager.MultiLanguageManager): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L203" class="sourceLink">(source)</a></code></p><p>Implements interfaces: Products.zms.IZMSFormatProvider.IZMSFormatProvider, Products.zms.IZMSMetamodelProvider.IZMSMetamodelProvider</p>
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">ConfManager</span>(_multilangmanager.MultiLanguageManager): <a href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L209" class="sourceLink">(source)</a></code></p><p>Implements interfaces: Products.zms.IZMSFormatProvider.IZMSFormatProvider, Products.zms.IZMSMetamodelProvider.IZMSMetamodelProvider</p>
           <p><a href="classIndex.html#zms._confmanager.ConfManager">View In Hierarchy</a></p>
         </div>
 
@@ -970,6 +980,11 @@
     <td>Method</td>
     <td><code><a href="#getConfXmlFile" class="internal-link" title="zms._confmanager.ConfManager.getConfXmlFile">get<wbr></wbr>Conf<wbr></wbr>Xml<wbr></wbr>File</a></code></td>
     <td>Resolve a configuration reference to a <tt class="rst-docutils rst-literal">(filename, xmlfile)</tt> pair.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#getDeploymentConfProperties" class="internal-link" title="zms._confmanager.ConfManager.getDeploymentConfProperties">get<wbr></wbr>Deployment<wbr></wbr>Conf<wbr></wbr>Properties</a></code></td>
+    <td>Return deployment-owned properties read from <tt class="rst-docutils rst-literal">zms.conf</tt>.</td>
   </tr><tr class="method">
     
     <td>Method</td>
@@ -1241,7 +1256,7 @@
     
     @staticmethod<br />
     <span class="py-keyword">def</span> <span class="py-defname">is_deployment_conf_property</span><span class="function-signature">(key)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L778">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L804">
       
       (source)
     </a>
@@ -1270,7 +1285,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">customize_manage_options</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L602">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L608">
       
       (source)
     </a>
@@ -1299,7 +1314,7 @@
     
     @zpublish(<wbr></wbr>False)<br />
     <span class="py-keyword">def</span> <span class="py-defname">delConfProperty</span><span class="function-signature">(self, key)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L672">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L697">
       
       (source)
     </a>
@@ -1326,7 +1341,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">get_conf_properties</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L637">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L643">
       
       (source)
     </a>
@@ -1353,7 +1368,7 @@
     
     @zpublish(<wbr></wbr>False)<br />
     <span class="py-keyword">def</span> <span class="py-defname">get_conf_property</span><span class="function-signature">(self, *args, **kwargs)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L685">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L710">
       
       (source)
     </a>
@@ -1382,7 +1397,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getCatalogAdapter</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1589">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1617">
       
       (source)
     </a>
@@ -1411,7 +1426,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getCharFormats</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1576">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1604">
       
       (source)
     </a>
@@ -1440,7 +1455,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">getConfFiles</span><span class="function-signature">(self, pattern=None, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L398">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L404">
       
       (source)
     </a>
@@ -1472,7 +1487,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getConfManager</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L632">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L638">
       
       (source)
     </a>
@@ -1499,7 +1514,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">getConfProperties</span><span class="function-signature">(self, prefix=None, inherited=False, REQUEST=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L643">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L649">
       
       (source)
     </a>
@@ -1526,7 +1541,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">getConfProperty</span><span class="function-signature">(self, key, default=None, REQUEST=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L737">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L762">
       
       (source)
     </a>
@@ -1553,7 +1568,7 @@
     
     @zpublish(<wbr></wbr>False)<br />
     <span class="py-keyword">def</span> <span class="py-defname">getConfXmlFile</span><span class="function-signature">(self, file)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L301">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L307">
       
       (source)
     </a>
@@ -1577,6 +1592,35 @@
 </div><div class="basemethod">
   
   
+  <a name="zms._confmanager.ConfManager.getDeploymentConfProperties">
+    
+  </a>
+  <a name="getDeploymentConfProperties">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span> <span class="py-defname">getDeploymentConfProperties</span><span class="function-signature">(self)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L678">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#getDeploymentConfProperties" title="zms._confmanager.ConfManager.getDeploymentConfProperties">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Return deployment-owned properties read from <tt class="rst-docutils rst-literal">zms.conf</tt>.</p>
+<p>Only keys whose first segment starts with an underscore are included. ZODB configuration is deliberately not consulted because these properties are exclusively controlled by the merged product and instance <tt class="rst-docutils rst-literal">zms.conf</tt> files.</p>
+<table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><tt class="rst-docutils rst-literal">dict</tt></td><td class="fieldArgDesc">Deployment-owned configuration properties.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
   <a name="zms._confmanager.ConfManager.getFilterManager">
     
   </a>
@@ -1587,7 +1631,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getFilterManager</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1174">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1202">
       
       (source)
     </a>
@@ -1616,7 +1660,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getFormatManager</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1519">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1547">
       
       (source)
     </a>
@@ -1645,7 +1689,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getLLMConnector</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1613">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1641">
       
       (source)
     </a>
@@ -1674,7 +1718,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMediaDb</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L488">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L494">
       
       (source)
     </a>
@@ -1701,7 +1745,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaCmd</span><span class="function-signature">(self, id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1443">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1471">
       
       (source)
     </a>
@@ -1728,7 +1772,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">getMetaCmdDescription</span><span class="function-signature">(self, id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1437">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1465">
       
       (source)
     </a>
@@ -1755,7 +1799,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaCmdIds</span><span class="function-signature">(self, sort=1)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1448">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1476">
       
       (source)
     </a>
@@ -1782,7 +1826,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetacmdManager</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1384">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1412">
       
       (source)
     </a>
@@ -1811,7 +1855,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaCmds</span><span class="function-signature">(self, context=None, stereotype=<span class="rst-variable-quote">'</span><span class="rst-variable-string"></span><span class="rst-variable-quote">'</span>, sort=True)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1453">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1481">
       
       (source)
     </a>
@@ -1838,7 +1882,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobj</span><span class="function-signature">(self, id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1341">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1369">
       
       (source)
     </a>
@@ -1865,7 +1909,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjAttr</span><span class="function-signature">(self, id, attr_id, sync=True)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1356">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1384">
       
       (source)
     </a>
@@ -1892,7 +1936,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjAttrIdentifierId</span><span class="function-signature">(self, meta_id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1361">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1389">
       
       (source)
     </a>
@@ -1919,7 +1963,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjAttrIds</span><span class="function-signature">(self, meta_id, types=[])</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1346">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1374">
       
       (source)
     </a>
@@ -1946,7 +1990,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjAttrs</span><span class="function-signature">(self, meta_id, types=[])</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1351">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1379">
       
       (source)
     </a>
@@ -1973,7 +2017,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjId</span><span class="function-signature">(self, name)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1331">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1359">
       
       (source)
     </a>
@@ -2000,7 +2044,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjIds</span><span class="function-signature">(self, sort=None, excl_ids=[])</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1336">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1364">
       
       (source)
     </a>
@@ -2027,7 +2071,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjManager</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1248">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1276">
       
       (source)
     </a>
@@ -2056,7 +2100,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getMetaobjRevision</span><span class="function-signature">(self, id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1321">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1349">
       
       (source)
     </a>
@@ -2083,7 +2127,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getResourceFolders</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L519">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L525">
       
       (source)
     </a>
@@ -2112,7 +2156,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getSequence</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L454">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L460">
       
       (source)
     </a>
@@ -2141,7 +2185,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getStylesheet</span><span class="function-signature">(self, id=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L550">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L556">
       
       (source)
     </a>
@@ -2170,7 +2214,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getStylesheets</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L572">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L578">
       
       (source)
     </a>
@@ -2199,7 +2243,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getTextFormat</span><span class="function-signature">(self, id, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1544">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1572">
       
       (source)
     </a>
@@ -2228,7 +2272,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getTextFormatDefault</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1531">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1559">
       
       (source)
     </a>
@@ -2257,7 +2301,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getTextFormats</span><span class="function-signature">(self, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1561">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1589">
       
       (source)
     </a>
@@ -2286,7 +2330,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getThemes</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L501">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L507">
       
       (source)
     </a>
@@ -2315,7 +2359,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getWfActivities</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1095">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1123">
       
       (source)
     </a>
@@ -2344,7 +2388,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getWfActivitiesIds</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1111">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1139">
       
       (source)
     </a>
@@ -2371,7 +2415,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getWfActivity</span><span class="function-signature">(self, id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1126">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1154">
       
       (source)
     </a>
@@ -2398,7 +2442,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getWfTransition</span><span class="function-signature">(self, id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1157">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1185">
       
       (source)
     </a>
@@ -2425,7 +2469,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getWfTransitions</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1142">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1170">
       
       (source)
     </a>
@@ -2452,7 +2496,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getWorkflowManager</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1457">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1485">
       
       (source)
     </a>
@@ -2481,7 +2525,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getZMSIndex</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1073">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1101">
       
       (source)
     </a>
@@ -2508,7 +2552,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getZMSSysConf</span><span class="function-signature">(self)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1052">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1080">
       
       (source)
     </a>
@@ -2537,7 +2581,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">importConf</span><span class="function-signature">(self, file, syncIfNecessary=True)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L349">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L355">
       
       (source)
     </a>
@@ -2572,7 +2616,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">importConfPackage</span><span class="function-signature">(self, file)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L276">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L282">
       
       (source)
     </a>
@@ -2601,7 +2645,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">manage_customizeDesign</span><span class="function-signature">(self, btn, lang, REQUEST, RESPONSE)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L958">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L985">
       
       (source)
     </a>
@@ -2630,7 +2674,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">manage_customizeSystem</span><span class="function-signature">(self, btn, key, lang, REQUEST, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L800">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L827">
       
       (source)
     </a>
@@ -2659,7 +2703,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">notifyMetaobjAttrAboutValue</span><span class="function-signature">(self, meta_id, key, value)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1366">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L1394">
       
       (source)
     </a>
@@ -2686,7 +2730,7 @@
     
     @zpublish(<wbr></wbr>False)<br />
     <span class="py-keyword">def</span> <span class="py-defname">setConfProperty</span><span class="function-signature">(self, key, value)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L753">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L778">
       
       (source)
     </a>
@@ -2712,7 +2756,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">default_conf_properties</span>: <code>list</code> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L224">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L230">
       
       (source)
     </a>
@@ -2739,7 +2783,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_customize</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L211">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L217">
       
       (source)
     </a>
@@ -2766,7 +2810,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_customize_diff</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L215">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L221">
       
       (source)
     </a>
@@ -2793,7 +2837,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_customizeDesignForm</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L214">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L220">
       
       (source)
     </a>
@@ -2820,7 +2864,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_customizeInstalledProducts</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L212">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L218">
       
       (source)
     </a>
@@ -2847,7 +2891,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_customizeLanguagesForm</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L213">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L219">
       
       (source)
     </a>
@@ -2874,7 +2918,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">manage_main_diff</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L216">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L222">
       
       (source)
     </a>
@@ -2901,7 +2945,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">security</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L209">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L215">
       
       (source)
     </a>
@@ -2928,7 +2972,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">__attr_conf_dict__</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L775">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L800">
       
       (source)
     </a>
@@ -2956,7 +3000,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">_validateCustomizeRequest</span><span class="function-signature">(self, REQUEST)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L789">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/_confmanager.py#L816">
       
       (source)
     </a>

@@ -2232,6 +2232,16 @@
         
 
         
+            <div class="itemName"><code><a href="index.html#minify" class="internal-link" title="zms.minify">minify</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="index.html#registerDirectory" class="internal-link" title="zms.registerDirectory">register<wbr></wbr>Directory</a></code>
             </div>
         
@@ -2746,7 +2756,7 @@
     
     <td>Function</td>
     <td><code><a href="#sendMail" class="internal-link" title="zms.standard.sendMail">send<wbr></wbr>Mail</a></code></td>
-    <td>Sends Mail via MailHost.</td>
+    <td>Send a MIME email through the context's <tt class="rst-docutils rst-literal">MailHost</tt>.</td>
   </tr><tr class="function">
     
     <td>Function</td>
@@ -3795,7 +3805,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getPlugin</span><span class="function-signature">(context, path, options={})</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2630">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2677">
       
       (source)
     </a>
@@ -3849,7 +3859,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getTempFile</span><span class="function-signature">(context, id)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2657">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2704">
       
       (source)
     </a>
@@ -3875,8 +3885,8 @@
   <div class="functionHeader">
     
     
-    <span class="py-keyword">def</span> <span class="py-defname">getTempFolder</span><span class="function-signature">(context)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2676">
+    <span class="py-keyword">def</span> <span class="py-defname">getTempFolder</span><span class="function-signature">(context, create=True)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2723">
       
       (source)
     </a>
@@ -3888,7 +3898,7 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Return a temporary working filesystem folder and create if not existing.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">context:</span><tt class="rst-docutils rst-literal">ZMSObject</tt></td><td class="fieldArgDesc">the context</td></tr></table></div>
+    <div><p>Return a temporary working filesystem folder and create if not existing.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">context:</span><tt class="rst-docutils rst-literal">ZMSObject</tt></td><td class="fieldArgDesc">the context</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">create:</span><tt class="rst-docutils rst-literal">bool</tt></td><td class="fieldArgDesc">create a sub-folder or return temporary root-folder</td></tr></table></div>
   </div>
 </div><div class="basefunction">
   
@@ -4202,7 +4212,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">is_conf_enabled</span><span class="function-signature">(context, setting)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2708">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2756">
       
       (source)
     </a>
@@ -4904,7 +4914,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">raiseError</span><span class="function-signature">(error_type, error_value)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2694">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2742">
       
       (source)
     </a>
@@ -5105,7 +5115,18 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Sends Mail via MailHost.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">context:</span><tt class="rst-docutils rst-literal">ZMSObject</tt></td><td class="fieldArgDesc">the context</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">mto:</span><tt class="rst-docutils rst-literal">str</tt></td><td class="fieldArgDesc">the recipient(s)</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">msubject</span></td><td class="fieldArgDesc">the subject</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">mbody:</span><tt class="rst-docutils rst-literal">str</tt> or <tt class="rst-docutils rst-literal">dict</tt></td><td class="fieldArgDesc">the body</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">REQUEST</span></td><td class="fieldArgDesc"><span class="undocumented">Undocumented</span></td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">mattach</span></td><td class="fieldArgDesc"><span class="undocumented">Undocumented</span></td></tr><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><tt class="rst-docutils rst-literal">Bool</tt></td><td class="fieldArgDesc"><span class="undocumented">Undocumented</span></td></tr></table></div>
+    <div><p>Send a MIME email through the context's <tt class="rst-docutils rst-literal">MailHost</tt>.</p>
+<p>The body can be one string or a list of dictionaries. Each dictionary represents a part of the <tt class="rst-docutils rst-literal">multipart/alternative</tt> body and accepts <tt class="rst-docutils rst-literal">text</tt>, <tt class="rst-docutils rst-literal">subtype</tt> (default <tt class="rst-docutils rst-literal">plain</tt>), and <tt class="rst-docutils rst-literal">charset</tt> (default <tt class="rst-docutils rst-literal"><span class="pre">utf-8</span></tt>).</p>
+<p>Attachments can be supplied as one metadata string or a list of metadata strings. A metadata string has the form:</p>
+<pre class="rst-literal-block">
+  filename:report.pdf;data:application/pdf;base64,BASE64_DATA
+</pre>
+<p><tt class="rst-docutils rst-literal">filename</tt> and <tt class="rst-docutils rst-literal">data</tt> are optional; when present, <tt class="rst-docutils rst-literal">data</tt> specifies the MIME type and transfer encoding. To embed an inline image referenced by an HTML <tt class="rst-docutils rst-literal">cid:</tt> URL, add a <tt class="rst-docutils rst-literal">cid</tt> field:</p>
+<pre class="rst-literal-block">
+  filename:logo.png;cid:company-logo;data:image/png;base64,BASE64_DATA
+</pre>
+<p>A content-id attachment is placed alongside the alternative body in a <tt class="rst-docutils rst-literal">multipart/related</tt> container, with <tt class="rst-docutils rst-literal"><span class="pre">Content-Disposition:</span> inline</tt>. Attachments without a content-id remain regular downloadable attachments under the outer <tt class="rst-docutils rst-literal">multipart/mixed</tt> message. Base64-encoded payloads are decoded before being attached to the MIME image, audio, or application part.</p>
+<table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">context:</span><tt class="rst-docutils rst-literal">ZMSObject</tt></td><td class="fieldArgDesc">the ZMS context used to locate the <tt class="rst-docutils rst-literal">MailHost</tt></td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">mto:</span><tt class="rst-docutils rst-literal">str</tt> or <tt class="rst-docutils rst-literal">dict</tt></td><td class="fieldArgDesc">recipient headers, or a recipient string converted to <tt class="rst-docutils rst-literal">To</tt></td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">msubject:</span><tt class="rst-docutils rst-literal">str</tt></td><td class="fieldArgDesc">message subject</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">mbody:</span><tt class="rst-docutils rst-literal">str</tt> or <tt class="rst-docutils rst-literal">list</tt> of <tt class="rst-docutils rst-literal">dict</tt></td><td class="fieldArgDesc">body text or alternative MIME-part descriptions</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">REQUEST:</span><tt class="rst-docutils rst-literal">HTTPRequest</tt> or <tt class="rst-docutils rst-literal">None</tt></td><td class="fieldArgDesc">request used to derive the default <tt class="rst-docutils rst-literal">From</tt> header</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">mattach:</span><tt class="rst-docutils rst-literal">str</tt>, <tt class="rst-docutils rst-literal">list</tt> of <tt class="rst-docutils rst-literal">str</tt>, or <tt class="rst-docutils rst-literal">None</tt></td><td class="fieldArgDesc">regular or inline attachment metadata strings</td></tr><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><tt class="rst-docutils rst-literal">int</tt></td><td class="fieldArgDesc"><tt class="rst-docutils rst-literal">0</tt> when queued by the MailHost, otherwise <tt class="rst-docutils rst-literal"><span class="pre">-1</span></tt></td></tr></table></div>
   </div>
 </div><div class="basefunction">
   
@@ -5922,7 +5943,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">_check_restricted_inputs</span><span class="function-signature">(context, value, force_restriction=False)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2728">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/standard.py#L2776">
       
       (source)
     </a>

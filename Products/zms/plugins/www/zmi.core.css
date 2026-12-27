@@ -4117,3 +4117,68 @@ body.zmi {
 		}
 	}
 }
+
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
+/* Dark mode styles                                   */
+/* HINT: Some contrasts of standard light view must   */
+/* be optimized for better readability in dark mode   */
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
+@media (prefers-color-scheme: dark) {
+	iframe {
+		filter: invert(1) hue-rotate(180deg) contrast(125%);
+	}
+	html {
+		filter: invert(.875) hue-rotate(180deg);
+		/* Revoke filter for iframes */
+		#zmi-tab { 
+			/* Revoke filter for images and code-blocks */
+			img, video, [style*='background-image'], 
+			pre.zmi-log, .zmi-traceback {
+				filter: invert(1) hue-rotate(180deg) contrast(125%);
+			}
+			.card.active {
+				border-color: rgb(0 0 0 / 40%);
+			}
+		}
+		/* Contrast Tabs Nav */
+		body.zmi {
+			> header,
+			> header > a,
+			> header ul,
+			> header ul > li:before,
+			> header ul > li > a {
+				background:#b3c1c9 !important;
+				color:#0000008c !important;
+			}
+			nav .nav-tabs { 
+				border-bottom-color: #999;
+				.nav-link {
+					&.active {
+						border-color: #999 #999 white;
+						&:hover {
+							border-bottom-color: transparent;
+						}
+					}
+					&:focus, 
+					&:hover {
+						border-color: #bbb #bbb #999;
+					}
+				}
+			}
+			&.manage-menu {
+				background-color: #fff;
+				&.manage-menu {
+					& .zmi-sitemap li {
+						a, i {
+							color: #333;
+						}
+						&.active > a, 
+						> a:hover {
+							color: black !important;
+						}
+					}
+				}
+			}
+		}
+	}
+}

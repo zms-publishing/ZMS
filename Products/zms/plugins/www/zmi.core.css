@@ -4124,21 +4124,11 @@ body.zmi {
 /* be optimized for better readability in dark mode   */
 /* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
 @media (prefers-color-scheme: dark) {
-	iframe {
-		filter: invert(1) hue-rotate(180deg) contrast(125%);
-	}
 	html {
 		filter: invert(.875) hue-rotate(180deg);
-		/* Revoke filter for iframes */
-		#zmi-tab { 
-			/* Revoke filter for images and code-blocks */
-			img, video, [style*='background-image'], 
-			pre.zmi-log, .zmi-traceback {
-				filter: invert(1) hue-rotate(180deg) contrast(125%);
-			}
-			.card.active {
-				border-color: rgb(0 0 0 / 40%);
-			}
+		iframe {
+			/* Revoke filter for iframes */
+			filter: invert(1) hue-rotate(180deg) contrast(125%);
 		}
 		/* Contrast Tabs Nav */
 		body.zmi {
@@ -4178,6 +4168,20 @@ body.zmi {
 						}
 					}
 				}
+			}
+			#zmi-tab { 
+				/* Revoke filter for images and code-blocks */
+				img, video, [style*='background-image'], 
+				pre.zmi-log, .zmi-traceback {
+					filter: invert(1) hue-rotate(180deg) contrast(125%);
+				}
+				.card.active {
+					border-color: rgb(0 0 0 / 40%);
+				}
+			}
+			.modal-backdrop.show {
+				opacity: .7 !important;
+				background-color: #b3c1c9 !important;
 			}
 		}
 	}

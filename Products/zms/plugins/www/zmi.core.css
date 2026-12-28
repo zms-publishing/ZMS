@@ -4168,16 +4168,9 @@ body.zmi {
 						}
 					}
 				}
-			}	
-			#zmi-tab { 
-				/* Revoke filter for images and color-inverted elements */
-				img, video, [style*='background-image']:not(.preview_on_hover), 
-				pre.zmi-log, .zmi-traceback {
-					filter: invert(1) hue-rotate(180deg) contrast(125%);
-				}
-				.card.active {
-					border-color: rgb(0 0 0 / 40%);
-				}
+			}
+			.card.active {
+				border-color: rgb(0 0 0 / 40%);
 			}
 			.modal-backdrop.show {
 				opacity: .7 !important;
@@ -4188,10 +4181,17 @@ body.zmi {
 			}
 			/* Revoke filter for special image-previews */
 			.preview_on_hover::after,
+			.preview_on_hover .zmi-zoom-in,
 			#zmslightbox img,
 			#ZMSGraphic_extEdit_image img {
 				filter: invert(1) hue-rotate(180deg) contrast(125%) !important;
 				background-color: #222 !important;
+			}
+			#zmi-tab { 
+				img, video, [style*='background-image']:not(.preview_on_hover), 
+				pre.zmi-log, .zmi-traceback {
+					filter: invert(1) hue-rotate(180deg) contrast(125%);
+				}
 			}
 		}
 	}

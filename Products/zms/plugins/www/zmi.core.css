@@ -4171,7 +4171,7 @@ body.zmi {
 			}
 			#zmi-tab { 
 				/* Revoke filter for images and code-blocks */
-				img, video, [style*='background-image'], 
+				img, video, [style*='background-image']:not(.preview_on_hover), 
 				pre.zmi-log, .zmi-traceback {
 					filter: invert(1) hue-rotate(180deg) contrast(125%);
 				}

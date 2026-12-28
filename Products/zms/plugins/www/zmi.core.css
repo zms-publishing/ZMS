@@ -4183,6 +4183,9 @@ body.zmi {
 				opacity: .7 !important;
 				background-color: #b3c1c9 !important;
 			}
+			&.repository_manager_main .state {
+				filter: saturate(10);
+			}
 		}
 	}
 }

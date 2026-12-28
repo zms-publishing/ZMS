@@ -4164,13 +4164,13 @@ body.zmi {
 						}
 						&.active > a, 
 						> a:hover {
-							color: black !important;
+							color: #000 !important;
 						}
 					}
 				}
-			}
+			}	
 			#zmi-tab { 
-				/* Revoke filter for images and code-blocks */
+				/* Revoke filter for images and color-inverted elements */
 				img, video, [style*='background-image']:not(.preview_on_hover), 
 				pre.zmi-log, .zmi-traceback {
 					filter: invert(1) hue-rotate(180deg) contrast(125%);
@@ -4185,6 +4185,13 @@ body.zmi {
 			}
 			&.repository_manager_main .state {
 				filter: saturate(10);
+			}
+			/* Revoke filter for special image-previews */
+			.preview_on_hover::after,
+			#zmslightbox img,
+			#ZMSGraphic_extEdit_image img {
+				filter: invert(1) hue-rotate(180deg) contrast(125%) !important;
+				background-color: #222 !important;
 			}
 		}
 	}

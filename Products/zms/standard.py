@@ -232,14 +232,22 @@ def getINSTANCE_HOME():
 
 security.declarePublic('zmi_paths')
 def zmi_paths(context):
-  kw = {}
-  from zmi.styles.subscriber import css_paths, js_paths
-  # ZMI resources without Zope base css/js
-  # css_paths = ("/++resource++zmi/bootstrap-4.6.0/bootstrap.min.css","/++resource++zmi/fontawesome-free-5.15.2/css/all.css")
-  # js_paths = ("/++resource++zmi/jquery-3.5.1.min.js","/++resource++zmi/bootstrap-4.6.0/bootstrap.bundle.min.js",)
-  kw["css_paths"] = list(css_paths(context))[:-1]
-  kw["js_paths"] = list(js_paths(context))[:-2]
-  return kw
+  from zmi.styles.subscriber import prepend_authentication_path
+  # The ZMS GUI depends on Bootstrap 4 and jQuery 3, so it must not follow
+  # the library versions of Zope's own ZMI (css_paths/js_paths).
+  css_paths = (
+    '/++resource++zmi/bootstrap-4.6.0/bootstrap.min.css',
+    '/++resource++zmi/fontawesome-free-5.15.2/css/all.css',
+  )
+  js_paths = (
+    '/++resource++zmi/jquery-3.5.1.min.js',
+    '/++resource++zmi/bootstrap-4.6.0/bootstrap.bundle.min.js',
+    '/++resource++zmi/ace.ajax.org/ace.js',
+  )
+  return {
+    'css_paths': [prepend_authentication_path(context, x) for x in css_paths],
+    'js_paths': [prepend_authentication_path(context, x) for x in js_paths],
+  }
 
 
 security.declarePublic('FileFromData')

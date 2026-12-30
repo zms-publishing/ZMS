@@ -105,7 +105,7 @@
 		if (fenced && fenced[1]) {
 			text = fenced[1];
 		}
-		text = $.trim(text);
+		text = String(text ?? '').trim();
 		var start = text.indexOf('{');
 		if (start < 0) {
 			return null;
@@ -542,7 +542,7 @@
 		var jobs = [];
 		rows.forEach(function(row) {
 			var suggestion = fields[row.attrId];
-			if (typeof suggestion === 'string' && $.trim(suggestion) !== '') {
+			if (typeof suggestion === 'string' && suggestion.trim() !== '') {
 				renderAutoEditSource(row);
 				var job = $.Deferred();
 				requestHtmlDiff(row.targetValue || '', suggestion).done(function(diffHtml) {
@@ -734,7 +734,7 @@
 	}
 
 	function translateText(sourceLang, targetLang, text, callback) {
-		if (!text || $.trim(text) === '') {
+		if (!text || String(text).trim() === '') {
 			callback(text);
 			return;
 		}

@@ -94,7 +94,7 @@
             return '/++resource++zms_/img/loading.gif' + zoomVar;
         },
         isBs: function (ver) {
-            var chk = $.trim(($.fn.fileinputBsVersion || '') + '');
+            var chk = (($.fn.fileinputBsVersion || '') + '').trim();
             ver = parseInt(ver, 10);
             if (!chk) {
                 return ver === 4;
@@ -262,7 +262,7 @@
                 return true;
             }
             if ($h.isString(value) && trim) {
-                return $.trim(value) === '';
+                return String(value).trim() === '';
             }
             if ($h.isArray(value)) {
                 return value.length === 0;
@@ -732,7 +732,7 @@
                 };
             };
             for (i = 0; i < length; i++) {
-                if ((value = resolveValues[i]) && $.isFunction(value.promise)) {
+                if ((value = resolveValues[i]) && typeof value.promise === 'function') {
                     value.promise()
                         .done(updateFunc(i, resolveContexts, resolveValues))
                         .fail(updateFunc(i, rejectContexts, rejectValues));
@@ -2287,7 +2287,7 @@
             $err = $h.createElement(self.$errorContainer.html());
             $err.find('.kv-error-close').remove();
             $err.find('ul').remove();
-            return !!$.trim($err.text()).length;
+            return !!$err.text().trim().length;
         },
         _errorHandler: function (evt, caption) {
             var self = this, err = evt.target.error, showError = function (msg) {
@@ -2433,7 +2433,7 @@
         },
         _parseError: function (operation, jqXHR, errorThrown, fileName) {
             /** @namespace jqXHR.responseJSON */
-            var self = this, errMsg = $.trim(errorThrown + ''), textPre, errText, text;
+            var self = this, errMsg = (errorThrown + '').trim(), textPre, errText, text;
             errText = jqXHR.responseJSON && jqXHR.responseJSON.error ? jqXHR.responseJSON.error.toString() : '';
             text = errText ? errText : jqXHR.responseText;
             if (self.cancelling && self.msgUploadAborted) {
@@ -2441,9 +2441,9 @@
             }
             if (self.showAjaxErrorDetails && text) {
                 if (errText) {
-                    errMsg = $.trim(errText + '');
+                    errMsg = (errText + '').trim();
                 } else {
-                    text = $.trim(text.replace(/\n\s*\n/g, '\n'));
+                    text = text.replace(/\n\s*\n/g, '\n').trim();
                     textPre = text.length ? '<pre>' + text + '</pre>' : '';
                     errMsg += errMsg ? textPre : text;
                 }
@@ -4324,7 +4324,7 @@
         _getSize: function (bytes, skipTemplate, sizeUnits) {
             var self = this, size = parseFloat(bytes), i = 0, factor = self.bytesToKB, func = self.fileSizeGetter, out,
                 sizeHuman = size, newSize;
-            if (!$.isNumeric(bytes) || !$.isNumeric(size)) {
+            if (!Number.isFinite(parseFloat(bytes)) || !Number.isFinite(parseFloat(size))) {
                 return '';
             }
             if (typeof func === 'function') {

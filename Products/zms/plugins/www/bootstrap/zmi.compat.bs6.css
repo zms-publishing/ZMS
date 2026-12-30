@@ -1,0 +1,89 @@
+/**
+ * Adjustments of the Bootstrap-4 styles (zmi.compat.bs4.css) to the
+ * JavaScript of Bootstrap 6.
+ */
+
+/* The .collapse rules of Bootstrap 6 are outside of its cascade layers and
+   therefore not reverted by zmi.compat.bs4.css */
+
+/* Navbar rows (e.g. the tabs) are expanded without .show */
+.navbar-collapse.collapse:not(.show) {
+	block-size: auto;
+	overflow: visible;
+}
+
+/* Clip only while opening, not to cut off menus of open sections */
+.collapse.show {
+	overflow: visible;
+	animation: zmi-collapse-clip .35s;
+}
+
+@keyframes zmi-collapse-clip {
+	from, to { overflow-y: clip; }
+}
+
+/* Element styles of Bootstrap 6 which Bootstrap 4 does not set */
+:where(legend) {
+	float: none;
+}
+
+:where(ol, ul) {
+	padding-inline-start: 40px;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+	color: inherit;
+	font-family: inherit;
+	font-style: inherit;
+}
+
+/* Bootstrap 6 does not add .show to the active tab pane */
+.tab-content > .tab-pane.fade.active {
+	opacity: 1;
+}
+
+/* Dialogs converted from .modal-markup by bootstrap.compat.zmi.js: the
+   <dialog> only positions the .modal-content */
+dialog.zmi-compat-dialog {
+	width: 100%;
+	max-width: min(500px, calc(100% - 1rem));
+	margin: 1.75rem auto auto;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+dialog.zmi-compat-dialog.modal-sm {
+	max-width: min(300px, calc(100% - 1rem));
+}
+
+dialog.zmi-compat-dialog.modal-lg {
+	max-width: min(800px, calc(100% - 1rem));
+}
+
+dialog.zmi-compat-dialog.modal-xl {
+	max-width: min(1140px, calc(100% - 1rem));
+}
+
+dialog.zmi-compat-dialog:focus {
+	outline: 0;
+}
+
+dialog.zmi-compat-dialog::backdrop {
+	background: rgba(0, 0, 0, .3);
+	backdrop-filter: none;
+}
+
+#zmi-modal > dialog.zmi-compat-dialog {
+	width: fit-content;
+}
+
+.zmi-compat-dialog > .modal-content {
+	min-height: 0;
+}
+
+.zmi-compat-dialog .modal-body {
+	min-height: 0;
+	overflow-y: auto;
+}

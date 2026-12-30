@@ -312,13 +312,13 @@
 
         _getFormData: function (options) {
             var formData;
-            if ($.type(options.formData) === 'function') {
+            if (typeof options.formData === 'function') {
                 return options.formData(options.form);
             }
-            if ($.isArray(options.formData)) {
+            if (Array.isArray(options.formData)) {
                 return options.formData;
             }
-            if ($.type(options.formData) === 'object') {
+            if (options.formData && typeof options.formData === 'object') {
                 formData = [];
                 $.each(options.formData, function (name, value) {
                     formData.push({name: name, value: value});
@@ -438,7 +438,7 @@
                 file = options.files[0],
                 // Ignore non-multipart setting if not supported:
                 multipart = options.multipart || !$.support.xhrFileUpload,
-                paramName = $.type(options.paramName) === 'array' ?
+                paramName = Array.isArray(options.paramName) ?
                     options.paramName[0] : options.paramName;
             options.headers = $.extend({}, options.headers);
             if (options.contentRange) {
@@ -466,7 +466,7 @@
                     } else {
                         $.each(options.files, function (index, file) {
                             formData.push({
-                                name: ($.type(options.paramName) === 'array' &&
+                                name: (Array.isArray(options.paramName) &&
                                     options.paramName[index]) || paramName,
                                 value: file
                             });
@@ -490,7 +490,7 @@
                             if (that._isInstanceOf('File', file) ||
                                     that._isInstanceOf('Blob', file)) {
                                 formData.append(
-                                    ($.type(options.paramName) === 'array' &&
+                                    (Array.isArray(options.paramName) &&
                                         options.paramName[index]) || paramName,
                                     file,
                                     file.uploadName || file.name
@@ -555,7 +555,7 @@
                 if (!paramName.length) {
                     paramName = [fileInput.prop('name') || 'files[]'];
                 }
-            } else if (!$.isArray(paramName)) {
+            } else if (!Array.isArray(paramName)) {
                 paramName = [paramName];
             }
             return paramName;
@@ -578,7 +578,7 @@
             }
             // The HTTP request method must be "POST" or "PUT":
             options.type = (options.type ||
-                ($.type(options.form.prop('method')) === 'string' &&
+                (typeof options.form.prop('method') === 'string' &&
                     options.form.prop('method')) || ''
                 ).toUpperCase();
             if (options.type !== 'POST' && options.type !== 'PUT' &&
@@ -1331,7 +1331,7 @@
         },
 
         _isRegExpOption: function (key, value) {
-            return key !== 'url' && $.type(value) === 'string' &&
+            return key !== 'url' && typeof value === 'string' &&
                 /^\/.*\/[igm]{0,3}$/.test(value);
         },
 

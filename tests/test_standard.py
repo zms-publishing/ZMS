@@ -173,3 +173,18 @@ class StandardTest(unittest.TestCase):
         with self.assertRaises(zExceptions.Forbidden):
             standard._localfs_permitted(context, '/zodb/file.txt', 'read')
 
+    def test_zmi_paths_follow_bootstrap_version(self):
+        for prop, zope_bootstrap, expected, jquery in (
+                ('', '4.6.0', '4', 'jquery-3.5.1'),
+                ('', '6.0.0', '6', 'jquery-4.1.0'),
+                ('4', '6.0.0', '4', 'jquery-3.5.1'),
+                ('6', '4.6.0', '6', 'jquery-4.1.0'),
+        ):
+            context = Mock(REQUEST=None)
+            context.getConfProperty.return_value = prop
+            zope_js = ['/++resource++zmi/bootstrap-%s/bootstrap.bundle.min.js' % zope_bootstrap]
+            with patch('zmi.styles.subscriber.js_paths', return_value=zope_js):
+                paths = standard.zmi_paths(context)
+            self.assertEqual(paths['bootstrap'], expected)
+            self.assertIn(jquery, paths['js_paths'][0])
+

@@ -151,6 +151,16 @@
         
 
         
+            <div class="itemName"><code><a href="#get_allow_removal" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.get_allow_removal">get<wbr></wbr>_allow<wbr></wbr>_removal</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#get_conf_basepath" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.get_conf_basepath">get<wbr></wbr>_conf<wbr></wbr>_basepath</a></code>
             </div>
         
@@ -330,6 +340,16 @@
         
 
         
+            <div class="itemName"><code><a href="#allow_removal" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.allow_removal">allow<wbr></wbr>_removal</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#id" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.id">id</a></code>
             </div>
         
@@ -453,12 +473,17 @@
     
     <td>Method</td>
     <td><code><a href="#commitChanges" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.commitChanges">commit<wbr></wbr>Changes</a></code></td>
-    <td>Export: Commit ZODB to repository.</td>
+    <td>Export selected ZODB models to the repository.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#get_allow_removal" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.get_allow_removal">get<wbr></wbr>_allow<wbr></wbr>_removal</a></code></td>
+    <td>Return whether unilateral models may be removed during synchronization.</td>
   </tr><tr class="method">
     
     <td>Method</td>
     <td><code><a href="#get_conf_basepath" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.get_conf_basepath">get<wbr></wbr>_conf<wbr></wbr>_basepath</a></code></td>
-    <td>Return conf basepath.</td>
+    <td>Return the actual repository basepath from ZMS configuration by resolving deployment and instance-specific placeholders.</td>
   </tr><tr class="method">
     
     <td>Method</td>
@@ -542,6 +567,11 @@
   </tr><tr class="instancevariable">
     
     <td>Instance Variable</td>
+    <td><code><a href="#allow_removal" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.allow_removal">allow<wbr></wbr>_removal</a></code></td>
+    <td><span class="undocumented">Undocumented</span></td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
     <td><code><a href="#id" class="internal-link" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.id">id</a></code></td>
     <td><span class="undocumented">Undocumented</span></td>
   </tr><tr class="instancevariable">
@@ -602,7 +632,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">commitChanges</span><span class="function-signature">(self, ids)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L178">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L188">
       
       (source)
     </a>
@@ -614,7 +644,34 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Export: Commit ZODB to repository.</p></div>
+    <div><p>Export selected ZODB models to the repository.</p></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="zms.ZMSRepositoryManager.ZMSRepositoryManager.get_allow_removal">
+    
+  </a>
+  <a name="get_allow_removal">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span> <span class="py-defname">get_allow_removal</span><span class="function-signature">(self)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L123">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#get_allow_removal" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.get_allow_removal">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Return whether unilateral models may be removed during synchronization.</p></div>
   </div>
 </div><div class="basemethod">
   
@@ -629,7 +686,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">get_conf_basepath</span><span class="function-signature">(self, id=<span class="rst-variable-quote">'</span><span class="rst-variable-string"></span><span class="rst-variable-quote">'</span>)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L123">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L128">
       
       (source)
     </a>
@@ -641,7 +698,7 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Return conf basepath.</p></div>
+    <div><p>Return the actual repository basepath from ZMS configuration by resolving deployment and instance-specific placeholders.</p></div>
   </div>
 </div><div class="basemethod">
   
@@ -683,7 +740,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">get_modelfileset_from_disk</span><span class="function-signature">(self, provider)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L133">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L143">
       
       (source)
     </a>
@@ -712,7 +769,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">get_models_from_disk</span><span class="function-signature">(self, provider)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L156">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L166">
       
       (source)
     </a>
@@ -768,7 +825,7 @@
     
     @zpublish<br />
     <span class="py-keyword">def</span> <span class="py-defname">manage_change</span><span class="function-signature">(self, btn, lang, REQUEST=None, RESPONSE=None)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L269">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L308">
       
       (source)
     </a>
@@ -782,7 +839,7 @@
     
     <div><p>Manage changes in the ZMS repository.</p>
 <ul class="rst-simple">
-<li>For 'save': Save current settings (ignore orphans, update direction) and return with confirmation message.</li>
+<li>For 'save': Save current settings (ignore orphans, allow removal, update direction) and return with confirmation message.</li>
 <li>For 'commit': Commit changes from ZODB to repository and return with success/failure messages.</li>
 <li>For 'override'/'update': Update ZODB from repository (with or without override) and return with success/failure messages.</li>
 <li>Redirect to manage_main with appropriate messages in query parameters.</li>
@@ -858,7 +915,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">updateChanges</span><span class="function-signature">(self, ids, override=False)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L236">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L264">
       
       (source)
     </a>
@@ -874,6 +931,7 @@
 <ul class="rst-simple">
 <li>If override is False, only update if there are changes in the repository compared to ZODB (highlighted filesystem changes)</li>
 <li>If override is True, update regardless of changes (highlighted ZMS changes)</li>
+<li>If removal is enabled, selected local models missing from the repository are deleted</li>
 </ul>
 </div>
   </div>
@@ -1096,6 +1154,33 @@
 </div><div class="baseinstancevariable">
   
   
+  <a name="zms.ZMSRepositoryManager.ZMSRepositoryManager.allow_removal">
+    
+  </a>
+  <a name="allow_removal">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">allow_removal</span> =
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L334">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#allow_removal" title="zms.ZMSRepositoryManager.ZMSRepositoryManager.allow_removal">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
   <a name="zms.ZMSRepositoryManager.ZMSRepositoryManager.id">
     
   </a>
@@ -1132,7 +1217,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">ignore_orphans</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L294">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L333">
       
       (source)
     </a>
@@ -1159,7 +1244,7 @@
   <div class="functionHeader">
     
     <span class="py-defname">update_direction</span> =
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L297">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/ZMSRepositoryManager.py#L337">
       
       (source)
     </a>

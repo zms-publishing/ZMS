@@ -658,10 +658,6 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
             key: value for key, value in self.get_conf_properties().items()
             if not self.is_deployment_conf_property(key)
         }
-        if REQUEST is not None:
-            prefix = str(base64.b64decode(prefix),'utf-8')
-            r = {x:d[x] for x in d if x.startswith(prefix+'.')}
-            return json.dumps(r)
         if inherited:
             d = list(d)
             portalMaster = self.getPortalMaster()
@@ -669,8 +665,13 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
                 l = portalMaster.getConfProperties(prefix,inherited,REQUEST)
                 l = [x for x in l if x not in d and x[:x.find('.')] not in UNINHERITED_PROPERTIES]
                 d.extend(l)
-        if 'getConfProperties' in str(self.REQUEST.get('ACTUAL_URL', '')):
-            d = {k:v for k,v in d.items() if not any([k.lower().startswith(p.lower()) for p in PRIVATE_PROPERTIES])}
+        if REQUEST is not None:
+            try:
+                prefix = str(base64.b64decode(prefix),'utf-8')
+                d = {k:v for k,v in d.items() if k.startswith(prefix+'.') and (not any([k.lower().startswith(p.lower()) for p in PRIVATE_PROPERTIES]))}
+            except Exception:
+                d = {}
+            return json.dumps(d)
         return d
 
 
@@ -731,8 +732,7 @@ class ConfManager(_multilangmanager.MultiLanguageManager):
         REQUEST = kwargs.get('REQUEST')
         if REQUEST is not None:
             key = str(base64.b64decode(key),'utf-8')
-            if 'getConfProperty' in str(self.REQUEST.get('ACTUAL_URL', '')) and \
-                any([key.lower().startswith(p.lower()) for p in PRIVATE_PROPERTIES]):
+            if any([key.lower().startswith('_') or key.lower().startswith(p.lower()) for p in PRIVATE_PROPERTIES]):
                 return '*****'
         system_confdict = {}
         if hasattr(OFS.misc_.misc_,'zms'):

@@ -6,25 +6,25 @@
 		<input type="hidden" name="preview" value="preview" />
 		<h2 class="mt-0 mb-5">Add ZMS</h2>
 		<div class="form-group row">
-			<label for="folder_id" class="form-label col-sm-3 col-md-2">Id</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="folder_id" class="form-label col-sm-3 col-md-2 sm:col-3 md:col-2">Id</label>
+			<div class="col-sm-9 col-md-10 sm:col-9 md:col-10">
 				<input id="folder_id" class="form-control" type="text" name="folder_id:required" value="myzmsx" />
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<label for="lang" class="form-label col-sm-3 col-md-2">Language</label>
-			<div class="col-sm-3 col-md-2">
+			<label for="lang" class="form-label col-sm-3 col-md-2 sm:col-3 md:col-2">Language</label>
+			<div class="col-sm-3 col-md-2 sm:col-3 md:col-2">
 				<input class="form-control" name="lang:required" value="ger" />
 			</div>
-			<div class="col-sm-6 col-md-8">
+			<div class="col-sm-6 col-md-8 sm:col-6 md:col-8">
 				<input class="form-control" name="lang_label:required" value="Deutsch" />
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<label for="manage_lang" class="form-label col-sm-3 col-md-2">ZMI</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="manage_lang" class="form-label col-sm-3 col-md-2 sm:col-3 md:col-2">ZMI</label>
+			<div class="col-sm-9 col-md-10 sm:col-9 md:col-10">
 				<select class="form-control" name="manage_lang:required">
 					<option value="ger">Deutsch</option>
 					<option value="eng">English</option>
@@ -37,23 +37,23 @@
 		</div>
 
 		<div class="form-group row">
-			<label for="theme" class="form-label col-sm-3 col-md-2">Theme</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="theme" class="form-label col-sm-3 col-md-2 sm:col-3 md:col-2">Theme</label>
+			<div class="col-sm-9 col-md-10 sm:col-9 md:col-10">
 				<select class="form-control" onchange="themeChange(this);" onkeyup="themeChange(this);" id="theme" name="theme:required">
 				</select>
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<label for="preview" class="form-label col-sm-3 col-md-2">Preview</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="preview" class="form-label col-sm-3 col-md-2 sm:col-3 md:col-2">Preview</label>
+			<div class="col-sm-9 col-md-10 sm:col-9 md:col-10">
 				<div id="preview"></div>
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<div class="col-sm-3 col-md-2">Content</div>
-			<div class="col-sm-9 col-md-10">
+			<div class="col-sm-3 col-md-2 sm:col-3 md:col-2">Content</div>
+			<div class="col-sm-9 col-md-10 sm:col-9 md:col-10">
 				<div class="form-group px-4">
 					<label for="content_init">
 						<input class="form-check-input" type="checkbox" id="content_init" name="content_init:int" value="1" checked="checked"/>
@@ -64,10 +64,10 @@
 		</div>
 
 		<div class="form-group row">
-			<div class="col-sm-3 col-md-2 text-nowrap">Configuration</div>
-			<div class="col-sm-9 col-md-10">
+			<div class="col-sm-3 col-md-2 sm:col-3 md:col-2 text-nowrap">Configuration</div>
+			<div class="col-sm-9 col-md-10 sm:col-9 md:col-10">
 				<div class="form-group px-1">
-					<label for="minimal_init0" class="form-radio-label m-0 mr-3">
+					<label for="minimal_init0" class="form-radio-label m-0 mr-3 me-3">
 						<input class="form-radio-input" type="radio" id="minimal_init0" name="minimal_init:int" value="0" checked="checked" />
 						Standard
 					</label>
@@ -75,14 +75,14 @@
 						<input class="form-radio-input" type="radio" id="minimal_init1" name="minimal_init:int" value="1" />
 						Minimal
 					</label>
-					<span class="btn-collapse ml-3">
-						<a class="collapsed" title="More advanced options" data-toggle="collapse" href="#TAB_ADVANCED" aria-expanded="false">
+					<span class="btn-collapse ml-3 ms-3">
+						<a class="collapsed" title="More advanced options" data-toggle="collapse" data-bs-toggle="collapse" href="#TAB_ADVANCED" aria-controls="TAB_ADVANCED" aria-expanded="false">
 							<i class="fas fa-caret-right"></i>
 							&nbsp;more ...
 						</a>
 					</span>
 				</div>
-				<div class="alert alert-info collapse" id="TAB_ADVANCED">
+				<div class="alert alert-info theme-info collapse" id="TAB_ADVANCED">
 					<div class="form-group px-4">
 						<label for="zcatalog_init_toggle" class="form-check-label m-0">
 							<!--! Hint: zcatalog_init-option needs a value 0|1 to control ZMSZCatalogAdapter.ensure_zcatalog_connector_is_initialized() -->
@@ -104,33 +104,27 @@
 						</label>
 					</div>
 					<hr class="my-4"/>
-					<div class="form-group form-inline mb-0" 
+					<div class="form-group d-flex flex-wrap align-items-center mb-0" 
 						title="Creates a multisite with the given depth and number of clients by recursively copying the root node as template for each client.">
-						<div class="input-group input-group-sm mb-3 pl-1">
-							<input class="form-check-input mr-2" type="checkbox" id="multisite_init" name="multisite_init:int" value="1"/>
-							<label for="multisite_init" class="input-group-append">
+						<div class="d-flex align-items-center mb-3 pl-1 ps-1">
+							<input class="mr-2 me-2" type="checkbox" id="multisite_init" name="multisite_init:int" value="1"/>
+							<label for="multisite_init" class="m-0">
 								Create Multisite
 							</label>
 						</div>
-						<div class="input-group input-group-sm mb-3 mx-2">
-							<label for="multisite_depth" class="input-group-prepend">
-								<span class="input-group-text">Depth</span>
-							</label>
+						<div class="input-group input-group-sm w-auto mb-3 mx-2">
+							<label for="multisite_depth" class="input-group-text m-0">Depth</label>
 							<input class="form-number-input form-control" type="number" id="multisite_depth" 
-								name="multisite_depth:int" value="2" size="1" min="0" max="9" style="width:3rem" />
+								name="multisite_depth:int" value="2" size="1" min="0" max="9" style="flex:none;width:4rem" />
 						</div>
-						<div class="form-group form-inline mb-3">
-							<span>^</span>
-						</div>
-						<div class="input-group input-group-sm mb-3 mx-2">
-							<label for="multisite_clients" class="input-group-prepend">
-								<span class="input-group-text">Clients</span>
-							</label>
+						<span class="mb-3">^</span>
+						<div class="input-group input-group-sm w-auto mb-3 mx-2">
+							<label for="multisite_clients" class="input-group-text m-0">Clients</label>
 							<input class="form-number-input form-control" type="number" id="multisite_clients" 
-								name="multisite_clients:int" value="2" size="1" min="0" max="9" style="width:3rem" />
+								name="multisite_clients:int" value="2" size="1" min="0" max="9" style="flex:none;width:4rem" />
 						</div>
 					</div>
-					<small class="text-muted">
+					<small class="text-muted fg-2">
 						Note: The Multisite option is intended for testing and demonstration purposes.<br/>
 						Depending on the selected values and options, the creation of all 
 						clients of the multisite may take a while 
@@ -144,8 +138,8 @@
 		</div>
 
 		<div class="zmi-controls">
-			<button type="submit" name="btn" value="Add" class="btn btn-dark">Add</button>
-			<button type="submit" name="btn" value="Cancel" class="btn btn-primary">Cancel</button>
+			<button type="submit" name="btn" value="Add" class="btn btn-dark btn-solid theme-inverse">Add</button>
+			<button type="submit" name="btn" value="Cancel" class="btn btn-primary btn-solid theme-primary">Cancel</button>
 		</div>
 
 	</form>
@@ -225,11 +219,31 @@
 	body.zmi-manage_addzmsform form.card {
 		max-width: 60rem;
 		margin: auto;
+		padding: 3rem !important; /* .p-5 is smaller in Bootstrap 6 */
+	}
+	body.zmi-manage_addzmsform form.card h2 {
+		margin: 0 0 3rem;
+	}
+	body.zmi-manage_addzmsform .form-group.px-4 {
+		padding-inline: .25rem !important;
+	}
+	body.zmi-manage_addzmsform .form-check-input {
+		position: static;
+		margin: 0 .25rem 0 0;
 	}
 	body.zmi-manage_addzmsform .zmi-controls button {
 		min-width:6rem;
 	}
-	body.zmi-manage_addzmsform .btn-collapse a:not(.collapsed) i.fas.fa-caret-right:before {
+	/* Bootstrap 6 has no .btn-dark */
+	body.zmi-manage_addzmsform .zmi-controls button.btn-dark {
+		color:#fff;
+		background-color:#343a40;
+		border:1px solid #343a40;
+	}
+	body.zmi-manage_addzmsform .zmi-controls button.btn-dark:hover {
+		background-color:#23272b;
+	}
+	body.zmi-manage_addzmsform .btn-collapse a[aria-expanded="true"] i.fas.fa-caret-right:before {
 		content:"\f0d7" !important;
 	}
 /*-->*/

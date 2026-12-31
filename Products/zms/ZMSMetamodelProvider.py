@@ -164,3 +164,14 @@ class ZMSMetamodelProvider(
       self.updateRepositoryMetas(r)
       self.updateRepositoryModel(r)
       return id
+
+
+    def deleteRepository(self, id):
+      """Remove a local model definition that is missing from the repository."""
+      if id == '__metas__':
+        self.metas = []
+      elif id in self.getMetaobjIds():
+        self.delMetaobj(id)
+      else:
+        raise KeyError(id)
+      return id

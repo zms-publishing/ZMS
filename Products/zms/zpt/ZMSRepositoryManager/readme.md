@@ -83,7 +83,8 @@ This tab configures the Repository Manager settings.
 | **Working Mode** | Controls how code differences are colored: |
 |  | • **Import Mode** *(default)*: Shows changes in the filesystem compared to ZMS – use this to review what *would be imported* into the ZODB. |
 |  | • **Export Mode**: Shows changes in ZMS compared to the filesystem – use this to review what *would be exported* to the repository. |
-| **Ignore orphans** | When checked, files in the filesystem that have no corresponding reference in the ZODB model are ignored in the diff view. This prevents showing leftover or manually added files as differences. |
+| **Ignore orphans** | When checked, configuration models that exist on only one side (ZODB or repository) are hidden from the diff view and are not synchronized, even if submitted in a request. Modified models that exist on both sides remain visible, including their added or removed artefact files. |
+| **Allow Removal** | When unchecked, synchronization never removes a unilateral model from the side that is being updated. When checked and **Ignore orphans** is disabled, removal follows the synchronization direction: an import may remove a ZODB-only model, while an export may remove a repository-only model. |
 | **Ignore sys_conf** | When checked, the system configuration provider (`sys_conf`) is excluded from the diff comparison. |
 | **Save** | Persists the settings above. |
 
@@ -110,6 +111,8 @@ Use this workflow to persist the current ZODB configuration to disk so it can be
 5. The selected objects are serialized as Python class files and written to the configured filesystem path.
 6. Use the **Repository-Interaction** dropdown (if configured) or a terminal to run Git commands (`git add`, `git commit`, `git push`).
 
+For a ZODB-only model, export copies its complete model definition and artefacts into the repository. For a repository-only model, export only removes that repository model when **Ignore orphans** is disabled and **Allow Removal** is enabled.
+
 ### Importing Configuration from the Filesystem (Repository → ZODB)
 
 Use this workflow to load configuration changes from the filesystem (e.g. after a `git pull`) into the running ZMS instance.
@@ -120,6 +123,23 @@ Use this workflow to load configuration changes from the filesystem (e.g. after 
 4. Select the objects you want to import.
 5. Click **Import**.
 6. The selected configuration objects in the ZODB are updated from the filesystem data.
+
+For a repository-only model, import creates the model in ZODB. For a ZODB-only model, import only removes that local model when **Ignore orphans** is disabled and **Allow Removal** is enabled.
+
+### Synchronization Matrix for Unilateral Models
+
+A unilateral model exists on only one synchronization side. Models that exist on both sides continue to synchronize their changed definition and artefact files independently of the orphan settings.
+
+| Ignore orphans | Model location | Allow Removal | Import (Repository → ZODB) | Export (ZODB → Repository) |
+|---|---|---|---|---|
+| On | ZODB only | Off or On | Hidden; unchanged | Hidden; unchanged |
+| On | Repository only | Off or On | Hidden; unchanged | Hidden; unchanged |
+| Off | ZODB only | Off | Unchanged | Copied to repository |
+| Off | ZODB only | On | Removed from ZODB | Copied to repository |
+| Off | Repository only | Off | Imported into ZODB | Unchanged |
+| Off | Repository only | On | Imported into ZODB | Removed from repository |
+
+> **Safety rule:** **Ignore orphans** takes precedence. While enabled, unilateral models are neither displayed nor synchronized. **Allow Removal** only controls deletion; it does not prevent unilateral models from being copied to the other side.
 
 ### Tips
 

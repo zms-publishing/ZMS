@@ -1413,21 +1413,20 @@ body.zmi {
 
 	table#meta_overview.table th.meta-count {
 		width: 5rem;
+		text-align: center;
 		& button {
 			width: 4rem;
 		}
 	}
 	
 	table#meta_overview.table td.meta-count {
-		cursor: pointer;
 		text-align: center;
-
-		&.no-data {
+		padding:0.185rem .5rem !important;
+		button {
+			min-width: 3rem;
+			&.no-data {
 			cursor: not-allowed;
-		}
-		&:not(.no-data):hover {
-			background-color: #337ab7;
-			color: #fff;
+			}
 		}
 	}
 
@@ -4113,6 +4112,85 @@ body.zmi {
 							width: 2.75rem;
 						}
 					}
+				}
+			}
+		}
+	}
+}
+
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
+/* Dark mode styles                                   */
+/* HINT: Some contrasts of standard light view must   */
+/* be optimized for better readability in dark mode   */
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
+@media (prefers-color-scheme: dark) {
+	html {
+		filter: invert(.875) hue-rotate(180deg);
+		iframe {
+			/* Revoke filter for iframes */
+			filter: invert(1) hue-rotate(180deg) contrast(125%);
+		}
+		/* Contrast Tabs Nav */
+		body.zmi {
+			> header,
+			> header > a,
+			> header ul,
+			> header ul > li:before,
+			> header ul > li > a {
+				background:#b3c1c9 !important;
+				color:#0000008c !important;
+			}
+			nav .nav-tabs { 
+				border-bottom-color: #999;
+				.nav-link {
+					&.active {
+						border-color: #999 #999 white;
+						&:hover {
+							border-bottom-color: transparent;
+						}
+					}
+					&:focus, 
+					&:hover {
+						border-color: #bbb #bbb #999;
+					}
+				}
+			}
+			&.manage-menu {
+				background-color: #fff;
+				&.manage-menu {
+					& .zmi-sitemap li {
+						a, i {
+							color: #333;
+						}
+						&.active > a, 
+						> a:hover {
+							color: #000 !important;
+						}
+					}
+				}
+			}
+			.card.active {
+				border-color: rgb(0 0 0 / 40%);
+			}
+			.modal-backdrop.show {
+				opacity: .7 !important;
+				background-color: #b3c1c9 !important;
+			}
+			&.repository_manager_main .state {
+				filter: saturate(10);
+			}
+			/* Revoke filter for special image-previews */
+			.preview_on_hover::after,
+			.preview_on_hover .zmi-zoom-in,
+			#zmslightbox img,
+			#ZMSGraphic_extEdit_image img {
+				filter: invert(1) hue-rotate(180deg) contrast(125%) !important;
+				background-color: #222 !important;
+			}
+			#zmi-tab { 
+				img, video, [style*='background-image']:not(.preview_on_hover), 
+				pre.zmi-log, .zmi-traceback {
+					filter: invert(1) hue-rotate(180deg) contrast(125%);
 				}
 			}
 		}

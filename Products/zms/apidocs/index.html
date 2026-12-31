@@ -1064,6 +1064,16 @@
         
 
         
+            <div class="itemName"><code><a href="#minify" class="internal-link" title="zms.minify">minify</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#registerDirectory" class="internal-link" title="zms.registerDirectory">register<wbr></wbr>Directory</a></code>
             </div>
         
@@ -1652,6 +1662,11 @@
   </tr><tr class="function">
     
     <td>Function</td>
+    <td><code><a href="#minify" class="internal-link" title="zms.minify">minify</a></code></td>
+    <td>Pack the content of a JavaScript- or CSS-file: remove comments and dispensable whitespace. In JavaScript only code is packed. Literals (strings, templates, regular expressions) are kept as they are, because whitespace is significant there, e...</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
     <td><code><a href="#registerDirectory" class="internal-link" title="zms.registerDirectory">register<wbr></wbr>Directory</a></code></td>
     <td>Add a new directory to the registry.</td>
   </tr><tr class="function">
@@ -1692,7 +1707,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">create_session_storage_if_neccessary</span><span class="function-signature">(context)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L468">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L497">
       
       (source)
     </a>
@@ -1719,7 +1734,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getData</span><span class="function-signature">(cell)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L444">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L401">
       
       (source)
     </a>
@@ -1775,7 +1790,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">getText</span><span class="function-signature">(nodelist)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L452">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L409">
       
       (source)
     </a>
@@ -1819,6 +1834,33 @@
 </div><div class="basefunction">
   
   
+  <a name="zms.minify">
+    
+  </a>
+  <a name="minify">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span> <span class="py-defname">minify</span><span class="function-signature">(fn, fc)</span>:
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L416">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#minify" title="zms.minify">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Pack the content of a JavaScript- or CSS-file: remove comments and dispensable whitespace. In JavaScript only code is packed. Literals (strings, templates, regular expressions) are kept as they are, because whitespace is significant there, e.g. the blank in the selector <tt class="rst-docutils rst-literal"><span class="pre">':not(.a)</span> .b'</tt>.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">fn:</span><tt class="rst-docutils rst-literal">str</tt></td><td class="fieldArgDesc">the filename (decides on the rules by its extension)</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">fc:</span><tt class="rst-docutils rst-literal">str</tt></td><td class="fieldArgDesc">the file content</td></tr><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><tt class="rst-docutils rst-literal">str</tt></td><td class="fieldArgDesc">the packed content</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
   <a name="zms.registerDirectory">
     
   </a>
@@ -1856,7 +1898,7 @@
     
     
     <span class="py-keyword">def</span> <span class="py-defname">translate_path</span><span class="function-signature">(s)</span>:
-    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L459">
+    <a class="sourceLink" href="https://github.com/zms-publishing/ZMS/tree/main/Products/zms/__init__.py#L488">
       
       (source)
     </a>

@@ -120,6 +120,11 @@ class ZMSRepositoryManager(
       return getattr(self, 'ignore_orphans', True)
 
 
+    def get_allow_removal(self):
+      """Return whether unilateral models may be removed during synchronization."""
+      return getattr(self, 'allow_removal', getattr(self, 'allow_removal_on_import', False))
+
+
     def get_conf_basepath(self, id=''):
       """
       Return the actual repository basepath from ZMS configuration
@@ -181,34 +186,52 @@ class ZMSRepositoryManager(
 
 
     def commitChanges(self, ids):
-      """Export: Commit ZODB to repository."""
+      """Export selected ZODB models to the repository."""
       standard.writeLog(self,"[commitChanges]: ids=%s"%str(ids))
       standard.triggerEvent(self,'beforeCommitRepositoryEvt')
       success = []
       failure = []
+      remote_filesets = {}
+      remote_repositories = {}
       providers = repositoryutil.get_providers(self)
       for provider_id in list(set([x.split(':')[0] for x in ids])):
         provider = [x for x in providers if x.id == provider_id][0]
         basepath = self.get_conf_basepath(provider.id)
         for id in list(set([x.split(':')[1] for x in ids if x.split(':')[0]==provider_id])):
           try:
-            # Read local-files from provider.
             files = repositoryutil.get_modelfileset_from_zodb(self, provider, [id])
-            # Recreate folder.
-            if os.path.exists(basepath):
-              for name in os.listdir(basepath):
-                filepath = os.path.join(basepath, name)
-                if os.path.isdir(filepath) and name == id:
-                  standard.writeLog(self,"[commitChanges]: clear dir %s"%filepath)
-                  dir = [os.path.join(filepath, x) for x in os.listdir(filepath)]
-                  [_fileutil.remove(x) for x in dir if os.path.isfile(x)]
-                elif os.path.isfile(filepath) and name == '%s.py'%id:
+            if provider_id not in remote_repositories:
+              remote_repositories[provider_id] = self.get_models_from_disk(provider)
+              remote_filesets[provider_id] = self.get_modelfileset_from_disk(provider)
+            local_exists = bool(files)
+            remote_exists = id in remote_repositories[provider_id]
+            if local_exists != remote_exists and self.get_ignore_orphans():
+              continue
+            if not local_exists:
+              if not remote_exists or not self.get_allow_removal():
+                continue
+              old_files = [
+                filename for filename, metadata in remote_filesets[provider_id].items()
+                if metadata.get('id') == id
+              ]
+              for filename in old_files:
+                filepath = os.path.join(basepath, filename)
+                if os.path.isfile(filepath):
                   standard.writeLog(self,"[commitChanges]: remove file %s"%filepath)
                   _fileutil.remove(filepath)
-            # Clear folders.
-            dir = list(set([os.path.join(basepath,x[:x.rfind(os.path.sep)]) for x in files if x.split('.') and len(x.split('.')) > 1 and x.split('.')[-2].endswith('__')]))
-            dir = [x for x in dir if x.split(os.path.sep)[-1] in [y.split(':')[-1] for y in ids]]
-            [[os.remove(z) for z in [os.path.join(x,y) for y in os.listdir(x)] if os.path.isfile(z)] for x in dir if os.path.isdir(x)]
+              for folder, _, _ in os.walk(basepath, topdown=False):
+                if folder != basepath and not os.listdir(folder):
+                  os.rmdir(folder)
+              success.append(id)
+              continue
+            old_files = [
+              filename for filename, metadata in remote_filesets[provider_id].items()
+              if metadata.get('id') == id
+            ]
+            for filename in old_files:
+              filepath = os.path.join(basepath, filename)
+              if os.path.isfile(filepath):
+                _fileutil.remove(filepath)
             # Write files.
             for file in files:
               filepath = os.path.join(basepath,file)
@@ -243,12 +266,14 @@ class ZMSRepositoryManager(
       Import: Update ZODB from repository.
         - If override is False, only update if there are changes in the repository compared to ZODB (highlighted filesystem changes)
         - If override is True, update regardless of changes (highlighted ZMS changes)
+        - If removal is enabled, selected local models missing from the repository are deleted
       """
       standard.writeLog(self,"[updateChanges]: ids=%s"%str(ids))
       standard.triggerEvent(self,'beforeUpdateRepositoryEvt')
       success = []
       failure = []
       repositories = {}
+      local_repositories = {}
       providers = repositoryutil.get_providers(self)
       for i in ids:
         # Initialize.
@@ -258,11 +283,20 @@ class ZMSRepositoryManager(
         # Read repositories for provider.
         if provider_id not in repositories:
           repositories[provider_id] = self.get_models_from_disk(provider)
+          local_repositories[provider_id] = provider.provideRepository(None)
         repository = repositories[provider_id]
-        # Update.
+        # Update or remove a repository object that no longer exists on disk.
         try:
-          r = repository[id]
-          provider.updateRepository(r)
+          local_exists = id in local_repositories[provider_id]
+          remote_exists = id in repository
+          if local_exists != remote_exists and self.get_ignore_orphans():
+            continue
+          if not remote_exists:
+            if not local_exists or not self.get_allow_removal():
+              continue
+            provider.deleteRepository(id)
+          else:
+            provider.updateRepository(repository[id])
           success.append(id)
         except:
           standard.writeError(self,"[updateChanges]: can't %s"%id)
@@ -276,7 +310,7 @@ class ZMSRepositoryManager(
       """ 
       Manage changes in the ZMS repository.
 
-        - For 'save': Save current settings (ignore orphans, update direction) and return with confirmation message.
+        - For 'save': Save current settings (ignore orphans, allow removal, update direction) and return with confirmation message.
         - For 'commit': Commit changes from ZODB to repository and return with success/failure messages.
         - For 'override'/'update': Update ZODB from repository (with or without override) and return with success/failure messages.
         - Redirect to manage_main with appropriate messages in query parameters.
@@ -297,6 +331,7 @@ class ZMSRepositoryManager(
       
       if btn == 'save':
         self.ignore_orphans = REQUEST.get('ignore_orphans','')!=''
+        self.allow_removal = REQUEST.get('allow_removal','')!=''
         self.setConfProperty('ZMS.conf.ignore.sys_conf',REQUEST.get('ignore_sys_conf',0))
         self.setConfProperty('ZMS.conf.path',REQUEST.get('basepath',''))
         self.update_direction = REQUEST.get('update_direction','Loading')

@@ -1,0 +1,57 @@
+<!-- LgWebgraphviz.standard_html -->
+
+<style>
+/*<--*/
+#graphviz_controls {
+    margin-bottom:2em;
+}
+#graphviz_svg_div {
+    border:1px solid #CCC;
+    padding:1em;
+}
+#graphviz_data {
+    display:none;
+    width:100%;
+    min-height:400px;
+    font-family:Courier;
+    background:#EFEFEF;
+    border:1px solid #CCC;
+}
+/*-->*/
+</style>
+<tal:block tal:define="
+	zmscontext options/zmscontext;
+	zmi python:request['URL'].find('/manage')>0;
+	elements python:zmscontext.attr('viz_elements');
+	dummy0 python:request.set('depth',request.get('depth',2));
+	dummy0 python:request.set('viz',request.get('viz',elements[0]));">
+<form tal:omit-tag="not:zmi" tal:condition="elements">
+	<script type="text/javascript" tal:attributes="src python:'%s/%s.viz.js'%(zmscontext.metaobj_manager.absolute_url(),zmscontext.meta_id)"></script>
+	<script type="text/javascript" tal:attributes="src python:'%s/%s.script.js'%(zmscontext.metaobj_manager.absolute_url(),zmscontext.meta_id)"></script>
+	<div id="graphviz_controls" class="form-inline">
+		<div class="form-group">
+			<label for="depth">Depth</label>
+			<select name="depth" class="form-control mx-3" onchange="this.form.submit()" title="Depth">
+				<option tal:repeat="i python:range(10)" tal:attributes="value python:i+1; selected python:['','selected'][int(request['depth'])==i+1]" tal:content="python:i+1">the depth</option>
+			</select>
+		</div><!-- .form-group -->
+		<div class="form-group">
+			<label for="depth">Element</label>
+			<select name="viz" class="form-control mx-3" onchange="this.form.submit()" title="Element">
+				<option tal:repeat="i elements" tal:attributes="value python:i; selected python:['','selected'][request['viz']==i]" tal:content="python:i">the element</option>
+			</select>
+		</div><!-- .form-group -->
+		<div class="btn-group" role="group">
+			<button type="button" class="btn btn-secondary" title="Zoom in"><i class="fa fa-search-plus"></i></button>
+			<button type="button" class="btn btn-secondary" title="Zoom out"><i class="fa fa-search-minus"></i></button>
+			<button type="button" class="btn btn-secondary" title="Reset"><i class="fa fa-undo"></i></button>
+			<button type="button" class="btn btn-secondary" title="Download" tal:attributes="data-id zmscontext/id"><i class="fa fa-download"></i></button>
+			<button type="button" class="btn btn-secondary" title="Source"><i class="fa fa-code"></i></button>
+		</div>
+	</div>
+	<textarea id="graphviz_data" tal:content="python:zmscontext.attr('viz_data')"></textarea>
+	<div id="graphviz_svg_div"></div>
+</form>
+</tal:block>
+
+<!-- /LgWebgraphviz.standard_html -->

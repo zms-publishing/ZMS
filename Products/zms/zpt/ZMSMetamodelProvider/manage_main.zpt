@@ -655,16 +655,20 @@
 						</span>
 					</span>
 				</td>
-				<td id="meta-count-id" class="meta-count no-data" 
-					data-modal-title="Meta-Object Count Details"
-					onclick="$ZMI.iframe('manage_analyze',{id:$(this).attr('data-id'),lang:getZMILang(),filter:$(this).attr('data-path_filter'),limit:500},{iframe:true,height:'600',id:'modal-meta-count',title:$(this).attr('data-modal-title')});return false" 
-					tal:attributes="
-						id python:'meta-count-%s'%(metaObj['id']);
-						data-id python:metaObj['id'];
-						data-path_filter python:here.getHome().absolute_url_path();
-						data-modal-title python:'Meta-Object Count Details | %s'%(request.get('lang',here.getPrimaryLanguage())) ;
-						title python:'Click for content analysis of \042%s\042. Please, apply carefully!'%metaObj['id']">
-					<span>&ndash;</span>
+				<td id="meta-count-id" class="meta-count">
+					<button type="button" class="meta-count btn btn-secondary btn-sm"
+						tal:condition="python:metaObj['type'] not in ['ZMSLibrary']"
+						data-modal-title="Meta-Object Count Details"
+						onclick="$ZMI.iframe('manage_analyze',{id:$(this).attr('data-id'),lang:getZMILang(),filter:$(this).attr('data-path_filter'),limit:500},{iframe:true,height:'600',id:'modal-meta-count',title:$(this).attr('data-modal-title')});return false" 
+						tal:attributes="
+							id python:'meta-count-%s'%(metaObj['id']);
+							data-metaobj-type python:metaObj['type'];
+							data-id python:metaObj['id'];
+							data-path_filter python:here.getHome().absolute_url_path();
+							data-modal-title python:'Meta-Object Count Details | %s'%(request.get('lang',here.getPrimaryLanguage())) ;
+							title python:'Click for content analysis of \042%s\042. Please, apply carefully!'%metaObj['id']">
+						<span>&ndash;</span>
+					</button>
 				</td>
 			</tr>
 		</tal:block>
@@ -710,7 +714,8 @@
 					$('#meta-count-' + id)
 						.addClass('no-data')
 						.removeAttr('onclick')
-						.attr('title','No data available');
+						.attr('title','No object instances available')
+						.attr('disabled', 'disabled');
 				}
 			}
 			$(e).html('Count');

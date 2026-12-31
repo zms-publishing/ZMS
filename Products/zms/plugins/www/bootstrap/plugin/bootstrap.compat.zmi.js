@@ -146,6 +146,48 @@
 		$(this).closest('.modal').modal('hide');
 	});
 
+	// Editor windows appended to body are inert behind a native modal dialog.
+	window.zmiAttachEditorDialog = function(editor, popup, backdrop, fullscreenPopup) {
+		var dialog = editor.closest('dialog.zmi-compat-dialog[open]');
+		if (!dialog || !popup) {
+			return null;
+		}
+		var elements = [backdrop, popup].filter(function(el) { return !!el; });
+		var saved = elements.map(function(el) {
+			return {
+				element: el, parent: el.parentNode, next: el.nextSibling,
+				translate: el.style.translate, width: el.style.width, height: el.style.height
+			};
+		});
+		elements.forEach(function(el) { dialog.appendChild(el); });
+		function position() {
+			var rect = dialog.getBoundingClientRect();
+			elements.forEach(function(el) {
+				el.style.translate = -rect.left + 'px ' + -rect.top + 'px';
+				if (el === backdrop || fullscreenPopup) {
+					el.style.width = '100vw';
+					el.style.height = '100vh';
+				}
+			});
+		}
+		position();
+		window.addEventListener('resize', position);
+		window.addEventListener('scroll', position, true);
+		return function() {
+			window.removeEventListener('resize', position);
+			window.removeEventListener('scroll', position, true);
+			saved.forEach(function(item) {
+				var el = item.element;
+				el.style.translate = item.translate;
+				el.style.width = item.width;
+				el.style.height = item.height;
+				if (el.parentNode && item.parent) {
+					item.parent.insertBefore(el, item.next && item.next.parentNode === item.parent ? item.next : null);
+				}
+			});
+		};
+	};
+
 	// Dropdowns: Bootstrap 6 has "menus" with other markup and closing rules.
 	// ZMS relies on those of Bootstrap 4, e.g. to hold back the opening click
 	// until a menu is loaded, so they are provided here.
@@ -231,6 +273,30 @@
 		if (!$(e.target).closest('.dropdown-menu input, .dropdown-menu textarea, .dropdown form').length) {
 			closeDropdowns();
 		}
+	});
+
+	$(document).on('keydown', TOGGLE + ', .dropdown-menu', function(e) {
+		if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') ||
+				$(e.target).is('input, textarea, select')) {
+			return;
+		}
+		var $parent = $(this).parent();
+		var $toggle = $parent.children(TOGGLE).first();
+		if (!$toggle.length || $toggle.is(':disabled, .disabled')) {
+			return;
+		}
+		e.preventDefault();
+		e.stopPropagation();
+		if (!$parent.hasClass('show')) {
+			closeDropdowns();
+			toggleDropdown($toggle[0], true);
+			$toggle.trigger('focus');
+			return;
+		}
+		var $items = $parent.find('.dropdown-menu .dropdown-item:not(.disabled):not(:disabled):visible');
+		var index = $items.index(e.target);
+		index = e.key === 'ArrowUp' ? Math.max(0, index - 1) : Math.min($items.length - 1, index + 1);
+		$items.eq(index).trigger('focus');
 	});
 
 	$(document).on('keydown', function(e) {

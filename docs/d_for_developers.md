@@ -32,6 +32,44 @@ Set the system property `ZMS.debug = True` in your ZMS instance to activate:
 
 > **Note:** Tests import Zope/OFS modules. A fully installed Zope environment is required — `pytest` alone without Zope will fail.
 
+### Bootstrap compatibility in the management UI
+
+ZMS supports the Zope management UI's Bootstrap 4.6 with jQuery 3.5.1 and
+Bootstrap 6 with jQuery 4.1. By default, ZMS follows the Bootstrap version
+provided by Zope. For testing, set the ZMS system property `zmi.bootstrap` to
+`4` or `6`; an empty value restores automatic detection. Both versions' Zope
+resources must be installed before switching between them. Bootstrap 6 support
+currently targets the Zope branch's Bootstrap 6.0.0 alpha.
+
+In Bootstrap 6 mode, ZMS loads a generated Bootstrap 4 compatibility stylesheet
+for existing ZMS markup, followed by ZMS-specific adjustments. After changing
+Zope's Bootstrap resources, regenerate it from a Zope environment with:
+
+```console
+python scripts/build_bootstrap_compat_css.py
+```
+
+Keep manual adjustments in `zmi.compat.bs6.css`, not the generated
+`zmi.compat.bs4.css`. The compatibility layer covers the ZMS management UI;
+custom add-ons, third-party editors and public themes still need individual
+testing.
+
+The optional browser regressions use Playwright and a **disposable** ZMS
+instance containing the default management pages and content model. Install
+Playwright and its Chromium browser separately, then run:
+
+```console
+ZMS_UI_TEST_BASE=http://127.0.0.1:8096/myzms/content \
+ZMS_UI_TEST_CREDENTIALS=/path/to/credentials \
+python -m pytest -q tests/test_zmi_bootstrap_ui.py
+```
+
+The credentials file contains `username:password`. Run the tests once with
+`zmi.bootstrap=4` and once with `zmi.bootstrap=6`. They use the instance's
+current mode and do not change it; unset the property afterward to return to
+automatic detection. The tests are skipped when the environment variables
+are absent.
+
 ---
 
 ### 1.1 Visual Studio Code Setup

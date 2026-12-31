@@ -11,17 +11,21 @@ function pluginLanguage() {
  */
 function zmiAutocomplete(s, o) {
 	pluginAutocomplete(s,function() {
-		try {
-			var prev_el = $(s).autocomplete(o).prev()[0];
-			if ( $(prev_el).attr('class')!='input-group-prepend' ) {
-				$(s).autocomplete(o).before('<div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-search"></i></span></div>');
-				$(s).closest('.col-sm-10,td,.col-sm-9.col-md-10').wrapInner('<div class="input-group"></div>');
+		$(s).each(function() {
+			var $input = $(this);
+			var options = $.extend({}, o);
+			var meta = document.querySelector('meta[name="zmi_bootstrap"]');
+			var $dialog = $input.closest('.modal-dialog');
+			if (meta && meta.content === '6' && $dialog.length && !options.appendTo) {
+				options.appendTo = $dialog[0];
+				options.forceFixPosition = true;
 			}
-		} catch (error) {
-			console.error(error);
-			$(s).autocomplete(o).before('<div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-search"></i></span></div>');
-			$(s).closest('.col-sm-10,td,.col-sm-9.col-md-10').wrapInner('<div class="input-group"></div>');
-		}
+			$input.autocomplete(options);
+			if (!$input.prev().is('.input-group-prepend')) {
+				$input.before('<div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-search"></i></span></div>');
+				$input.closest('.col-sm-10,td,.col-sm-9.col-md-10').wrapInner('<div class="input-group"></div>');
+			}
+		});
 	});
 }
 

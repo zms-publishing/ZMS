@@ -37,6 +37,11 @@
 	font-style: inherit;
 }
 
+/* Restore Chromium's draggable hint after the Bootstrap 4 class reset. */
+.zmi-select.zmi-sortable [draggable="true"] {
+	-webkit-user-drag: element;
+}
+
 /* Bootstrap 6 does not add .show to the active tab pane */
 .tab-content > .tab-pane.fade.active {
 	opacity: 1;

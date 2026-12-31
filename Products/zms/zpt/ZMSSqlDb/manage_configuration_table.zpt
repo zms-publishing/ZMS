@@ -19,7 +19,7 @@
 			</label>
 			<div class="col-sm-10">
 				<div class="form-row align-items-center">
-					<div class="col-sm-8 form-inline text-left text-nowrap">
+					<div class="col-sm-6 form-inline text-left text-nowrap">
 						<input class="form-control form-control-sm col-6" type="text" name="label" tal:attributes="value python:table.get('label','');title python:here.getZMILangStr('ATTR_DISPLAY')" />
 						<select class="form-control form-control-sm col-6" name="type" tal:attributes="title python:here.getZMILangStr('ATTR_TYPE')">
 							<tal:block tal:repeat="type python:['','table','intersection','hidden']"
@@ -27,9 +27,9 @@
 							</tal:block>
 						</select>
 					</div>
-					<div class="col-sm-4 form-group my-3 my-md-0 p-0 controls save">
-						<button type="submit" name="btn" class="btn btn-primary btn-sm" value="BTN_SAVE" tal:content="python:here.getZMILangStr('BTN_SAVE')">Save</button>
-						<button type="submit" name="btn" class="btn btn-secondary btn-sm" value="BTN_CLOSE" tal:content="python:here.getZMILangStr('BTN_CLOSE')">Close</button>
+					<div class="col-sm-6 form-group my-3 my-md-0 p-0 pr-1 controls save">
+						<button type="submit" name="btn" class="btn btn-primary" value="BTN_SAVE" tal:content="python:here.getZMILangStr('BTN_SAVE')">Save</button>
+						<button type="submit" name="btn" class="btn btn-secondary" value="BTN_CLOSE" tal:content="python:here.getZMILangStr('BTN_CLOSE')">Close</button>
 					</div><!-- .controls -->
 				</div>
 			</div>

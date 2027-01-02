@@ -32,6 +32,30 @@ Set the system property `ZMS.debug = True` in your ZMS instance to activate:
 
 > **Note:** Tests import Zope/OFS modules. A fully installed Zope environment is required — `pytest` alone without Zope will fail.
 
+### Bootstrap compatibility in the management UI
+
+The ZMS management UI uses Bootstrap 6 with jQuery 4.1 and does not support a
+Bootstrap 4 mode. ZMS loads `zmi.theme.bs4.css` before `zmi.core.css`. This
+stylesheet restores legacy markup and layout behavior and maps Bootstrap 6
+design tokens and component details to Bootstrap 4.6 values. `zmi.core.css`
+remains last so ZMS-specific styles can fine-tune the result. The compatibility
+theme covers the ZMS management UI; custom add-ons, third-party editors and
+public themes still need individual testing.
+
+The optional browser regressions use Playwright and a **disposable** ZMS
+instance containing the default management pages and content model. Install
+Playwright and its Chromium browser separately, then run:
+
+```console
+ZMS_UI_TEST_BASE=http://127.0.0.1:8096/myzms/content \
+ZMS_UI_TEST_CREDENTIALS=/path/to/credentials \
+python -m pytest -q tests/test_zmi_bootstrap_ui.py
+```
+
+The credentials file contains `username:password`. The tests use the instance's
+Bootstrap 6 management UI and are skipped when the environment variables are
+absent.
+
 ---
 
 ### 1.1 Visual Studio Code Setup

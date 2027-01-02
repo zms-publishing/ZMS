@@ -39,6 +39,42 @@ function zmiRichtextInit(id) {
 	$("textarea#editor_"+id).val($("textarea#"+id).val());
 	tinymce.init({
 		selector: "textarea#editor_"+id,
+		setup: function(editor) {
+			if (typeof zmiAttachEditorDialog !== 'function') {
+				return;
+			}
+			var dialogs = new WeakMap();
+			editor.on('OpenWindow', function(event) {
+				var popup = event.win.getEl();
+				var restore = zmiAttachEditorDialog(
+					editor.getElement(),
+					popup,
+					document.querySelector('body > .mce-reset.mce-fade'),
+					false
+				);
+				if (restore) {
+					var onKeydown = function(e) {
+						if (e.key === 'Escape' && !e.defaultPrevented) {
+							e.preventDefault();
+							e.stopPropagation();
+							event.win.close();
+						}
+					};
+					popup.addEventListener('keydown', onKeydown);
+					dialogs.set(event.win, function() {
+						popup.removeEventListener('keydown', onKeydown);
+						restore();
+					});
+				}
+			});
+			editor.on('CloseWindow', function(event) {
+				var restore = dialogs.get(event.win);
+				if (restore) {
+					restore();
+					dialogs.delete(event.win);
+				}
+			});
+		},
 		content_css:"<tal:block tal:content="python:here.getConfProperty('plugin.rte.tinymce.config.contentsCss','').split(',')">the content-css</tal:block>",
 		plugins: [
 			"searchreplace visualblocks code fullscreen",

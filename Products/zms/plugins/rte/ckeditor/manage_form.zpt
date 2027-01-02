@@ -78,7 +78,40 @@ function loadCkeditor(id, opt) {
     CKEDITOR.remove(instance);
     instance.destroy();
   }
-  CKEDITOR.replace(id, opt);
+  var editor = CKEDITOR.replace(id, opt);
+  if (typeof zmiAttachEditorDialog === 'function') {
+    var dialogs = new WeakMap();
+    editor.on('dialogShow', function(event) {
+      var popup = event.data.getElement().$;
+      var restore = zmiAttachEditorDialog(
+        document.getElementById(id),
+        popup,
+        document.querySelector('.cke_dialog_background_cover'),
+        true
+      );
+      if (restore) {
+        var onKeydown = function(e) {
+          if (e.key === 'Escape' && !e.defaultPrevented) {
+            e.preventDefault();
+            e.stopPropagation();
+            event.data.hide();
+          }
+        };
+        popup.addEventListener('keydown', onKeydown);
+        dialogs.set(event.data, function() {
+          popup.removeEventListener('keydown', onKeydown);
+          restore();
+        });
+      }
+    });
+    editor.on('dialogHide', function(event) {
+      var restore = dialogs.get(event.data);
+      if (restore) {
+        restore();
+        dialogs.delete(event.data);
+      }
+    });
+  }
 }
 
 function zmiRichtextResize(id) {

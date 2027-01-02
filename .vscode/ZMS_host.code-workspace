@@ -8,14 +8,14 @@
 			"name": "ZMS6 Dev Instance",
 			"path": "/home/zope/instance/zms6_dev"
 		},
-		// {
-		// 	"name": "Zope 6",
-		// 	"path": "/home/zope/src/zopefoundation/Zope"
-		// },
-		// {
-		// 	"name": "site-packages",
-		// 	"path": "/home/zope/vpy313/lib/python3.13/site-packages"
-		// },
+		{
+			"name": "Zope 6",
+			"path": "/home/zope/src/zopefoundation/Zope"
+		},
+		{
+			"name": "ZCatalog",
+			"path": "/home/zope/src/zopefoundation/Products.ZCatalog"
+		},
 		// {
 		// 	"name": "Zope-WebDAV Access",
 		// 	"uri": "webdav://admin:admin@localhost:8091/"
@@ -105,6 +105,34 @@
 				"serverReadyAction": {
 					"pattern": "Serving on http://127.0.0.1:8080",
 					"uriFormat": "http://127.0.0.1:8080/manage_main",
+					"action": "openExternally"
+				}
+			},
+			{
+				"name": "ZMS6-BS6",
+				"request": "launch",
+				"type": "debugpy",
+				"python": "/home/zope/vpy313/bin/python3",
+				"program": "/home/zope/vpy313/bin/runwsgi",
+				"justMyCode": false,
+				"console": "integratedTerminal",
+				"args": [
+					"--debug",
+					"--verbose",
+					"/home/zope/instance/ZMS6_bs6/etc/zope.ini",
+					"debug-mode=on"
+				],
+				"env": {
+					"PYTHONUNBUFFERED": "1",
+					"CONFIG_FILE": "/home/zope/instance/ZMS6_bs6/etc/zope.ini",
+					"INSTANCE_HOME": "/home/zope/instance/ZMS6_bs6",
+					"CLIENT_HOME": "/home/zope/instance/ZMS6_bs6",
+					"PYTHON": "/home/zope/vpy313/bin/python",
+					"SOFTWARE_HOME": "/home/zope/vpy313/bin/"
+				},
+				"serverReadyAction": {
+					"pattern": "Serving on http://127.0.0.1:8096",
+					"uriFormat": "http://127.0.0.1:8096/manage_main",
 					"action": "openExternally"
 				}
 			}

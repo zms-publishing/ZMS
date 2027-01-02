@@ -232,19 +232,27 @@ def getINSTANCE_HOME():
 
 security.declarePublic('zmi_paths')
 def zmi_paths(context):
+  """
+  Return the CSS/JS libraries of the ZMS GUI.
+
+  The ZMS management UI uses Bootstrap 6 with the Bootstrap 4-compatible theme.
+
+  @return: Dictionary with C{bootstrap} ('6'), C{css_paths} and C{js_paths}.
+  @rtype: C{dict}
+  """
   from zmi.styles.subscriber import prepend_authentication_path
-  # The ZMS GUI depends on Bootstrap 4 and jQuery 3, so it must not follow
-  # the library versions of Zope's own ZMI (css_paths/js_paths).
-  css_paths = (
-    '/++resource++zmi/bootstrap-4.6.0/bootstrap.min.css',
+  css_paths = [
+    '/++resource++zmi/bootstrap-6.0.0/bootstrap.min.css',
     '/++resource++zmi/fontawesome-free-5.15.2/css/all.css',
-  )
+    '/++resource++zms_/bootstrap/zmi.theme.bs4.css',
+  ]
   js_paths = (
-    '/++resource++zmi/jquery-3.5.1.min.js',
-    '/++resource++zmi/bootstrap-4.6.0/bootstrap.bundle.min.js',
+    '/++resource++zmi/jquery-4.1.0.min.js',
+    '/++resource++zmi/bootstrap-6.0.0/bootstrap.bundle.min.js',
     '/++resource++zmi/ace.ajax.org/ace.js',
   )
   return {
+    'bootstrap': '6',
     'css_paths': [prepend_authentication_path(context, x) for x in css_paths],
     'js_paths': [prepend_authentication_path(context, x) for x in js_paths],
   }

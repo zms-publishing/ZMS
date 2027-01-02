@@ -43,6 +43,7 @@
 
 a {
 	color: #08c;
+	text-decoration: none;
 }
 
 .btn-secondary {
@@ -349,6 +350,7 @@ body.zmi {
 		margin-right: 0.5em;
 		color: silver;
 		font-size: 1rem;
+		line-height: 1;
 	}
 
 	@media (max-width: 768px) {
@@ -396,6 +398,9 @@ body.zmi {
 	/* TAB NAVIGATION */
 	/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
 
+	nav#tabs .nav-tabs {
+		padding-left: 0 !important;
+	}
 	nav#tabs .nav-tabs .nav-item:first-child {
 		margin-left: 1rem;
 	}
@@ -499,7 +504,7 @@ body.zmi {
 	}
 
 	#zmi-tab nav#subTab ul {
-		margin: 0 0 -1.35px 1.25rem;
+		margin: 0 0 -1px 1.25rem;
 		overflow: hidden;
 		white-space: nowrap;
 		border: none;
@@ -1149,24 +1154,23 @@ body.zmi {
 		.btn.split-right.dropdown-toggle {
 			border-color: rgba(0, 0, 0, 0.1);
 			border-left: 1px rgba(0, 0, 0, 0.05) solid;
+			 i {
+				display: inline !important;
+				line-height: 1.5;
+			}
+		}
+		.dropdown-menu {
+			border-top-left-radius: 0;
+			i {
+				width: 1.5rem;
+				color: #818ea2;
+				font-size: 16px;
+			}
+			.dropdown-item {
+				padding: 0.25rem 1rem;
+			}
 		}
 
-		.btn.split-right.dropdown-toggle i {
-			display: inline !important;
-		}
-
-		.zmi-action .dropdown-item {
-			padding: 0.25rem 1rem;
-		}
-
-		.dropdown-menu i {
-			width: 1.5rem;
-		}
-
-		i {
-			color: #818ea2;
-			font-size: 16px;
-		}
 
 		.split-left i {
 			color: black;
@@ -1321,7 +1325,7 @@ body.zmi {
 
 	table.table th.meta-sort,
 	table.table td.meta-sort {
-		width: 5rem;
+		width: 6rem;
 	}
 
 	table.table#langs th.lang-id,
@@ -1607,18 +1611,19 @@ body.zmi {
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+		a {
+			text-decoration: none;
+		}
+		&:last-child a {
+			color: #212529;
+		}
+		&:hover a,
+		&:hover:last-child a {
+			color: #999fa5;
+			text-decoration: none;
+		}
 	}
 
-	.breadcrumb li.breadcrumb-item:hover a,
-	.breadcrumb li.breadcrumb-item:hover:last-child a {
-		color: #999fa5;
-		text-decoration: none;
-	}
-
-	.breadcrumb li.breadcrumb-item:last-child a {
-		color: #212529;
-		text-decoration: none;
-	}
 
 	.breadcrumb-item + .breadcrumb-item::before {
 		padding-right: 0.25rem;
@@ -1895,8 +1900,8 @@ body.zmi {
 			}
 
 			&[x-placement="left-start"] {
-				top: 1.93rem !important;
-				left: 3.1rem !important;
+				top: 1.8rem !important;
+				left: 3.5rem !important;
 			}
 
 			&[x-placement="bottom-start"] {
@@ -1930,7 +1935,7 @@ body.zmi {
 	@media all and (min-width: 767px) and (max-width: 1199px) {
 		.zmi-action {
 			.dropdown-menu[x-placement="left-start"] {
-				left: 5.1rem !important;
+				left: 5.05rem !important;
 			}
 
 			.dropdown-menu[x-placement="top-start"],
@@ -2154,13 +2159,15 @@ body.zmi {
 		padding-left: 0;
 		padding-right: 0;
 		margin-left: 0.75rem;
-	}
-
-	&.config nav#tabs li.nav-item[data-action="manage_main"] a {
-		min-width: 0;
-		width: auto;
-		padding-left: 0.5rem;
-		padding-right: 0.5rem;
+		a {
+			min-width: 0;
+			width: auto;
+			padding-left: 0.5rem;
+			padding-right: 0.5rem;
+			i {
+				line-height: var(--bs-body-line-height);
+			}
+		}
 	}
 
 	table.table-sm td .meta-sort {
@@ -2719,8 +2726,8 @@ body.zmi {
 
 	@media (max-width: 767px) {
 		div#zmiIframeAddDialog,
-		div#zmiIframeAddDialog > div.modal-dialog,
-		div#zmiIframeAddDialog > div.modal-dialog > div.modal-content {
+		div#zmiIframeAddDialog > .modal-dialog,
+		div#zmiIframeAddDialog > .modal-dialog > .modal-content {
 			width: 100vw !important;
 			max-width: 100vw;
 			min-height: 100vh;

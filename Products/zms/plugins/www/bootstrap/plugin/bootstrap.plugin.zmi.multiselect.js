@@ -14,7 +14,9 @@ ZMI.prototype.multiselect = function(context) {
 				$("option[data-value='"+data_value+"']",$select).prop({selected:"selected",value:val});
 				c++;
 			});
-			// sortable(".zmi-select.zmi-sortable", "reload");
+			if ($container[0].isSortable) {
+				sortable($container[0], "enable");
+			}
 		}
 		var refreshDropdown = function($select,$dropdown) {
 			if ($select.attr('data-autocomplete-add')=="false" 
@@ -106,15 +108,17 @@ ZMI.prototype.multiselect = function(context) {
 			var v = $(this).attr('data-value');
 			$("a.dropdown-item[data-value='"+v+"']",$dropdown).click();
 		});
-		pluginSortable(".zmi-select.zmi-sortable",function() {
-			sortable(".zmi-select.zmi-sortable",{
-				forcePlaceholderSize: true,
-				placeholderClass: 'btn btn-light sortable-placeholder',
+		if ($container.hasClass('zmi-sortable')) {
+			pluginSortable($container, function() {
+				sortable($container[0], {
+					forcePlaceholderSize: true,
+					placeholderClass: 'btn btn-light sortable-placeholder',
+				});
+				$container.on('sortupdate', function() {
+					refreshContainer($container);
+				});
 			});
-			$(".zmi-select.zmi-sortable").bind('sortupdate', function() {
-				refreshContainer($container);
-			});
-		});
+		}
 
 		// +++++++++++++++++++++++++++
 		// Menufilter: Object-List

@@ -1853,6 +1853,8 @@ class ZMSSqlDb(zmscustom.ZMSCustom):
       @return: Primary-key value of the inserted row.
       @rtype: object
       """
+      if update_intersections:
+        self.recordSet_CheckIntersections(tablename, values)
       standard.triggerEvent(self.getParentNode(), '%s%sBeforeInsert'%(self.id, tablename.capitalize()))
       REQUEST = self.REQUEST
       auth_user = REQUEST.get('AUTHENTICATED_USER')
@@ -1976,6 +1978,8 @@ class ZMSSqlDb(zmscustom.ZMSCustom):
       @return: Primary-key value of the updated row.
       @rtype: object
       """
+      if update_intersections:
+        self.recordSet_CheckIntersections(tablename, values)
       standard.triggerEvent(self.getParentNode(), '%s%sBeforeUpdate'%(self.id, tablename.capitalize()))
       REQUEST = self.REQUEST
       auth_user = REQUEST.get('AUTHENTICATED_USER')
@@ -2078,6 +2082,33 @@ class ZMSSqlDb(zmscustom.ZMSCustom):
       # Return with row-id.
       standard.triggerEvent(self.getParentNode(), '%s%sAfterUpdate'%(self.id, tablename.capitalize()))
       return rowid
+
+
+    def recordSet_CheckIntersections(self, tablename, values={}):
+      """
+      Reject incomplete combinations of multimultiselect columns.
+
+      Each submitted value joins one key per foreign table with C{'|'}. A blank
+      key would be written as C{NULL}. Called before anything is written, so the
+      existing record and its combinations stay unchanged. Foreign tables with
+      the model property C{nullable} may be left blank.
+
+      @param tablename: Name of the SQL table.
+      @type tablename: str
+      @param values: Submitted column values.
+      @type values: dict
+      @raise zExceptions.BadRequest: If a combination has a blank key.
+      """
+      for tablecol in self.getEntity(tablename)['columns']:
+        stereotype = tablecol.get('multimultiselect')
+        if stereotype:
+          items = stereotype.get('tables', [])
+          for v in standard.nvl(values.get(tablecol['id']), []):
+            keys = v.split('|')
+            for i, item in enumerate(items):
+              if not item.get('nullable') and not ''.join(keys[i:i+1]).strip():
+                label = '%s: %s'%(tablecol.get('label', tablecol['id']), item.get('label') or item['fk'])
+                raise zExceptions.BadRequest(self.getZMILangStr('MSG_REQUIRED').replace('%s', label))
 
 
     def recordSet_UpdateIntersections(self, tablename, rowid, values={}):

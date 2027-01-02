@@ -142,6 +142,28 @@ class StandardTest(unittest.TestCase):
         # Verify it contains typical site-packages indicators
         self.assertTrue('site-packages' in result or 'dist-packages' in result)
 
+    @patch('zmi.styles.subscriber.prepend_authentication_path', side_effect=lambda context, path: path)
+    def test_zmi_paths_always_uses_bootstrap_6_with_bs4_theme(self, _):
+        context = Mock()
+        context.getConfProperty.return_value = '4'
+
+        paths = standard.zmi_paths(context)
+
+        self.assertEqual(paths, {
+            'bootstrap': '6',
+            'css_paths': [
+                '/++resource++zmi/bootstrap-6.0.0/bootstrap.min.css',
+                '/++resource++zmi/fontawesome-free-5.15.2/css/all.css',
+                '/++resource++zms_/bootstrap/zmi.theme.bs4.css',
+            ],
+            'js_paths': [
+                '/++resource++zmi/jquery-4.1.0.min.js',
+                '/++resource++zmi/bootstrap-6.0.0/bootstrap.bundle.min.js',
+                '/++resource++zmi/ace.ajax.org/ace.js',
+            ],
+        })
+        context.getConfProperty.assert_not_called()
+
     def test_localfs_permission_without_context_is_valueerror(self):
         with self.assertRaises(ValueError):
             standard._localfs_permitted(None, '/not/configured', 'read')
@@ -172,19 +194,3 @@ class StandardTest(unittest.TestCase):
             standard._localfs_permitted(context, '/deployment/file.txt', 'read'))
         with self.assertRaises(zExceptions.Forbidden):
             standard._localfs_permitted(context, '/zodb/file.txt', 'read')
-
-    def test_zmi_paths_follow_bootstrap_version(self):
-        for prop, zope_bootstrap, expected, jquery in (
-                ('', '4.6.0', '4', 'jquery-3.5.1'),
-                ('', '6.0.0', '6', 'jquery-4.1.0'),
-                ('4', '6.0.0', '4', 'jquery-3.5.1'),
-                ('6', '4.6.0', '6', 'jquery-4.1.0'),
-        ):
-            context = Mock(REQUEST=None)
-            context.getConfProperty.return_value = prop
-            zope_js = ['/++resource++zmi/bootstrap-%s/bootstrap.bundle.min.js' % zope_bootstrap]
-            with patch('zmi.styles.subscriber.js_paths', return_value=zope_js):
-                paths = standard.zmi_paths(context)
-            self.assertEqual(paths['bootstrap'], expected)
-            self.assertIn(jquery, paths['js_paths'][0])
-

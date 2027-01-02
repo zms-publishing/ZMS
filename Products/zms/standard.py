@@ -235,35 +235,24 @@ def zmi_paths(context):
   """
   Return the CSS/JS libraries of the ZMS GUI.
 
-  The Bootstrap version follows Zope's own ZMI. The configuration property
-  C{zmi.bootstrap} ('4' or '6') overrides this.
+  The ZMS management UI uses Bootstrap 6 with the Bootstrap 4-compatible theme.
 
-  @return: Dictionary with C{bootstrap} ('4' or '6'), C{css_paths} and C{js_paths}.
+  @return: Dictionary with C{bootstrap} ('6'), C{css_paths} and C{js_paths}.
   @rtype: C{dict}
   """
-  from zmi.styles.subscriber import js_paths as zope_js_paths
   from zmi.styles.subscriber import prepend_authentication_path
-  version = str(context.getConfProperty('zmi.bootstrap', ''))
-  if version not in ('4', '6'):
-    version = '6' if any('/bootstrap-6' in x for x in zope_js_paths(context)) else '4'
-  # Bootstrap 4 does not run with jQuery 4, so both are switched together.
-  bootstrap, jquery = {'4': ('4.6.0', '3.5.1'), '6': ('6.0.0', '4.1.0')}[version]
   css_paths = [
-    '/++resource++zmi/bootstrap-%s/bootstrap.min.css' % bootstrap,
+    '/++resource++zmi/bootstrap-6.0.0/bootstrap.min.css',
     '/++resource++zmi/fontawesome-free-5.15.2/css/all.css',
+    '/++resource++zms_/bootstrap/zmi.theme.bs4.css',
   ]
-  if version == '6':
-    css_paths += [
-      '/++resource++zms_/bootstrap/zmi.compat.bs4.css',
-      '/++resource++zms_/bootstrap/zmi.compat.bs6.css',
-    ]
   js_paths = (
-    '/++resource++zmi/jquery-%s.min.js' % jquery,
-    '/++resource++zmi/bootstrap-%s/bootstrap.bundle.min.js' % bootstrap,
+    '/++resource++zmi/jquery-4.1.0.min.js',
+    '/++resource++zmi/bootstrap-6.0.0/bootstrap.bundle.min.js',
     '/++resource++zmi/ace.ajax.org/ace.js',
   )
   return {
-    'bootstrap': version,
+    'bootstrap': '6',
     'css_paths': [prepend_authentication_path(context, x) for x in css_paths],
     'js_paths': [prepend_authentication_path(context, x) for x in js_paths],
   }

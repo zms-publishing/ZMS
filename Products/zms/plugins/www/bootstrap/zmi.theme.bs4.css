@@ -1,0 +1,1494 @@
+/**
+ * Bootstrap 4.6 visual tokens for ZMS management pages using Bootstrap 6.
+ * Loaded after structural compatibility and before zmi.core.css.
+ */
+body.zmi {
+	--bs-fg-body: #212529;
+	--bs-fg-3: #6c757d;
+	--bs-bg-body: #fff;
+	--bs-border-color: #dee2e6;
+	--bs-border-color-translucent: rgba(0, 0, 0, 0.125);
+	--bs-radius-5: 0.25rem;
+	--link-decoration: none;
+
+	.form-control,
+	.form-select,
+	.input-group-text,
+	.custom-file-label {
+		--bs-control-border-color: #ced4da;
+		border-color: #ced4da;
+		border-radius: 0.25rem;
+	}
+
+	.btn-sm,
+	.form-control-sm,
+	.form-select-sm {
+		border-radius: 0.2rem;
+	}
+
+	.card {
+		--bs-card-border-radius: 0.25rem;
+		--bs-card-border-color: rgba(0, 0, 0, 0.125);
+		border-radius: 0.25rem;
+	}
+
+	.btn {
+		/* ZMS core supplies any icon margins; Bootstrap 6's default gap is extra. */
+		--bs-btn-gap: 0;
+		border-radius: 0.25rem;
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+		user-select: none;
+		transition: all 0.25s ease-in-out;
+
+		&:not([class*="btn-"]) {
+			background-color: none;
+			border-color: none;
+		}
+		&.btn-primary {
+			color: #fff;
+			background-color: #337ab7;
+			border-color: #2e6da4;
+		}
+
+		&.btn-danger {
+			border-color: #dc3545;
+			background-color: #dc3545;
+			color: #fff;
+		}
+		&.btn-warning {
+			border-color: #ffc107;
+			background-color: #ffc107;
+			color: #212529;
+		}
+		&.btn-light {
+			border-color: #f8f9fa;
+			background-color: #f8f9fa;
+			color: #212529;
+		}
+		&.btn-dark {
+			border-color: #343a40;
+			background-color: #343a40;
+			color: #fff;
+		}
+		&.btn-info {
+			border-color: #17a2b8;
+			background-color: #17a2b8;
+			color: #fff;
+		}
+		&.btn-success {
+			border-color: #28a745;
+			background-color: #28a745;
+			color: #fff;
+		}
+
+		&.btn-secondary:hover {
+			color: #fff;
+			background-color: #6c757d;
+			border-color: #6c757d;
+		}
+	}
+	.input-group-append {
+		&.btn, 
+		.btn:first-child{
+			border-start-start-radius: 0;
+			border-end-start-radius: 0;
+		}
+	}
+
+}
+
+
+
+
+body.zmi dialog.zmi-compat-dialog > .modal-content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	pointer-events: auto;
+	background-color: #fff;
+	background-clip: padding-box;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 0.3rem;
+	outline: 0;
+}
+
+body.zmi dialog.zmi-compat-dialog .modal-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 1rem;
+	border-bottom: 1px solid #dee2e6;
+	border-top-left-radius: calc(0.3rem - 1px);
+	border-top-right-radius: calc(0.3rem - 1px);
+}
+
+body.zmi dialog.zmi-compat-dialog .modal-header .close {
+	padding: 1rem;
+	margin: -1rem -1rem -1rem auto;
+}
+
+body.zmi dialog.zmi-compat-dialog .modal-title {
+	margin-bottom: 0;
+	font-size: 1.25rem;
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+body.zmi dialog.zmi-compat-dialog .modal-body {
+	position: relative;
+	flex: 1 1 auto;
+	padding: 1rem;
+}
+
+body.zmi dialog.zmi-compat-dialog .modal-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 0.75rem;
+	border-top: 1px solid #dee2e6;
+	border-bottom-right-radius: calc(0.3rem - 1px);
+	border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+body.zmi dialog.zmi-compat-dialog .modal-footer > * {
+	margin: 0.25rem;
+}
+
+body.zmi dialog.zmi-compat-dialog .close {
+	float: right;
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1;
+	color: #000;
+	text-shadow: 0 1px 0 #fff;
+	opacity: 0.5;
+}
+
+body.zmi dialog.zmi-compat-dialog .close:hover,
+body.zmi dialog.zmi-compat-dialog .close:focus {
+	color: #000;
+	text-decoration: none;
+	opacity: 0.75;
+}
+
+body.zmi dialog.zmi-compat-dialog button.close {
+	padding: 0;
+	background-color: transparent;
+	border: 0;
+	appearance: none;
+}
+
+body.zmi .table {
+	--bs-table-border-color: #dee2e6;
+}
+
+body.zmi .btn > i {
+	color: inherit;
+}
+
+body.zmi .collapse {
+	--bs-transition-collapse-property: block-size;
+	--bs-transition-collapse-duration: 0.35s;
+	--bs-transition-collapse-timing: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.zmi .collapse.show {
+		animation: none !important;
+	}
+}
+body.zmi .alert {
+	position:relative;
+	padding:.75rem 1.25rem;
+	margin-bottom:1rem;
+	border:1px solid transparent;
+	border-radius:.25rem;
+	display: block;
+
+	.alert-heading{
+		color:inherit
+	}
+	.alert-link {
+		font-weight:700;
+	}
+	&.alert-primary {
+		color:#004085;
+		background-color:#cce5ff;
+		border-color:#b8daff;
+		hr {
+			border-top-color:#9fcdff;
+		}
+		.alert-link{
+			color:#002752;
+		}
+	}
+	&.alert-secondary {
+		color:#383d41;
+		background-color:#e2e3e5;
+		border-color:#d6d8db;
+		hr {
+			border-top-color:#c8cbcf;
+		}
+		.alert-link{
+			color:#202326;
+		}
+	}
+	&.alert-success{
+		color:#155724;
+		background-color:#d4edda;
+		border-color:#c3e6cb;
+		hr {
+			border-top-color:#b1dfbb;
+		}
+		.alert-link{
+			color:#0b2e13;
+		}
+	}
+	&.alert-info{
+		color:#0c5460;
+		background-color:#d1ecf1;
+		border-color:#bee5eb;
+		hr {
+			border-top-color:#abdde5;
+		}
+		.alert-link{
+			color:#062c33;
+		}
+	}
+	&.alert-warning{
+		color:#856404;
+		background-color:#fff3cd;
+		border-color:#ffeeba;
+		hr {
+			border-top-color:#ffe8a1;
+		}
+		.alert-link{
+			color:#533f03;
+		}
+	}
+	&.alert-danger{
+		color:#721c24;
+		background-color:#f8d7da;
+		border-color:#f5c6cb;
+		hr {
+			border-top-color:#f1b0b7;
+		}
+		.alert-link{
+			color:#491217;
+		}
+	}
+	.close {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 2;
+		width: auto;
+		height: auto;
+		margin: 0;
+		padding: .75rem 1.25rem;
+		font-family: Arial, sans-serif;
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1;
+		color: #000;
+		text-shadow: 0 1px 0 #fff;
+		background: transparent;
+		border: 0;
+		opacity: .5;
+		text-decoration: none;
+		cursor: pointer;
+		user-select: none;
+		-webkit-user-select: none; /* Safari */
+		&:hover {
+			color: #000;
+			text-decoration: none;
+			opacity: .75;
+		}
+		&:focus {
+			color: #000;
+			text-decoration: none;
+			opacity: 1;
+		}
+	}
+}
+
+
+/**
+ * ZMS-specific adjustments for Bootstrap 6 and its JavaScript behavior.
+ */
+
+/* Keep ZMS navigation rows expanded when Bootstrap 6 omits .show. */
+.navbar-collapse.collapse:not(.show) {
+	block-size: auto;
+	overflow: visible;
+}
+
+/* Clip only while opening, not to cut off menus of open sections */
+.collapse.show {
+	overflow: visible;
+	animation: zmi-collapse-clip .35s;
+}
+
+@keyframes zmi-collapse-clip {
+	from, to { overflow-y: clip; }
+}
+
+/* Restore Bootstrap 4 defaults used by ZMS's existing navbar markup. */
+.navbar-nav {
+	padding-left: 0;
+	margin-bottom: 0;
+	list-style: none;
+	gap: 0;
+}
+
+.navbar-expand {
+	flex-flow: row nowrap;
+	min-height: 0;
+}
+
+.navbar-expand .navbar-nav {
+	flex-direction: row;
+}
+
+.navbar-nav .dropdown-menu {
+	position: static;
+	float: none;
+}
+
+.navbar-expand .navbar-nav .dropdown-menu {
+	position: absolute;
+}
+
+.navbar-expand .nav-link {
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	padding-right: 0.5rem;
+	padding-left: 0.5rem;
+}
+
+.navbar-expand .navbar-collapse {
+	display: flex !important;
+	flex-basis: auto;
+}
+
+.navbar-expand .navbar-toggler {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.navbar-expand-md {
+		flex-flow: row nowrap;
+		min-height: 0;
+	}
+
+	.navbar-expand-md .navbar-nav {
+		flex-direction: row;
+	}
+
+	.navbar-expand-md .navbar-nav .dropdown-menu {
+		position: absolute;
+	}
+
+	.navbar-expand-md .nav-link {
+		padding-top: 0.5rem;
+		padding-bottom: 0.5rem;
+		padding-right: 0.5rem;
+		padding-left: 0.5rem;
+	}
+
+	.navbar-expand-md .navbar-collapse {
+		display: flex !important;
+		flex-basis: auto;
+	}
+
+	.navbar-expand-md .navbar-toggler {
+		display: none;
+	}
+}
+
+/* Restore the Bootstrap 4 flex grid used throughout ZMS management forms. */
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	margin-right: -15px;
+	margin-left: -15px;
+}
+
+.form-group {
+	display: block;
+	margin-bottom: 1rem;
+}
+
+.form-group.row {
+	display: flex;
+}
+
+/* Restore the Bootstrap 4 inline-form layout used by the ZMSIndex toolbar. */
+.form-inline {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: center;
+}
+
+.form-inline .form-check {
+	width: 100%;
+}
+
+@media (min-width: 576px) {
+	.form-inline label {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 0;
+	}
+
+	.form-inline .form-group {
+		display: flex;
+		flex: 0 0 auto;
+		flex-flow: row wrap;
+		align-items: center;
+		margin-bottom: 0;
+	}
+
+	.form-inline .form-control {
+		display: inline-block;
+		width: auto;
+		vertical-align: middle;
+	}
+
+	.form-inline .form-control-plaintext {
+		display: inline-block;
+	}
+
+	.form-inline .custom-select,
+	.form-inline .input-group {
+		width: auto;
+	}
+
+	.form-inline .form-check {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		padding-left: 0;
+	}
+
+	.form-inline .form-check-input {
+		position: relative;
+		flex-shrink: 0;
+		margin-top: 0;
+		margin-right: 0.25rem;
+		margin-left: 0;
+	}
+
+	.form-inline .custom-control {
+		align-items: center;
+		justify-content: center;
+	}
+
+	.form-inline .custom-control-label {
+		margin-bottom: 0;
+	}
+}
+
+tr.form-group {
+	display: table-row;
+}
+
+td.form-group {
+	display: table-cell;
+}
+
+.form-control {
+	display: block;
+	width: 100%;
+	height: calc(1.5em + 0.75rem + 2px);
+	min-height: 0;
+	padding: 0.375rem 0.75rem;
+	border: 1px solid #ced4da;
+	border-radius: 0.25rem;
+}
+
+textarea.form-control {
+	height: auto;
+}
+
+/* Bootstrap 6 no longer carries the Bootstrap 4 custom-file component. */
+.custom-file {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+	height: calc(1.5em + 0.75rem + 2px);
+	margin-bottom: 0;
+}
+
+.custom-file-input {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	height: calc(1.5em + 0.75rem + 2px);
+	margin: 0;
+	opacity: 0;
+}
+
+.custom-file-label {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	z-index: 1;
+	height: calc(1.5em + 0.75rem + 2px);
+	padding: 0.375rem 0.75rem;
+	line-height: 1.5;
+	color: #495057;
+	background-color: #fff;
+	border: 1px solid #ced4da;
+	border-radius: 0.25rem;
+}
+
+.custom-file-label::after {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 3;
+	display: block;
+	height: calc(1.5em + 0.75rem);
+	padding: 0.375rem 0.75rem;
+	line-height: 1.5;
+	color: #495057;
+	content: "Browse";
+	background-color: #e9ecef;
+	border-left: inherit;
+	border-radius: 0 0.25rem 0.25rem 0;
+}
+
+/* Restore Bootstrap 4 sizing and joined edges for existing controls. */
+.btn {
+	display: inline-block;
+	min-height: 0;
+	border-radius: 0.25rem;
+}
+
+.btn > input[type="checkbox"],
+.btn > input[type="radio"] {
+	display: inline-block;
+}
+
+.btn-group {
+	position: relative;
+	display: inline-flex;
+	vertical-align: middle;
+}
+
+.btn-group > .btn,
+.btn-group > .btn-group {
+	position: relative;
+	flex: 0 1 auto;
+}
+
+.btn-group > .btn:not(:first-child),
+.btn-group > .btn-group:not(:first-child) {
+	margin-left: -1px;
+}
+
+.btn-group > .btn:not(:last-child):not(.dropdown-toggle),
+.btn-group > .btn-group:not(:last-child) > .btn {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.btn-group > .btn:not(:first-child),
+.btn-group > .btn-group:not(:first-child) > .btn {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.input-group-prepend,
+.input-group-append {
+	display: flex;
+}
+
+.input-group-prepend {
+	margin-right: -1px;
+}
+
+.input-group-append {
+	margin-left: -1px;
+}
+
+.input-group-text {
+	border-radius: 0.25rem;
+}
+
+.input-group > .form-control:not(:first-child),
+.input-group > .custom-select:not(:first-child) {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.input-group > .form-control:not(:last-child),
+.input-group > .custom-select:not(:last-child) {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.input-group-prepend > .input-group-text {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.input-group-append > .input-group-text {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.table > :not(caption) > * > * {
+	padding: 0.75rem;
+}
+
+.table-sm > :not(caption) > * > * {
+	padding: 0.3rem;
+}
+
+.col,
+.col-2,
+.col-3,
+.col-6,
+.col-8,
+.col-9,
+.col-10,
+.col-12,
+.col-sm,
+.col-sm-1,
+.col-sm-2,
+.col-sm-3,
+.col-sm-4,
+.col-sm-5,
+.col-sm-6,
+.col-sm-7,
+.col-sm-8,
+.col-sm-9,
+.col-sm-10,
+.col-sm-11,
+.col-sm-12,
+.col-md,
+.col-md-1,
+.col-md-2,
+.col-md-3,
+.col-md-4,
+.col-md-5,
+.col-md-6,
+.col-md-7,
+.col-md-8,
+.col-md-9,
+.col-md-10,
+.col-md-11,
+.col-md-12,
+.col-lg,
+.col-lg-1,
+.col-lg-2,
+.col-lg-3,
+.col-lg-4,
+.col-lg-5,
+.col-lg-6,
+.col-lg-7,
+.col-lg-8,
+.col-lg-9,
+.col-lg-10,
+.col-lg-11,
+.col-lg-12,
+.col-xl-6 {
+	position: relative;
+	width: 100%;
+	padding-right: 15px;
+	padding-left: 15px;
+}
+
+.col {
+	flex-basis: 0;
+	flex-grow: 1;
+	max-width: 100%;
+}
+
+.col-2 {
+	flex: 0 0 16.666667%;
+	max-width: 16.666667%;
+}
+
+.col-3 {
+	flex: 0 0 25%;
+	max-width: 25%;
+}
+
+.col-6 {
+	flex: 0 0 50%;
+	max-width: 50%;
+}
+
+.col-8 {
+	flex: 0 0 66.666667%;
+	max-width: 66.666667%;
+}
+
+.col-9 {
+	flex: 0 0 75%;
+	max-width: 75%;
+}
+
+.col-10 {
+	flex: 0 0 83.333333%;
+	max-width: 83.333333%;
+}
+
+.col-12 {
+	flex: 0 0 100%;
+	max-width: 100%;
+}
+
+@media (min-width: 576px) {
+	.col-sm {
+		flex-basis: 0;
+		flex-grow: 1;
+		max-width: 100%;
+	}
+
+	.col-sm-1 {
+		flex: 0 0 8.333333%;
+		max-width: 8.333333%;
+	}
+
+	.col-sm-2 {
+		flex: 0 0 16.666667%;
+		max-width: 16.666667%;
+	}
+
+	.col-sm-3 {
+		flex: 0 0 25%;
+		max-width: 25%;
+	}
+
+	.col-sm-4 {
+		flex: 0 0 33.333333%;
+		max-width: 33.333333%;
+	}
+
+	.col-sm-5 {
+		flex: 0 0 41.666667%;
+		max-width: 41.666667%;
+	}
+
+	.col-sm-6 {
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+
+	.col-sm-7 {
+		flex: 0 0 58.333333%;
+		max-width: 58.333333%;
+	}
+
+	.col-sm-8 {
+		flex: 0 0 66.666667%;
+		max-width: 66.666667%;
+	}
+
+	.col-sm-9 {
+		flex: 0 0 75%;
+		max-width: 75%;
+	}
+
+	.col-sm-10 {
+		flex: 0 0 83.333333%;
+		max-width: 83.333333%;
+	}
+
+	.col-sm-11 {
+		flex: 0 0 91.666667%;
+		max-width: 91.666667%;
+	}
+
+	.col-sm-12 {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+
+	.offset-sm-2 {
+		margin-left: 16.666667%;
+	}
+
+	.offset-sm-3 {
+		margin-left: 25%;
+	}
+}
+
+@media (min-width: 768px) {
+	.col-md {
+		flex-basis: 0;
+		flex-grow: 1;
+		max-width: 100%;
+	}
+
+	.col-md-1 {
+		flex: 0 0 8.333333%;
+		max-width: 8.333333%;
+	}
+
+	.col-md-2 {
+		flex: 0 0 16.666667%;
+		max-width: 16.666667%;
+	}
+
+	.col-md-3 {
+		flex: 0 0 25%;
+		max-width: 25%;
+	}
+
+	.col-md-4 {
+		flex: 0 0 33.333333%;
+		max-width: 33.333333%;
+	}
+
+	.col-md-5 {
+		flex: 0 0 41.666667%;
+		max-width: 41.666667%;
+	}
+
+	.col-md-6 {
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+
+	.col-md-7 {
+		flex: 0 0 58.333333%;
+		max-width: 58.333333%;
+	}
+
+	.col-md-8 {
+		flex: 0 0 66.666667%;
+		max-width: 66.666667%;
+	}
+
+	.col-md-9 {
+		flex: 0 0 75%;
+		max-width: 75%;
+	}
+
+	.col-md-10 {
+		flex: 0 0 83.333333%;
+		max-width: 83.333333%;
+	}
+
+	.col-md-11 {
+		flex: 0 0 91.666667%;
+		max-width: 91.666667%;
+	}
+
+	.col-md-12 {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+}
+
+@media (min-width: 992px) {
+	.col-lg {
+		flex-basis: 0;
+		flex-grow: 1;
+		max-width: 100%;
+	}
+
+	.col-lg-1 {
+		flex: 0 0 8.333333%;
+		max-width: 8.333333%;
+	}
+
+	.col-lg-2 {
+		flex: 0 0 16.666667%;
+		max-width: 16.666667%;
+	}
+
+	.col-lg-3 {
+		flex: 0 0 25%;
+		max-width: 25%;
+	}
+
+	.col-lg-4 {
+		flex: 0 0 33.333333%;
+		max-width: 33.333333%;
+	}
+
+	.col-lg-5 {
+		flex: 0 0 41.666667%;
+		max-width: 41.666667%;
+	}
+
+	.col-lg-6 {
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+
+	.col-lg-7 {
+		flex: 0 0 58.333333%;
+		max-width: 58.333333%;
+	}
+
+	.col-lg-8 {
+		flex: 0 0 66.666667%;
+		max-width: 66.666667%;
+	}
+
+	.col-lg-9 {
+		flex: 0 0 75%;
+		max-width: 75%;
+	}
+
+	.col-lg-10 {
+		flex: 0 0 83.333333%;
+		max-width: 83.333333%;
+	}
+
+	.col-lg-11 {
+		flex: 0 0 91.666667%;
+		max-width: 91.666667%;
+	}
+
+	.col-lg-12 {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+}
+
+@media (min-width: 1200px) {
+	.col-xl-6 {
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+}
+
+/* Preserve Bootstrap 4 spacing utilities still present in ZMS templates. */
+.m-0 {
+	margin: 0 !important;
+}
+
+.m-1 {
+	margin: 0.25rem !important;
+}
+
+.m-2 {
+	margin: 0.5rem !important;
+}
+
+.m-3 {
+	margin: 1rem !important;
+}
+
+.p-0 {
+	padding: 0 !important;
+}
+
+.p-1 {
+	padding: 0.25rem !important;
+}
+
+.p-2 {
+	padding: 0.5rem !important;
+}
+
+.p-3 {
+	padding: 1rem !important;
+}
+
+.p-4 {
+	padding: 1.5rem !important;
+}
+
+.p-5 {
+	padding: 3rem !important;
+}
+
+.ml-0,
+.mx-0 {
+	margin-left: 0 !important;
+}
+
+.ml-1,
+.mx-1 {
+	margin-left: 0.25rem !important;
+}
+
+.ml-2,
+.mx-2 {
+	margin-left: 0.5rem !important;
+}
+
+.ml-3,
+.mx-3 {
+	margin-left: 1rem !important;
+}
+
+.ml-4 {
+	margin-left: 1.5rem !important;
+}
+
+.ml-auto,
+.mx-auto {
+	margin-left: auto !important;
+}
+
+.mr-0,
+.mx-0 {
+	margin-right: 0 !important;
+}
+
+.mr-1,
+.mx-1 {
+	margin-right: 0.25rem !important;
+}
+
+.mr-2,
+.mx-2 {
+	margin-right: 0.5rem !important;
+}
+
+.mr-3,
+.mx-3 {
+	margin-right: 1rem !important;
+}
+
+.mr-auto,
+.mx-auto {
+	margin-right: auto !important;
+}
+
+.mt-0,
+.my-0 {
+	margin-top: 0 !important;
+}
+
+.mt-1 {
+	margin-top: 0.25rem !important;
+}
+
+.mt-2,
+.my-2 {
+	margin-top: 0.5rem !important;
+}
+
+.mt-3,
+.my-3 {
+	margin-top: 1rem !important;
+}
+
+.mt-4,
+.my-4 {
+	margin-top: 1.5rem !important;
+}
+
+.mt-5,
+.my-5 {
+	margin-top: 3rem !important;
+}
+
+.mb-0,
+.my-0 {
+	margin-bottom: 0 !important;
+}
+
+.mb-1 {
+	margin-bottom: 0.25rem !important;
+}
+
+.mb-2,
+.my-2 {
+	margin-bottom: 0.5rem !important;
+}
+
+.mb-3,
+.my-3 {
+	margin-bottom: 1rem !important;
+}
+
+.mb-4,
+.my-4 {
+	margin-bottom: 1.5rem !important;
+}
+
+.mb-5,
+.my-5 {
+	margin-bottom: 3rem !important;
+}
+
+.pl-0,
+.px-0 {
+	padding-left: 0 !important;
+}
+
+.pl-1,
+.px-1 {
+	padding-left: 0.25rem !important;
+}
+
+.pl-2,
+.px-2 {
+	padding-left: 0.5rem !important;
+}
+
+.pl-3,
+.px-3 {
+	padding-left: 1rem !important;
+}
+
+.pl-4,
+.px-4 {
+	padding-left: 1.5rem !important;
+}
+
+.pl-5 {
+	padding-left: 3rem !important;
+}
+
+.pr-0,
+.px-0 {
+	padding-right: 0 !important;
+}
+
+.pr-1,
+.px-1 {
+	padding-right: 0.25rem !important;
+}
+
+.pr-2,
+.px-2 {
+	padding-right: 0.5rem !important;
+}
+
+.pr-3,
+.px-3 {
+	padding-right: 1rem !important;
+}
+
+.pr-4,
+.px-4 {
+	padding-right: 1.5rem !important;
+}
+
+.pr-5 {
+	padding-right: 3rem !important;
+}
+
+.pt-0,
+.py-0 {
+	padding-top: 0 !important;
+}
+
+.pt-1 {
+	padding-top: 0.25rem !important;
+}
+
+.pt-2,
+.py-2 {
+	padding-top: 0.5rem !important;
+}
+
+.pt-3,
+.py-3 {
+	padding-top: 1rem !important;
+}
+
+.pt-4,
+.py-4 {
+	padding-top: 1.5rem !important;
+}
+
+.pt-5 {
+	padding-top: 3rem !important;
+}
+
+.pb-0,
+.py-0 {
+	padding-bottom: 0 !important;
+}
+
+.pb-1 {
+	padding-bottom: 0.25rem !important;
+}
+
+.pb-2,
+.py-2 {
+	padding-bottom: 0.5rem !important;
+}
+
+.pb-3,
+.py-3 {
+	padding-bottom: 1rem !important;
+}
+
+.pb-4,
+.py-4 {
+	padding-bottom: 1.5rem !important;
+}
+
+@media (min-width: 576px) {
+	.ml-sm-auto {
+		margin-left: auto !important;
+	}
+
+	.mt-sm-3 {
+		margin-top: 1rem !important;
+	}
+
+	.pl-sm-0 {
+		padding-left: 0 !important;
+	}
+
+	.pr-sm-0 {
+		padding-right: 0 !important;
+	}
+}
+
+@media (min-width: 768px) {
+	.my-md-0 {
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+	}
+}
+
+@media (min-width: 992px) {
+	.pl-lg-5 {
+		padding-left: 3rem !important;
+	}
+}
+
+.float-left {
+	float: left !important;
+}
+
+.float-right {
+	float: right !important;
+}
+
+.text-left {
+	text-align: left !important;
+}
+
+.text-right {
+	text-align: right !important;
+}
+
+/* Bootstrap 6 no longer styles the Bootstrap 4 dropdown markup used by ZMS. */
+.dropdown,
+.dropleft,
+.dropright,
+.dropup {
+	position: relative;
+}
+
+.dropdown-toggle::after {
+	display: inline-block;
+	margin-left: 0.255em;
+	vertical-align: 0.255em;
+	content: "";
+	border-top: 0.3em solid;
+	border-right: 0.3em solid transparent;
+	border-bottom: 0;
+	border-left: 0.3em solid transparent;
+}
+
+.dropup .dropdown-toggle::after {
+	border-top: 0;
+	border-bottom: 0.3em solid;
+}
+
+.dropright .dropdown-toggle::after {
+	vertical-align: 0;
+	border-top: 0.3em solid transparent;
+	border-right: 0;
+	border-bottom: 0.3em solid transparent;
+	border-left: 0.3em solid;
+}
+
+.dropleft .dropdown-toggle::before {
+	display: inline-block;
+	margin-right: 0.255em;
+	vertical-align: 0.255em;
+	content: "";
+	border-top: 0.3em solid transparent;
+	border-right: 0.3em solid;
+	border-bottom: 0.3em solid transparent;
+}
+
+.dropleft .dropdown-toggle::after {
+	display: none;
+}
+
+.dropdown-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 1000;
+	min-width: 10rem;
+	padding: 0.5rem 0;
+	margin: 0.125rem 0 0;
+	color: #212529;
+	text-align: left;
+	list-style: none;
+	background-color: #fff;
+	background-clip: padding-box;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 0.25rem;
+}
+
+.dropdown-menu-right {
+	right: 0;
+	left: auto;
+}
+
+.dropdown-menu:not(.show) {
+	display: none;
+}
+
+.dropdown-menu.show {
+	display: block;
+}
+
+.dropdown-item {
+	display: block;
+	width: 100%;
+	padding: 0.25rem 1.5rem;
+	clear: both;
+	font-weight: 400;
+	color: #212529;
+	text-align: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+	background-color: transparent;
+	border: 0;
+}
+
+.dropdown-item:focus,
+.dropdown-item:hover {
+	color: #16181b;
+	text-decoration: none;
+	background-color: #e9ecef;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+	color: #fff;
+	text-decoration: none;
+	background-color: #007bff;
+}
+
+.dropdown-item.disabled,
+.dropdown-item:disabled {
+	color: #adb5bd;
+	pointer-events: none;
+	background-color: transparent;
+}
+
+.dropdown-divider {
+	height: 0;
+	margin: 0.5rem 0;
+	overflow: hidden;
+	border-top: 1px solid #e9ecef;
+}
+
+.dropdown-header {
+	display: block;
+	padding: 0.5rem 1.5rem;
+	margin-bottom: 0;
+	font-size: 0.875rem;
+	color: #6c757d;
+	white-space: nowrap;
+}
+
+/* Bootstrap 4's breadcrumb padding is part of the ZMS management header. */
+.breadcrumb {
+	padding: 0.75rem 1rem;
+}
+
+/* Preserve the element defaults expected by ZMS management templates. */
+:where(legend) {
+	float: none;
+}
+
+:where(ol, ul) {
+	padding-inline-start: 40px;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+	color: inherit;
+	font-family: inherit;
+	font-style: inherit;
+}
+
+/* Preserve Chromium's draggable hint for sortable multiselect items. */
+.zmi-select.zmi-sortable [draggable="true"] {
+	-webkit-user-drag: element;
+}
+
+/* Bootstrap 6 does not add .show to the active tab pane */
+.tab-content > .tab-pane.fade.active {
+	opacity: 1;
+}
+
+/* Keep Bootstrap 6's card-body flex and missing offset utilities from
+   changing the layouts of existing ZMS management forms. */
+body.zmi .card-body:not(.d-flex) {
+	display: block;
+}
+
+body.zmi .card-header:not(.d-flex) {
+	display: block;
+}
+
+/* Dialogs converted from .modal-markup by bootstrap.compat.zmi.js: the
+   <dialog> only positions the .modal-content */
+dialog.zmi-compat-dialog {
+	width: 100%;
+	max-width: min(500px, calc(100% - 1rem));
+	margin: 1.75rem auto auto;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+dialog.zmi-compat-dialog.modal-sm {
+	max-width: min(300px, calc(100% - 1rem));
+}
+
+dialog.zmi-compat-dialog.modal-lg {
+	max-width: min(800px, calc(100% - 1rem));
+}
+
+dialog.zmi-compat-dialog.modal-xl {
+	max-width: min(1140px, calc(100% - 1rem));
+}
+
+dialog.zmi-compat-dialog:focus {
+	outline: 0;
+}
+
+dialog.zmi-compat-dialog::backdrop {
+	background: rgba(0, 0, 0, .3);
+	backdrop-filter: none;
+}
+
+#zmi-modal > dialog.zmi-compat-dialog {
+	width: fit-content;
+}
+
+.zmi-compat-dialog > .modal-content {
+	min-height: 0;
+}
+
+.zmi-compat-dialog .modal-body {
+	min-height: 0;
+	overflow-y: auto;
+}

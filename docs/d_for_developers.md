@@ -34,25 +34,13 @@ Set the system property `ZMS.debug = True` in your ZMS instance to activate:
 
 ### Bootstrap compatibility in the management UI
 
-ZMS supports the Zope management UI's Bootstrap 4.6 with jQuery 3.5.1 and
-Bootstrap 6 with jQuery 4.1. By default, ZMS follows the Bootstrap version
-provided by Zope. For testing, set the ZMS system property `zmi.bootstrap` to
-`4` or `6`; an empty value restores automatic detection. Both versions' Zope
-resources must be installed before switching between them. Bootstrap 6 support
-currently targets the Zope branch's Bootstrap 6.0.0 alpha.
-
-In Bootstrap 6 mode, ZMS loads a generated Bootstrap 4 compatibility stylesheet
-for existing ZMS markup, followed by ZMS-specific adjustments. After changing
-Zope's Bootstrap resources, regenerate it from a Zope environment with:
-
-```console
-python scripts/build_bootstrap_compat_css.py
-```
-
-Keep manual adjustments in `zmi.compat.bs6.css`, not the generated
-`zmi.compat.bs4.css`. The compatibility layer covers the ZMS management UI;
-custom add-ons, third-party editors and public themes still need individual
-testing.
+The ZMS management UI uses Bootstrap 6 with jQuery 4.1 and does not support a
+Bootstrap 4 mode. ZMS loads `zmi.theme.bs4.css` before `zmi.core.css`. This
+stylesheet restores legacy markup and layout behavior and maps Bootstrap 6
+design tokens and component details to Bootstrap 4.6 values. `zmi.core.css`
+remains last so ZMS-specific styles can fine-tune the result. The compatibility
+theme covers the ZMS management UI; custom add-ons, third-party editors and
+public themes still need individual testing.
 
 The optional browser regressions use Playwright and a **disposable** ZMS
 instance containing the default management pages and content model. Install
@@ -64,11 +52,9 @@ ZMS_UI_TEST_CREDENTIALS=/path/to/credentials \
 python -m pytest -q tests/test_zmi_bootstrap_ui.py
 ```
 
-The credentials file contains `username:password`. Run the tests once with
-`zmi.bootstrap=4` and once with `zmi.bootstrap=6`. They use the instance's
-current mode and do not change it; unset the property afterward to return to
-automatic detection. The tests are skipped when the environment variables
-are absent.
+The credentials file contains `username:password`. The tests use the instance's
+Bootstrap 6 management UI and are skipped when the environment variables are
+absent.
 
 ---
 
